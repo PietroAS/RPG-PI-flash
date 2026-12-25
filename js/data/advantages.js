@@ -743,9 +743,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["furtividade", "camuflagem"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -775,9 +787,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_ataque",
-        valor: 1,
-        alvoParametro: "tipoArma",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
+        contexto: ["ataque"],
+
+        condicoes: [
+          {
+            condicao: "tipo_arma",
+            alvoParametro: "tipoArma",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -800,8 +829,17 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "influencia_social",
-        contexto: ["confianca", "lideranca"],
+        tipo: "Narrativo",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: [],
+
+        condicoes: [],
+
         automatizavel: false,
       },
     ],
@@ -825,10 +863,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "reducao_dano",
-        valor: 2,
-        dano: "magico",
-        excecoes: [],
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["dano_magico_recebido"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -851,10 +900,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "imunidade",
-        alvo: "efeito",
-        contexto: ["panico", "confusao"],
-        origem: "magia",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["imunidade_panico", "imunidade_confusao"],
+
+        condicoes: [
+          {
+            condicao: "origem",
+            valor: "magia",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -885,10 +947,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["magia_elemental"],
-        alvoParametro: "elemento",
+
+        condicoes: [
+          {
+            condicao: "elemento_magia",
+            alvoParametro: "elemento",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -911,9 +989,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["estrategia", "armas", "disciplina"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -942,13 +1032,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "ignorar_ataque",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["ignorar_ataque"],
+
         condicoes: [
           {
-            tipo: "ataque_acertaria",
+            condicao: "ataque_acertaria",
             valor: true,
           },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -971,9 +1071,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "percepcao_especial",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: ["percepcao"],
+
         contexto: ["presenca_magica", "energia_oculta"],
-        alcance: "proximo",
+
+        condicoes: [
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -997,16 +1111,30 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_aliados",
-        valor: 1,
+        tipo: "Buff",
+        alvo: "Aliado",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
         contexto: ["trabalho_em_equipe"],
-        alcance: "proximo",
+
         condicoes: [
           {
-            tipo: "cooperacao",
+            condicao: "cooperacao",
             valor: true,
           },
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
         ],
+
+        automatizavel: true,
       },
     ],
 
