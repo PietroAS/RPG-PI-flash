@@ -365,10 +365,27 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "reducao_dano",
-        valor: 1,
-        dano: "fisico",
-        excecoes: ["golpe_penetrante"],
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
+        contexto: ["dano_fisico_recebido"],
+
+        condicoes: [
+          {
+            condicao: "tipo_golpe",
+            valor: "penetrante",
+            comparacao: "diferente_de",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -388,8 +405,18 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "percepcao_automatica",
-        contexto: ["emboscada", "armadilha"],
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: ["percepcao"],
+
+        contexto: ["percepcao_automatica", "emboscada", "armadilha"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -408,9 +435,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "multiplicador_aprendizado",
-        valor: 1.5,
-        contexto: ["pericia", "magia"],
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "*",
+          quantidade: 1.5,
+        },
+
+        afetados: [],
+
+        contexto: ["velocidade_aprendizado_pericia", "velocidade_aprendizado_magia"],
+
+        condicoes: [],
+
+        automatizavel: false,
       },
     ],
     repeticoes: {
@@ -430,8 +469,18 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "ignorar_penalidade",
-        penalidade: "panico",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["ignorar_penalidade_panico"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -451,9 +500,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["interacao_social_amigavel"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -474,9 +535,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["resistencias"],
+
         contexto: ["veneno", "doenca"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -500,10 +573,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_teste",
-        atributo: "inteligencia",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["inteligencia"],
+
         contexto: ["enigma", "planejamento"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -527,16 +611,30 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_aliados",
-        valor: 1,
+        tipo: "Buff",
+        alvo: "Aliado",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
         contexto: ["teste_social"],
-        alcance: "proximo",
+
         condicoes: [
           {
-            tipo: "liderando",
+            condicao: "liderando",
             valor: true,
           },
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -559,15 +657,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "adiar_incapacitacao",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
+        contexto: ["adiar_incapacitacao", "turno"],
+
         condicoes: [
           {
-            tipo: "pv_igual",
+            condicao: "pv_igual",
             valor: 0,
           },
         ],
-        duracao: 1,
-        unidade: "turno",
+
+        automatizavel: true,
       },
     ],
 
@@ -590,11 +699,29 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "visao_especial",
-        ambiente: "escuro",
-        qualidade: "parcial",
-        alcance: 10,
-        unidade: "metros",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["visao_parcial"],
+
+        condicoes: [
+          {
+            condicao: "ambiente",
+            valor: "escuro",
+          },
+          {
+            condicao: "distancia",
+            valor: 10,
+            unidade: "metros",
+            comparacao: "menor_ou_igual",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
