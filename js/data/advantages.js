@@ -432,7 +432,7 @@ export const advantages = [
           {
             condicao: "tipo_golpe",
             valor: "penetrante",
-            comparacao: "diferente_de",
+            comparacao: "!=",
           },
           {
             condicao: "tipo_dano",
@@ -810,7 +810,7 @@ export const advantages = [
             condicao: "distancia",
             valor: 10,
             unidade: "metros",
-            comparacao: "menor_ou_igual",
+            comparacao: "<=",
           },
         ],
 
@@ -1541,7 +1541,7 @@ export const advantages = [
             condicao: "turnos_desde_ativacao",
             valor: 3,
             unidade: "turno",
-            comparacao: "menor_que",
+            comparacao: "<",
           },
         ],
 
@@ -1570,7 +1570,7 @@ export const advantages = [
             condicao: "turnos_desde_ativacao",
             valor: 3,
             unidade: "turno",
-            comparacao: "menor_que",
+            comparacao: "<",
           },
         ],
 
@@ -2022,7 +2022,7 @@ export const advantages = [
             condicao: "turnos_desde_perda",
             valor: 1,
             unidade: "turno",
-            comparacao: "maior_ou_igual",
+            comparacao: ">=",
           },
         ],
 
@@ -2401,7 +2401,7 @@ export const advantages = [
             condicao: "turnos_desde_ativacao",
             valor: 1,
             unidade: "turno",
-            comparacao: "menor_que",
+            comparacao: "<",
           },
         ],
 
@@ -2427,7 +2427,7 @@ export const advantages = [
             condicao: "turnos_desde_ativacao",
             valor: 1,
             unidade: "turno",
-            comparacao: "menor_que",
+            comparacao: "<",
           },
           {
             condicao: "efeito_recebido",
@@ -2677,7 +2677,7 @@ export const advantages = [
             condicao: "turnos_desde_ativacao",
             valor: 3,
             unidade: "turno",
-            comparacao: "menor_que",
+            comparacao: "<",
           },
         ],
 
@@ -2724,7 +2724,7 @@ export const advantages = [
             condicao: "distancia",
             valor: 10,
             unidade: "metros",
-            comparacao: "menor_ou_igual",
+            comparacao: "<=",
           },
           {
             condicao: "acao",
