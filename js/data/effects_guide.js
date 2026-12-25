@@ -4,6 +4,40 @@ export const ALVOS_EFEITO = ["Self", "Inimigo", "Aliado", "Qualquer", "Todos"];
 
 export const OPERADORES_EFEITO = ["+", "-", "*", "/"];
 
+// Comparações verificam condições; não alteram valores.
+// São símbolos do modelo de dados ( "=" representa igualdade estrita no processamento).
+export const OPERADORES_COMPARACAO = ["=", "!=", "<", "<=", ">", ">="];
+
+// Unidades temporais atualmente usadas nas condições.
+// Distâncias numéricas podem utilizar "metros", que não é uma unidade de tempo.
+export const UNIDADES_TEMPO = ["turno", "hora", "dia"];
+
+// Propriedades padronizadas para condições.
+// "condicao": obrigatório; identifica o filtro ou gatilho.
+// "valor": valor escalar esperado (texto, número ou booleano).
+// "valores": alternativas aceitas; basta uma corresponder quando a condição é positiva.
+// "alvoParametro": ID de um parâmetro da vantagem/desvantagem usado como referência.
+// "comparacao": operador comparativo; "=" é o padrão quando omitido em comparações.
+// "unidade": unidade de medida quando necessária.
+// "campo": referência a CAMPOS_AFETAVEIS para futuras comparações de campos.
+// "evento": referência a um evento para futuras condições temporais.
+// Não usar valor, valores e alvoParametro simultaneamente para a mesma comparação.
+// Condições sem esses campos são verificações de evento/estado, não comparações numéricas.
+// Condições distintas devem ser satisfeitas em conjunto (AND).
+// A semântica negativa de filtros como "sem_orientacao" deve ser respeitada.
+// A Doença Crônica ainda usa efeito, incremento, limite e criterio como exceção legada;
+// essas propriedades não fazem parte do novo padrão e serão revisadas separadamente.
+export const PROPRIEDADES_CONDICAO = [
+  "condicao",
+  "valor",
+  "valores",
+  "alvoParametro",
+  "comparacao",
+  "unidade",
+  "campo",
+  "evento",
+];
+
 // Campos da ficha que podem ser afetados por efeitos.
 // Os campos de PV e AR por parte do corpo são provisórios.
 export const CAMPOS_AFETAVEIS = [
