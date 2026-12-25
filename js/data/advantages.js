@@ -1668,9 +1668,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "percepcao_especial",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: ["percepcao"],
+
         contexto: ["invisivel", "oculto"],
-        alcance: "curta_distancia",
+
+        condicoes: [
+          {
+            condicao: "distancia",
+            valor: "curta",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1693,11 +1707,22 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "reducao_custo",
-        recurso: "mana",
-        contexto: ["magia"],
-        valor: 1,
-        custoMinimo: 1,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 1,
+          minimo: 1,
+        },
+
+        afetados: [],
+
+        contexto: ["custo_mana_magia"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -1721,9 +1746,20 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "acao_extra",
-        acao: "magia_simples",
-        quantidade: 1,
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
+        contexto: ["acao_bonus_magia_simples"],
+
+        condicoes: [],
+
         automatizavel: false,
       },
     ],
@@ -1753,9 +1789,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "redirecionar_ataque",
-        alvoOriginal: "usuario",
-        novoAlvo: "outro",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["redirecionar_ataque_para_outro_alvo"],
+
+        condicoes: [
+          {
+            condicao: "alvo_original",
+            valor: "Self",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1786,11 +1836,29 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "vinculo_item",
-        alvoParametro: "arma",
-        retornoAutomatico: true,
-        tempoRetorno: 1,
-        unidade: "turno",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["vinculo_magico", "retorno_automatico"],
+
+        condicoes: [
+          {
+            condicao: "arma_vinculada",
+            alvoParametro: "arma",
+          },
+          {
+            condicao: "turnos_desde_perda",
+            valor: 1,
+            unidade: "turno",
+            comparacao: "maior_ou_igual",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1813,9 +1881,18 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "movimento_silencioso",
-        deteccao: "audicao",
-        dificuldade: "quase_impossivel",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["movimento_silencioso"],
+
+        condicoes: [],
+
+        automatizavel: false,
       },
     ],
 
@@ -1838,10 +1915,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_aliados",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Aliado",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["ataque", "coragem"],
-        alcance: "proximo",
+
+        condicoes: [
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1872,9 +1965,22 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "habilidade_especial",
-        alvoParametro: "efeitoAncestral",
-        permanente: true,
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: [],
+
+        condicoes: [
+          {
+            condicao: "efeito_ancestral_definido",
+            alvoParametro: "efeitoAncestral",
+          },
+        ],
+
         automatizavel: false,
       },
     ],
@@ -1906,8 +2012,22 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "habilidade_especial",
-        alvoParametro: "golpe",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: [],
+
+        condicoes: [
+          {
+            condicao: "golpe_definido",
+            alvoParametro: "golpe",
+          },
+        ],
+
         automatizavel: false,
       },
     ],
@@ -1932,10 +2052,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "barreira",
-        dano: "magico",
-        capacidade: 5,
-        renovacao: "combate",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 5,
+        },
+
+        afetados: [],
+
+        contexto: ["reserva_absorcao_dano_magico", "renovacao_por_combate"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
