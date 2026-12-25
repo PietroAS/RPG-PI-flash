@@ -21,7 +21,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["coragem"],
+        afetados: [],
 
         contexto: ["teste_coragem"],
 
@@ -60,7 +60,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["autocontrole"],
+        afetados: [],
 
         contexto: [],
 
@@ -101,9 +101,9 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["ataques", "testes"],
+        afetados: [],
 
-        contexto: ["longa_distancia"],
+        contexto: ["ataque", "teste", "longa_distancia"],
 
         condicoes: [
           {
@@ -188,7 +188,7 @@ export const disadvantages = [
           quantidade: 1,
         },
 
-        afetados: ["testes_fisicos"],
+        afetados: [],
 
         contexto: ["teste_fisico_prolongado"],
 
@@ -269,7 +269,7 @@ export const disadvantages = [
           quantidade: 1,
         },
 
-        afetados: ["movimento"],
+        afetados: [],
 
         contexto: ["categoria_movimento"],
 
@@ -306,7 +306,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["cooperacao"],
+        afetados: [],
 
         contexto: ["teste_cooperacao"],
 
@@ -362,9 +362,9 @@ export const disadvantages = [
           quantidade: 1,
         },
 
-        afetados: ["dano_recebido"],
+        afetados: [],
 
-        contexto: ["dano_magico"],
+        contexto: ["dano_magico_recebido"],
 
         condicoes: [],
 
@@ -377,7 +377,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["efeitos_magicos"],
+        afetados: [],
 
         contexto: [],
 
@@ -419,7 +419,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["panico"],
+        afetados: [],
 
         contexto: [],
 
@@ -538,7 +538,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["interacao_social"],
+        afetados: [],
 
         contexto: ["teste_social"],
 
@@ -732,7 +732,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["resultado_rolagem"],
+        afetados: [],
 
         contexto: ["falha_critica"],
 
@@ -776,7 +776,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["rolagem"],
+        afetados: [],
 
         contexto: ["pior_resultado"],
 
@@ -813,7 +813,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["inteligencia", "memorizacao"],
+        afetados: ["inteligencia"],
 
         contexto: ["teste_inteligencia", "teste_memorizacao"],
 
@@ -857,7 +857,7 @@ export const disadvantages = [
           quantidade: 1,
         },
 
-        afetados: ["testes"],
+        afetados: [],
 
         contexto: ["todos_testes"],
 
@@ -900,7 +900,7 @@ export const disadvantages = [
           quantidade: 1,
         },
 
-        afetados: ["testes_fisicos"],
+        afetados: [],
 
         contexto: ["teste_fisico"],
 
@@ -940,7 +940,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["autocontrole"],
+        afetados: [],
 
         contexto: ["teste_autocontrole"],
 
@@ -983,7 +983,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["engano", "manipulacao", "percepcao_mentiras"],
+        afetados: ["percepcao"],
 
         contexto: [
           "teste_engano",
@@ -1022,7 +1022,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["autocontrole"],
+        afetados: [],
 
         contexto: ["teste_autocontrole"],
 
@@ -1105,9 +1105,9 @@ export const disadvantages = [
           quantidade: 0.5,
         },
 
-        afetados: ["dinheiro_recebido"],
+        afetados: [],
 
-        contexto: ["recurso_recebido"],
+        contexto: ["dinheiro_recebido"],
 
         condicoes: [
           {
@@ -1189,7 +1189,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["percepcao_auditiva"],
+        afetados: ["percepcao"],
 
         contexto: ["teste_auditivo"],
 
@@ -1266,9 +1266,9 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["visao"],
+        afetados: [],
 
-        contexto: [],
+        contexto: ["impedir_visao"],
 
         condicoes: [],
 
@@ -1284,7 +1284,7 @@ export const disadvantages = [
           quantidade: 5,
         },
 
-        afetados: ["ataques_fisicos"],
+        afetados: [],
 
         contexto: ["ataque_fisico"],
 
@@ -1324,9 +1324,9 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["fala"],
+        afetados: [],
 
-        contexto: [],
+        contexto: ["impedir_fala"],
 
         condicoes: [],
 
@@ -1339,9 +1339,9 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["magias_verbais"],
+        afetados: [],
 
-        contexto: [],
+        contexto: ["impedir_magias_verbais"],
 
         condicoes: [],
 
@@ -1357,7 +1357,7 @@ export const disadvantages = [
           quantidade: 3,
         },
 
-        afetados: ["comunicacao_social"],
+        afetados: [],
 
         contexto: ["teste_comunicacao_social"],
 
@@ -1395,7 +1395,7 @@ export const disadvantages = [
           quantidade: 0.5,
         },
 
-        afetados: ["movimento"],
+        afetados: [],
 
         contexto: ["deslocamento"],
 
@@ -1448,7 +1448,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["memoria"],
+        afetados: [],
 
         contexto: [],
 
@@ -1524,7 +1524,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["testes"],
+        afetados: [],
 
         contexto: ["todos_testes"],
 
@@ -1603,9 +1603,9 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["necessidade_sangue"],
+        afetados: [],
 
-        contexto: [],
+        contexto: ["necessidade_sangue"],
 
         condicoes: [
           {
@@ -1671,7 +1671,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["concentracao", "testes_mentais"],
+        afetados: [],
 
         contexto: ["teste_concentracao", "teste_mental_prolongado"],
 
@@ -1807,7 +1807,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["magias"],
+        afetados: [],
 
         contexto: [],
 
@@ -1844,7 +1844,7 @@ export const disadvantages = [
           quantidade: 4,
         },
 
-        afetados: ["testes_sociais", "lideranca"],
+        afetados: [],
 
         contexto: ["teste_social", "teste_lideranca"],
 
@@ -1859,7 +1859,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["empatia"],
+        afetados: [],
 
         contexto: [],
 
@@ -1953,7 +1953,7 @@ export const disadvantages = [
           quantidade: 0.5,
         },
 
-        afetados: ["defesa"],
+        afetados: [],
 
         contexto: ["defesa_contra_arma"],
 
@@ -2002,7 +2002,7 @@ export const disadvantages = [
           quantidade: 4,
         },
 
-        afetados: ["testes"],
+        afetados: [],
 
         contexto: ["todos_testes"],
 
@@ -2065,7 +2065,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["testes"],
+        afetados: [],
 
         contexto: ["todos_testes"],
 
@@ -2109,9 +2109,9 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["dano_recebido"],
+        afetados: [],
 
-        contexto: ["queda", "veneno", "doenca"],
+        contexto: ["dano_recebido", "queda", "veneno", "doenca"],
 
         condicoes: [],
 
@@ -2144,7 +2144,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["controle_personagem"],
+        afetados: [],
 
         contexto: [],
 
@@ -2186,7 +2186,7 @@ export const disadvantages = [
           quantidade: 4,
         },
 
-        afetados: ["interacao_social"],
+        afetados: [],
 
         contexto: ["teste_social"],
 
@@ -2225,9 +2225,9 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["testes_religiosos", "testes_magicos"],
+        afetados: [],
 
-        contexto: ["rolagem_com_desvantagem"],
+        contexto: ["rolagem_com_desvantagem", "teste_religioso", "teste_magico"],
 
         condicoes: [],
 
@@ -2305,7 +2305,7 @@ export const disadvantages = [
           quantidade: 2,
         },
 
-        afetados: ["testes_fisicos"],
+        afetados: [],
 
         contexto: ["teste_fisico"],
 
@@ -2361,9 +2361,9 @@ export const disadvantages = [
           quantidade: 1.5,
         },
 
-        afetados: ["dano_recebido"],
+        afetados: [],
 
-        contexto: ["dano_magico"],
+        contexto: ["dano_magico_recebido"],
 
         condicoes: [],
 
@@ -2398,9 +2398,9 @@ export const disadvantages = [
           quantidade: 1.5,
         },
 
-        afetados: ["dano_recebido"],
+        afetados: [],
 
-        contexto: ["dano_fisico"],
+        contexto: ["dano_fisico_recebido"],
 
         condicoes: [],
 
@@ -2466,7 +2466,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["controle_personagem"],
+        afetados: [],
 
         contexto: [],
 
@@ -2544,7 +2544,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: ["resultado_rolagem"],
+        afetados: [],
 
         contexto: ["sucesso_critico_para_sucesso"],
 
