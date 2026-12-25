@@ -1658,7 +1658,7 @@ export const disadvantages = [
             condicao: "tempo_sem_conjurar",
             valor: 1,
             unidade: "dia",
-            comparacao: "maior_que",
+            comparacao: ">",
           },
         ],
 
