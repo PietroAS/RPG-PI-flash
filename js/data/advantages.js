@@ -2094,13 +2094,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bloquear_ataque",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["bloquear_ataque"],
+
         condicoes: [
           {
-            tipo: "ataque_fatal",
+            condicao: "ataque_fatal",
             valor: true,
           },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -2123,10 +2133,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "imunidade",
-        alvo: "efeito",
-        contexto: ["doenca", "veneno"],
-        origem: "natural",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["imunidade_doenca", "imunidade_veneno"],
+
+        condicoes: [
+          {
+            condicao: "origem",
+            valor: "natural",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -2155,10 +2178,29 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "intangibilidade",
-        duracao: 1,
-        unidade: "turno",
-        contexto: ["ataque_fisico"],
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["intangibilidade", "imunidade_ataque_fisico"],
+
+        condicoes: [
+          {
+            condicao: "intangibilidade_ativa",
+            valor: true,
+          },
+          {
+            condicao: "turnos_desde_ativacao",
+            valor: 1,
+            unidade: "turno",
+            comparacao: "menor_que",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -2190,10 +2232,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "multiplicador_efeito",
-        valor: 2,
-        contexto: ["magia_elemental"],
-        alvoParametro: "elemento",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "*",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["efeito_magia_elemental"],
+
+        condicoes: [
+          {
+            condicao: "elemento_magia",
+            alvoParametro: "elemento",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -2222,7 +2280,17 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "habilidade_especial",
+        tipo: "Narrativo",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: [],
+
+        condicoes: [],
+
         automatizavel: false,
       },
     ],
@@ -2247,14 +2315,41 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "percepcao_especial",
-        contexto: ["emocao", "intencao"],
-        alcance: "proximo",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: [],
+
+        condicoes: [
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
+        ],
+
+        automatizavel: false,
       },
+
       {
-        tipo: "bonus_teste",
-        valor: 2,
-        contexto: ["interacao_social", "empatia"],
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["teste_social_emocao", "teste_social_intencao"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -2277,10 +2372,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "recuperacao_recurso",
-        recurso: "mana",
-        valor: 2,
-        periodo: "turno",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["mana"],
+
+        contexto: ["recuperacao_mana", "por_turno"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -2304,15 +2410,33 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "invisibilidade",
-        duracao: 3,
-        unidade: "turno",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["invisibilidade"],
+
         condicoes: [
           {
-            tipo: "ambiente",
+            condicao: "invisibilidade_ativa",
+            valor: true,
+          },
+          {
+            condicao: "ambiente",
             valor: "escuro",
           },
+          {
+            condicao: "turnos_desde_ativacao",
+            valor: 3,
+            unidade: "turno",
+            comparacao: "menor_que",
+          },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -2341,9 +2465,24 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "teleporte",
-        alcance: 10,
-        unidade: "metros",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["teleporte_acao_bonus"],
+
+        condicoes: [
+          {
+            condicao: "distancia",
+            valor: 10,
+            unidade: "metros",
+            comparacao: "menor_ou_igual",
+          },
+        ],
+
         automatizavel: false,
       },
     ],
@@ -2368,16 +2507,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "forcar_teste",
-        atributo: "espirito",
-        contexto: ["coragem"],
-        alvo: "inimigo",
+        tipo: "Especial",
+        alvo: "Inimigo",
+
+        valor: null,
+
+        afetados: ["espirito"],
+
+        contexto: ["forcar_teste_coragem"],
+
         condicoes: [
           {
-            tipo: "primeiro_contato",
+            condicao: "primeira_vez_encarando",
             valor: true,
           },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -2401,18 +2547,41 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "movimento_especial",
-        modo: "voo",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["permitir_voo"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
+
       {
-        tipo: "multiplicador_movimento",
-        valor: 3,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "*",
+          quantidade: 3,
+        },
+
+        afetados: [],
+
+        contexto: ["deslocamento"],
+
         condicoes: [
           {
-            tipo: "movimento",
+            condicao: "movimento",
             valor: "voando",
           },
         ],
+
+        automatizavel: true,
       },
     ],
 
