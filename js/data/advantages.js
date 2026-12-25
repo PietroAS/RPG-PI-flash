@@ -1164,31 +1164,68 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "recuperacao_pv",
-        valor: 1,
-        periodo: "turno",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: ["pv"],
+
+        contexto: ["recuperacao_pv", "por_turno"],
+
         condicoes: [
           {
-            tipo: "fora_de_combate",
+            condicao: "fora_de_combate",
+            valor: true,
+          },
+          {
+            condicao: "descansando",
+            valor: false,
+          },
+        ],
+
+        automatizavel: true,
+      },
+
+      {
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["pv"],
+
+        contexto: ["recuperacao_pv", "por_turno"],
+
+        condicoes: [
+          {
+            condicao: "descansando",
             valor: true,
           },
         ],
+
+        automatizavel: true,
       },
+
       {
-        tipo: "recuperacao_pv",
-        valor: 2,
-        periodo: "turno",
-        condicoes: [
-          {
-            tipo: "descansando",
-            valor: true,
-          },
-        ],
-      },
-      {
-        tipo: "imunidade",
-        alvo: "efeito",
-        contexto: ["sangramento"],
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["imunidade_sangramento"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -1220,14 +1257,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_ataque",
-        valor: 1,
-        alvoParametro: "categoriaArma",
-      },
-      {
-        tipo: "bonus_dano",
-        valor: 1,
-        alvoParametro: "categoriaArma",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: [],
+
+        contexto: ["ataque", "dano_causado"],
+
+        condicoes: [
+          {
+            condicao: "categoria_arma",
+            alvoParametro: "categoriaArma",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1251,8 +1300,17 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "prioridade_iniciativa",
-        prioridade: "primeiro",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["agir_primeiro_turno", "ignorar_iniciativa"],
+
+        condicoes: [],
+
         automatizavel: true,
       },
     ],
@@ -1276,15 +1334,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "permitir_acao",
-        acao: "esquiva",
-        contexto: ["ataque_fisico", "ataque_magico"],
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["permitir_esquiva", "ataque_fisico", "ataque_magico"],
+
         condicoes: [
           {
-            tipo: "surpreendido",
+            condicao: "surpreendido",
             valor: true,
           },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1313,17 +1379,61 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "bonus_teste",
-        atributo: "forca",
-        valor: 2,
-        duracao: 3,
-        unidade: "turno",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["forca"],
+
+        contexto: ["teste_forca"],
+
+        condicoes: [
+          {
+            condicao: "furia_ativa",
+            valor: true,
+          },
+          {
+            condicao: "turnos_desde_ativacao",
+            valor: 3,
+            unidade: "turno",
+            comparacao: "menor_que",
+          },
+        ],
+
+        automatizavel: true,
       },
+
       {
-        tipo: "modificador_defesa",
-        valor: -2,
-        duracao: 3,
-        unidade: "turno",
+        tipo: "Debuff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["defesa"],
+
+        condicoes: [
+          {
+            condicao: "furia_ativa",
+            valor: true,
+          },
+          {
+            condicao: "turnos_desde_ativacao",
+            valor: 3,
+            unidade: "turno",
+            comparacao: "menor_que",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1345,16 +1455,30 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "recuperacao_pv_aliados",
-        valor: 1,
-        periodo: "turno",
-        alcance: "proximo",
+        tipo: "Buff",
+        alvo: "Aliado",
+
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+
+        afetados: ["pv"],
+
+        contexto: ["recuperacao_pv", "por_turno"],
+
         condicoes: [
           {
-            tipo: "concentrando",
+            condicao: "concentrando",
             valor: true,
           },
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1377,10 +1501,21 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "reducao_dano",
-        valor: 2,
-        dano: "todos",
-        excecoes: [],
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["dano_recebido"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
@@ -1411,9 +1546,26 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "multiplicador_dano_recebido",
-        valor: 0.5,
-        alvoParametro: "elemento",
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "*",
+          quantidade: 0.5,
+        },
+
+        afetados: [],
+
+        contexto: ["dano_elemental_recebido"],
+
+        condicoes: [
+          {
+            condicao: "elemento_dano",
+            alvoParametro: "elemento",
+          },
+        ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1442,14 +1594,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "alterar_resultado",
-        resultadoFinal: "sucesso_critico",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["alterar_resultado_para_sucesso_critico"],
+
         condicoes: [
           {
-            tipo: "resultado",
+            condicao: "resultado",
             valores: ["falha", "falha_critica"],
           },
         ],
+
+        automatizavel: true,
       },
     ],
 
@@ -1473,9 +1634,18 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "imunidade",
-        alvo: "efeito",
-        contexto: ["controle_mental", "possessao"],
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["imunidade_controle_mental", "imunidade_possessao"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
 
