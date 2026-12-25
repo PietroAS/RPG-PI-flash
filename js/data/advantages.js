@@ -19,9 +19,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["medo", "intimidacao"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["medo", "intimidacao"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -53,9 +58,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["lembranca", "conhecimento"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["lembranca", "conhecimento"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -123,9 +133,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["ignorar_penalidade_mao_secundaria"],
+        contexto: ["ignorar_penalidade"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "origem_penalidade",
+            valor: "mao_secundaria",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -156,9 +171,14 @@ export const advantages = [
 
         afetados: ["agilidade"],
 
-        contexto: ["esquiva", "reacao"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["esquiva", "reacao"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -188,9 +208,14 @@ export const advantages = [
 
         afetados: ["carisma"],
 
-        contexto: ["convencer", "seduzir"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["convencer", "seduzir"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -221,12 +246,18 @@ export const advantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["percepcao_visual"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "percepcao_visual",
+          },
+        ],
 
         automatizavel: true,
       },
+
       {
         tipo: "Buff",
         alvo: "Self",
@@ -238,9 +269,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["mira"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "mira",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -271,9 +307,14 @@ export const advantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["percepcao_auditiva", "localizacao_sons"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["percepcao_auditiva", "localizacao_sons"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -305,9 +346,14 @@ export const advantages = [
 
         afetados: ["agilidade"],
 
-        contexto: ["equilibrio", "superficie_estreita"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["equilibrio", "superficie_estreita"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -339,9 +385,14 @@ export const advantages = [
 
         afetados: ["resistencias"],
 
-        contexto: ["medo", "controle_mental", "dor"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["medo", "controle_mental", "dor"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -375,13 +426,17 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["dano_fisico_recebido"],
+        contexto: ["dano_recebido"],
 
         condicoes: [
           {
             condicao: "tipo_golpe",
             valor: "penetrante",
             comparacao: "diferente_de",
+          },
+          {
+            condicao: "tipo_dano",
+            valor: "fisico",
           },
         ],
 
@@ -412,9 +467,14 @@ export const advantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["percepcao_automatica", "emboscada", "armadilha"],
+        contexto: ["percepcao_automatica"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "objeto_percepcao",
+            valores: ["emboscada", "armadilha"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -445,9 +505,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["velocidade_aprendizado_pericia", "velocidade_aprendizado_magia"],
+        contexto: ["aprendizado"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_aprendizado",
+            valores: ["pericia", "magia"],
+          },
+        ],
 
         automatizavel: false,
       },
@@ -476,9 +541,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["ignorar_penalidade_panico"],
+        contexto: ["ignorar_penalidade"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "origem_penalidade",
+            valor: "panico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -510,9 +580,17 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["interacao_social_amigavel"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "social",
+          },
+          {
+            condicao: "interacao_amistosa",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -545,9 +623,14 @@ export const advantages = [
 
         afetados: ["resistencias"],
 
-        contexto: ["veneno", "doenca"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["veneno", "doenca"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -583,9 +666,14 @@ export const advantages = [
 
         afetados: ["inteligencia"],
 
-        contexto: ["enigma", "planejamento"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["enigma", "planejamento"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -621,7 +709,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["teste_social"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -631,6 +719,10 @@ export const advantages = [
           {
             condicao: "distancia",
             valor: "proximo",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "social",
           },
         ],
 
@@ -663,11 +755,12 @@ export const advantages = [
         valor: {
           operador: "+",
           quantidade: 1,
+          unidade: "turno",
         },
 
         afetados: [],
 
-        contexto: ["adiar_incapacitacao", "turno"],
+        contexto: ["adiar_incapacitacao"],
 
         condicoes: [
           {
@@ -753,9 +846,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["furtividade", "camuflagem"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["furtividade", "camuflagem"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -873,9 +971,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["dano_magico_recebido"],
+        contexto: ["dano_recebido"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_dano",
+            valor: "magico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -907,12 +1010,16 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["imunidade_panico", "imunidade_confusao"],
+        contexto: ["imunidade"],
 
         condicoes: [
           {
             condicao: "origem",
             valor: "magia",
+          },
+          {
+            condicao: "efeito_recebido",
+            valores: ["panico", "confusao"],
           },
         ],
 
@@ -957,12 +1064,16 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["magia_elemental"],
+        contexto: ["teste"],
 
         condicoes: [
           {
             condicao: "elemento_magia",
             alvoParametro: "elemento",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "magico",
           },
         ],
 
@@ -999,9 +1110,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["estrategia", "armas", "disciplina"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["estrategia", "armas", "disciplina"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1039,7 +1155,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["ignorar_ataque"],
+        contexto: ["anular_ataque"],
 
         condicoes: [
           {
@@ -1078,12 +1194,16 @@ export const advantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["presenca_magica", "energia_oculta"],
+        contexto: ["percepcao_especial"],
 
         condicoes: [
           {
             condicao: "distancia",
             valor: "proximo",
+          },
+          {
+            condicao: "objeto_percepcao",
+            valores: ["presenca_magica", "energia_oculta"],
           },
         ],
 
@@ -1121,7 +1241,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["trabalho_em_equipe"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -1174,7 +1294,7 @@ export const advantages = [
 
         afetados: ["pv"],
 
-        contexto: ["recuperacao_pv", "por_turno"],
+        contexto: ["recuperacao"],
 
         condicoes: [
           {
@@ -1184,6 +1304,10 @@ export const advantages = [
           {
             condicao: "descansando",
             valor: false,
+          },
+          {
+            condicao: "periodicidade",
+            valor: "turno",
           },
         ],
 
@@ -1201,12 +1325,16 @@ export const advantages = [
 
         afetados: ["pv"],
 
-        contexto: ["recuperacao_pv", "por_turno"],
+        contexto: ["recuperacao"],
 
         condicoes: [
           {
             condicao: "descansando",
             valor: true,
+          },
+          {
+            condicao: "periodicidade",
+            valor: "turno",
           },
         ],
 
@@ -1221,9 +1349,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["imunidade_sangramento"],
+        contexto: ["imunidade"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "efeito_recebido",
+            valor: "sangramento",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1307,7 +1440,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["agir_primeiro_turno", "ignorar_iniciativa"],
+        contexto: ["agir_primeiro_turno"],
 
         condicoes: [],
 
@@ -1341,12 +1474,20 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["permitir_esquiva", "ataque_fisico", "ataque_magico"],
+        contexto: ["permitir_acao"],
 
         condicoes: [
           {
             condicao: "surpreendido",
             valor: true,
+          },
+          {
+            condicao: "acao",
+            valor: "esquiva",
+          },
+          {
+            condicao: "tipo_ataque",
+            valores: ["fisico", "magico"],
           },
         ],
 
@@ -1389,7 +1530,7 @@ export const advantages = [
 
         afetados: ["forca"],
 
-        contexto: ["teste_forca"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -1465,7 +1606,7 @@ export const advantages = [
 
         afetados: ["pv"],
 
-        contexto: ["recuperacao_pv", "por_turno"],
+        contexto: ["recuperacao"],
 
         condicoes: [
           {
@@ -1475,6 +1616,10 @@ export const advantages = [
           {
             condicao: "distancia",
             valor: "proximo",
+          },
+          {
+            condicao: "periodicidade",
+            valor: "turno",
           },
         ],
 
@@ -1556,7 +1701,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["dano_elemental_recebido"],
+        contexto: ["dano_recebido"],
 
         condicoes: [
           {
@@ -1601,7 +1746,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["alterar_resultado_para_sucesso_critico"],
+        contexto: ["resultado_sucesso_critico"],
 
         condicoes: [
           {
@@ -1641,9 +1786,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["imunidade_controle_mental", "imunidade_possessao"],
+        contexto: ["imunidade"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "efeito_recebido",
+            valores: ["controle_mental", "possessao"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1675,12 +1825,16 @@ export const advantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["invisivel", "oculto"],
+        contexto: ["percepcao_especial"],
 
         condicoes: [
           {
             condicao: "distancia",
             valor: "curta",
+          },
+          {
+            condicao: "objeto_percepcao",
+            valores: ["invisivel", "oculto"],
           },
         ],
 
@@ -1718,9 +1872,18 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["custo_mana_magia"],
+        contexto: ["custo"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "recurso",
+            valor: "mana",
+          },
+          {
+            condicao: "acao",
+            valor: "magia",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1756,9 +1919,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["acao_bonus_magia_simples"],
+        contexto: ["acao_extra"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "acao",
+            valor: "magia_simples",
+          },
+        ],
 
         automatizavel: false,
       },
@@ -1796,7 +1964,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["redirecionar_ataque_para_outro_alvo"],
+        contexto: ["redirecionar_ataque"],
 
         condicoes: [
           {
@@ -1843,7 +2011,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["vinculo_magico", "retorno_automatico"],
+        contexto: ["retorno_item"],
 
         condicoes: [
           {
@@ -1925,12 +2093,39 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["ataque", "coragem"],
+        contexto: ["ataque"],
 
         condicoes: [
           {
             condicao: "distancia",
             valor: "proximo",
+          },
+        ],
+
+        automatizavel: true,
+      },
+
+      {
+        tipo: "Buff",
+        alvo: "Aliado",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["teste"],
+
+        condicoes: [
+          {
+            condicao: "distancia",
+            valor: "proximo",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "coragem",
           },
         ],
 
@@ -2058,13 +2253,19 @@ export const advantages = [
         valor: {
           operador: "+",
           quantidade: 5,
+          renovacao: "combate",
         },
 
         afetados: [],
 
-        contexto: ["reserva_absorcao_dano_magico", "renovacao_por_combate"],
+        contexto: ["absorcao_dano"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_dano",
+            valor: "magico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2101,7 +2302,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["bloquear_ataque"],
+        contexto: ["anular_ataque"],
 
         condicoes: [
           {
@@ -2140,12 +2341,16 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["imunidade_doenca", "imunidade_veneno"],
+        contexto: ["imunidade"],
 
         condicoes: [
           {
             condicao: "origem",
             valor: "natural",
+          },
+          {
+            condicao: "efeito_recebido",
+            valores: ["doenca", "veneno"],
           },
         ],
 
@@ -2185,7 +2390,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["intangibilidade", "imunidade_ataque_fisico"],
+        contexto: ["intangibilidade"],
 
         condicoes: [
           {
@@ -2197,6 +2402,36 @@ export const advantages = [
             valor: 1,
             unidade: "turno",
             comparacao: "menor_que",
+          },
+        ],
+
+        automatizavel: true,
+      },
+
+      {
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["imunidade"],
+
+        condicoes: [
+          {
+            condicao: "intangibilidade_ativa",
+            valor: true,
+          },
+          {
+            condicao: "turnos_desde_ativacao",
+            valor: 1,
+            unidade: "turno",
+            comparacao: "menor_que",
+          },
+          {
+            condicao: "efeito_recebido",
+            valor: "ataque_fisico",
           },
         ],
 
@@ -2242,7 +2477,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["efeito_magia_elemental"],
+        contexto: ["efeito_magia"],
 
         condicoes: [
           {
@@ -2345,9 +2580,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["teste_social_emocao", "teste_social_intencao"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["social_emocao", "social_intencao"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2382,9 +2622,14 @@ export const advantages = [
 
         afetados: ["mana"],
 
-        contexto: ["recuperacao_mana", "por_turno"],
+        contexto: ["recuperacao"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "periodicidade",
+            valor: "turno",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2472,7 +2717,7 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["teleporte_acao_bonus"],
+        contexto: ["permitir_acao"],
 
         condicoes: [
           {
@@ -2480,6 +2725,14 @@ export const advantages = [
             valor: 10,
             unidade: "metros",
             comparacao: "menor_ou_igual",
+          },
+          {
+            condicao: "acao",
+            valor: "teleporte",
+          },
+          {
+            condicao: "tipo_acao",
+            valor: "bonus",
           },
         ],
 
@@ -2514,12 +2767,16 @@ export const advantages = [
 
         afetados: ["espirito"],
 
-        contexto: ["forcar_teste_coragem"],
+        contexto: ["forcar_teste"],
 
         condicoes: [
           {
             condicao: "primeira_vez_encarando",
             valor: true,
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "coragem",
           },
         ],
 
@@ -2554,9 +2811,14 @@ export const advantages = [
 
         afetados: [],
 
-        contexto: ["permitir_voo"],
+        contexto: ["permitir_acao"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "acao",
+            valor: "voar",
+          },
+        ],
 
         automatizavel: true,
       },
