@@ -9,9 +9,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["medo", "intimidacao"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -31,9 +43,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
         contexto: ["lembranca", "conhecimento"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -57,13 +81,23 @@ export const advantages = [
 
     efeitos: [
       {
-        tipo: "rerrolagem",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["rerrolagem"],
+
         condicoes: [
           {
-            tipo: "resultado",
+            condicao: "resultado",
             valor: "falha",
           },
         ],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -82,8 +116,18 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "ignorar_penalidade",
-        penalidade: "mao_secundaria",
+        tipo: "Especial",
+        alvo: "Self",
+
+        valor: null,
+
+        afetados: [],
+
+        contexto: ["ignorar_penalidade_mao_secundaria"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -102,10 +146,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        atributo: "agilidade",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["agilidade"],
+
         contexto: ["esquiva", "reacao"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -123,10 +178,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        atributo: "carisma",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["carisma"],
+
         contexto: ["convencer", "seduzir"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -145,9 +211,38 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
-        contexto: ["percepcao_visual", "mira"],
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["percepcao"],
+
+        contexto: ["percepcao_visual"],
+
+        condicoes: [],
+
+        automatizavel: true,
+      },
+      {
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["mira"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -166,9 +261,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["percepcao"],
+
         contexto: ["percepcao_auditiva", "localizacao_sons"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -188,10 +295,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        atributo: "agilidade",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["agilidade"],
+
         contexto: ["equilibrio", "superficie_estreita"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
@@ -211,9 +329,21 @@ export const advantages = [
     parametros: [],
     efeitos: [
       {
-        tipo: "bonus_teste",
-        valor: 2,
+        tipo: "Buff",
+        alvo: "Self",
+
+        valor: {
+          operador: "+",
+          quantidade: 2,
+        },
+
+        afetados: ["resistencias"],
+
         contexto: ["medo", "controle_mental", "dor"],
+
+        condicoes: [],
+
+        automatizavel: true,
       },
     ],
     repeticoes: {
