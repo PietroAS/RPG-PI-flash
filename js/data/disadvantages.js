@@ -23,11 +23,15 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_coragem"],
+        contexto: ["teste"],
 
         condicoes: [
           {
             condicao: "perigo_ou_ameaca",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "coragem",
           },
         ],
 
@@ -103,7 +107,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["ataque", "teste", "longa_distancia"],
+        contexto: ["ataque", "teste"],
 
         condicoes: [
           {
@@ -145,7 +149,7 @@ export const disadvantages = [
 
         afetados: ["forca"],
 
-        contexto: ["teste_forca"],
+        contexto: ["teste"],
 
         condicoes: [],
 
@@ -190,7 +194,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_fisico_prolongado"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -199,6 +203,10 @@ export const disadvantages = [
             incremento: 1,
             limite: 4,
             criterio: "mestre",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "fisico_prolongado",
           },
         ],
 
@@ -234,9 +242,14 @@ export const disadvantages = [
 
         afetados: ["carisma"],
 
-        contexto: ["teste_social_confianca"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "social_confianca",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -267,11 +280,12 @@ export const disadvantages = [
         valor: {
           operador: "-",
           quantidade: 1,
+          unidade: "categoria",
         },
 
         afetados: [],
 
-        contexto: ["categoria_movimento"],
+        contexto: ["deslocamento"],
 
         condicoes: [],
 
@@ -308,9 +322,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_cooperacao"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "cooperacao",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -364,9 +383,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["dano_magico_recebido"],
+        contexto: ["dano_recebido"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_dano",
+            valor: "magico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -463,9 +487,14 @@ export const disadvantages = [
 
         afetados: ["destreza"],
 
-        contexto: ["manusear_objetos"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "manusear_objetos",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -540,11 +569,15 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_social"],
+        contexto: ["teste"],
 
         condicoes: [
           {
             condicao: "interacao_amistosa",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "social",
           },
         ],
 
@@ -581,7 +614,7 @@ export const disadvantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["teste_percepcao"],
+        contexto: ["teste"],
 
         condicoes: [],
 
@@ -652,7 +685,7 @@ export const disadvantages = [
 
         afetados: ["carisma"],
 
-        contexto: ["teste_carisma"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -734,7 +767,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["falha_critica"],
+        contexto: ["resultado_falha_critica"],
 
         condicoes: [
           {
@@ -778,7 +811,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["pior_resultado"],
+        contexto: ["rolagem_com_desvantagem"],
 
         condicoes: [],
 
@@ -815,9 +848,32 @@ export const disadvantages = [
 
         afetados: ["inteligencia"],
 
-        contexto: ["teste_inteligencia", "teste_memorizacao"],
+        contexto: ["teste"],
 
         condicoes: [],
+
+        automatizavel: true,
+      },
+
+      {
+        tipo: "Debuff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["teste"],
+
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "memorizacao",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -859,7 +915,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["todos_testes"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -902,12 +958,16 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_fisico"],
+        contexto: ["teste"],
 
         condicoes: [
           {
             condicao: "clima",
             valores: ["frio", "umido"],
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "fisico",
           },
         ],
 
@@ -942,12 +1002,16 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_autocontrole"],
+        contexto: ["forcar_teste"],
 
         condicoes: [
           {
             condicao: "estado",
             valores: ["ridicularizado", "sujo"],
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "autocontrole",
           },
         ],
 
@@ -985,13 +1049,37 @@ export const disadvantages = [
 
         afetados: ["percepcao"],
 
-        contexto: [
-          "teste_engano",
-          "teste_manipulacao",
-          "teste_percepcao_mentiras",
+        contexto: ["teste"],
+
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "percepcao_mentiras",
+          },
         ],
 
-        condicoes: [],
+        automatizavel: true,
+      },
+
+      {
+        tipo: "Debuff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 2,
+        },
+
+        afetados: [],
+
+        contexto: ["teste"],
+
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["engano", "manipulacao"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1024,11 +1112,15 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_autocontrole"],
+        contexto: ["forcar_teste"],
 
         condicoes: [
           {
             condicao: "ver_sangue",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "autocontrole",
           },
         ],
 
@@ -1107,11 +1199,15 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["dinheiro_recebido"],
+        contexto: ["recurso_recebido"],
 
         condicoes: [
           {
             condicao: "receber_dinheiro",
+          },
+          {
+            condicao: "recurso",
+            valor: "dinheiro",
           },
         ],
 
@@ -1191,9 +1287,14 @@ export const disadvantages = [
 
         afetados: ["percepcao"],
 
-        contexto: ["teste_auditivo"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "percepcao_auditiva",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1268,9 +1369,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["impedir_visao"],
+        contexto: ["impedir_acao"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "acao",
+            valor: "visao",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1286,12 +1392,16 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["ataque_fisico"],
+        contexto: ["ataque"],
 
         condicoes: [
           {
             condicao: "sem_orientacao",
             valores: ["som", "toque"],
+          },
+          {
+            condicao: "tipo_ataque",
+            valor: "fisico",
           },
         ],
 
@@ -1326,9 +1436,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["impedir_fala"],
+        contexto: ["impedir_acao"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "acao",
+            valor: "fala",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1341,9 +1456,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["impedir_magias_verbais"],
+        contexto: ["impedir_acao"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "acao",
+            valor: "magia_verbal",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1359,9 +1479,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_comunicacao_social"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "comunicacao_social",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1415,7 +1540,7 @@ export const disadvantages = [
 
         afetados: ["agilidade"],
 
-        contexto: ["teste_agilidade"],
+        contexto: ["teste"],
 
         condicoes: [],
 
@@ -1526,7 +1651,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["todos_testes"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -1605,13 +1730,17 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["necessidade_sangue"],
+        contexto: ["necessidade_recurso"],
 
         condicoes: [
           {
             condicao: "periodo_sem_consumir_sangue",
             valor: 24,
             unidade: "hora",
+          },
+          {
+            condicao: "recurso",
+            valor: "sangue",
           },
         ],
 
@@ -1629,13 +1758,17 @@ export const disadvantages = [
 
         afetados: ["pv"],
 
-        contexto: ["por_hora"],
+        contexto: ["perda_recurso"],
 
         condicoes: [
           {
             condicao: "necessidade_sangue_nao_saciada",
             valor: 24,
             unidade: "hora",
+          },
+          {
+            condicao: "periodicidade",
+            valor: "hora",
           },
         ],
 
@@ -1673,9 +1806,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_concentracao", "teste_mental_prolongado"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["concentracao", "mental_prolongado"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1846,9 +1984,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_social", "teste_lideranca"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["social", "lideranca"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -1899,7 +2042,7 @@ export const disadvantages = [
 
         afetados: ["carisma"],
 
-        contexto: ["teste_carisma"],
+        contexto: ["teste"],
 
         condicoes: [],
 
@@ -1955,7 +2098,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["defesa_contra_arma"],
+        contexto: ["defesa"],
 
         condicoes: [
           {
@@ -2004,7 +2147,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["todos_testes"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -2067,7 +2210,7 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["todos_testes"],
+        contexto: ["teste"],
 
         condicoes: [
           {
@@ -2111,9 +2254,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["dano_recebido", "queda", "veneno", "doenca"],
+        contexto: ["dano_recebido"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "origem_dano",
+            valores: ["queda", "veneno", "doenca"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2188,12 +2336,16 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_social"],
+        contexto: ["teste"],
 
         condicoes: [
           {
             condicao: "alvo",
             valor: "estranho",
+          },
+          {
+            condicao: "tipo_teste",
+            valor: "social",
           },
         ],
 
@@ -2227,9 +2379,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["rolagem_com_desvantagem", "teste_religioso", "teste_magico"],
+        contexto: ["rolagem_com_desvantagem"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valores: ["religioso", "magico"],
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2307,9 +2464,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["teste_fisico"],
+        contexto: ["teste"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "fisico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2363,9 +2525,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["dano_magico_recebido"],
+        contexto: ["dano_recebido"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_dano",
+            valor: "magico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2400,9 +2567,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["dano_fisico_recebido"],
+        contexto: ["dano_recebido"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "tipo_dano",
+            valor: "fisico",
+          },
+        ],
 
         automatizavel: true,
       },
@@ -2546,9 +2718,14 @@ export const disadvantages = [
 
         afetados: [],
 
-        contexto: ["sucesso_critico_para_sucesso"],
+        contexto: ["resultado_sucesso_normal"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "resultado",
+            valor: "sucesso_critico",
+          },
+        ],
 
         automatizavel: true,
       },
