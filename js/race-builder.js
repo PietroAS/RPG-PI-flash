@@ -1,6 +1,6 @@
 import { races } from "./data/races.js";
 import { advantages } from "./data/advantages.js";
-import { iniciarTracos } from "./trait-builder.js?v=racial2";
+import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=campos1";
 import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
 
 const disadvantages = [...baseDisadvantages];
@@ -134,6 +134,13 @@ function iniciar(host) {
       function details() {
         const item = find(list, select.value);
         info.textContent = item?.descricao || "";
+        for (const effect of item?.efeitos || []) {
+          if (!effect.afetados?.length) continue;
+          const line = document.createElement("span");
+          line.style.display = "block";
+          line.textContent = resumoEfeito(effect);
+          info.append(line);
+        }
         row.querySelectorAll("label").forEach(el => el.remove());
         for (const p of item?.parametros || []) {
           const ref = refs[i];
