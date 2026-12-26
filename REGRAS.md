@@ -748,7 +748,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 |  2  | Impulsivo                 |  +1   | Age antes de pensar. Deve rolar teste de Sabedoria para evitar atitudes precipitadas.                                    |
 |  3  | Miopia                    |  +1   | Sofre -2 em ataques ou testes à longa distância.                                                                            |
 |  4  | Fraco                     |  +1   | Penalidade de -2 em testes de Força e para empurrar, erguer ou quebrar coisas.                                              |
-|  5  | Doença Crônica            |  +2   | Sofre -1 em testes físicos prolongados e precisa de tratamento regular.                                                     |
+|  5  | Doença Crônica            |  +2   | Sofre -1 em testes físicos prolongados e precisa de tratamento regular. A cada tratamento não realizado, a penalidade aumenta cumulativamente em 1 ponto (–1 adicional), até -4, conforme critério do Mestre.                                                     |
 |  6  | Inseguro                  |  +1   | Sofre -2 em testes sociais que envolvam confiança (Carisma).                                                                |
 |  7  | Lento                     |  +1   | Movimento reduzido em 1 categoria (ex: Zona curta → Toque).                                                                 |
 |  8  | Orgulhoso                 |  +1   | Não aceita ajuda facilmente; sofre -2 em testes de cooperação.                                                              |
