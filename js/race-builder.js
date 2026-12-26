@@ -1,7 +1,9 @@
 import { races } from "./data/races.js";
 import { advantages } from "./data/advantages.js";
-import { disadvantages } from "./data/disadvantages.js";
+import { iniciarTracos } from "./trait-builder.js";
+import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
 
+const disadvantages = [...baseDisadvantages];
 const skills = advantages.filter(a => a.categoria === "Racial");
 const benefits = advantages.filter(a => a.categoria !== "Racial" && Number.isFinite(a.custo));
 const key = "pi-flash.racas.v1";
@@ -17,6 +19,7 @@ export function custo(race) {
 
 function iniciar(host) {
   // Isola os campos das rotinas globais de limpeza e exportação da ficha.
+  host.replaceChildren();
   const root = host.attachShadow({mode:"open"});
   root.innerHTML = `
     <style>
@@ -102,7 +105,7 @@ function iniciar(host) {
       select.value = refs[i]?.id || "";
       slots.push(select);
       row.append(select,info);
-      group.append(row);
+      group.querySelector("button").before(row);
       function details() {
         const item = find(list, select.value);
         info.textContent = item?.descricao || "";
@@ -152,6 +155,32 @@ function iniciar(host) {
     buildGroup("#vantagens", benefits, [...race.vantagens], slots, true);
     buildGroup("#desvantagens", disadvantages, [...race.desvantagens], 3, false);
     buildGroup("#skill", skills, [race.habilidade], 1, true);
+  }
+  const catalogs = {vantagens:benefits, desvantagens:disadvantages, skill:skills};
+  const openCreator = iniciarTracos(catalogs, (type,item) => {
+    const group = get("#" + type);
+    const slots = [...group.querySelectorAll("div > select")];
+    for (const select of slots) {
+      const suffix = type === "skill" ? "" : " · " + item.custo + " pt";
+      select.add(new Option(item.nome + suffix, item.id));
+    }
+    const target = type === "skill" ? slots[0] : slots.find(s => !s.value);
+    if (target) {
+      target.value = item.id;
+      target.onchange();
+    }
+    host.closest("details").open = true;
+    msg.textContent = item.nome + (target ? " · Seleção atualizada. Salve a cópia da raça."
+      : " · Salvo no catálogo. Escolha qual opção substituir.");
+    (target || slots[0]).focus();
+    group.scrollIntoView({block:"center"});
+  });
+  for (const [id,label] of Object.entries({vantagens:"vantagem",desvantagens:"desvantagem",skill:"habilidade única"})) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "+ Criar " + label;
+    button.onclick = () => openCreator(id);
+    get("#" + id).append(button);
   }
   model.onchange = load;
   get("form").oninput = () => { msg.textContent = ""; };
