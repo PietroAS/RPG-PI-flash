@@ -19,12 +19,22 @@ export const UNIDADES_TEMPO = ["turno", "hora", "dia"];
 // "alvoParametro": ID de um parâmetro da vantagem/desvantagem usado como referência.
 // "comparacao": operador comparativo; "=" é o padrão quando omitido em comparações.
 // "unidade": unidade de medida quando necessária.
-// "campo": referência a CAMPOS_AFETAVEIS para futuras comparações de campos.
-// "evento": referência a um evento para futuras condições temporais.
+// "campo": referência a CAMPOS_AFETAVEIS para comparações de campos.
 // Não usar valor, valores e alvoParametro simultaneamente para a mesma comparação.
 // Condições sem esses campos são verificações de evento/estado, não comparações numéricas.
 // Condições distintas devem ser satisfeitas em conjunto (AND).
-// A semântica negativa de filtros como "sem_orientacao" deve ser respeitada.
+// Para listas com comparacao: "!=", nenhum dos valores pode corresponder.
+// "estado" verifica presença/ausência de um estado; "!=" significa ausência.
+// O estado deve ser avaliado no participante apropriado (ex.: concentração do
+// conjurador, liderança do personagem, cooperação entre os participantes).
+// "tempo" compara um intervalo transcorrido, sem repetir a referência no cadastro.
+// Por padrão refere-se à ativação; o processador recebe o relógio relevante da regra.
+// Arma Viva: tempo desde a perda da arma vinculada.
+// Dependente de Magia: tempo desde a última conjuração.
+// Vampírico: tempo desde o último consumo de sangue.
+// A origem dos relógios específicos deverá ser vinculada no processador de efeitos.
+// "elemento" e "origem" referem-se à mecânica indicada por contexto.
+// "valor_campo" compara o campo da ficha indicado em campo.
 // A Doença Crônica ainda usa efeito, incremento, limite e criterio como exceção legada;
 // essas propriedades não fazem parte do novo padrão e serão revisadas separadamente.
 export const PROPRIEDADES_CONDICAO = [
@@ -35,7 +45,6 @@ export const PROPRIEDADES_CONDICAO = [
   "comparacao",
   "unidade",
   "campo",
-  "evento",
 ];
 
 // Campos da ficha que podem ser afetados por efeitos.
