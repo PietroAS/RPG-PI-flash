@@ -144,7 +144,12 @@ function iniciar(host) {
       {nome:"", especializacao:null, vantagens:[], desvantagens:[]});
     get("#name").value = race.nome;
     bonus.value = race.especializacao || "";
-    buildGroup("#vantagens", benefits, [...race.vantagens], 3, true);
+    // O Goblin de referência possui quatro vantagens em REGRAS.md.
+    const slots = Math.max(3, race.vantagens.length);
+    get("#vantagens").firstChild.textContent = slots > 3
+      ? "Vantagens · exceção do Goblin (4)"
+      : "Vantagens · 1 a 3";
+    buildGroup("#vantagens", benefits, [...race.vantagens], slots, true);
     buildGroup("#desvantagens", disadvantages, [...race.desvantagens], 3, false);
     buildGroup("#skill", skills, [race.habilidade], 1, true);
   }
