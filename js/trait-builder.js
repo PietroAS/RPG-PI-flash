@@ -67,7 +67,7 @@ export function iniciarTracos(catalogs, onSave) {
   function configure() {
     const unique = kind.value === "skill";
     category.replaceChildren();
-    const categories = new Set(catalogs[kind.value].map(item => item.categoria));
+    const categories = unique ? ["Racial"] : new Set(catalogs[kind.value].map(item => item.categoria));
     for (const name of categories) category.add(new Option(name,name));
     category.disabled = points.disabled = unique;
     if (unique) points.value = 1;
