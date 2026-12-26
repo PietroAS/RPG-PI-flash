@@ -40,8 +40,17 @@ export const UNIDADES_TEMPO = ["turno", "hora", "dia"];
 // A origem dos relógios específicos deverá ser vinculada no processador de efeitos.
 // "elemento" e "origem" referem-se à mecânica indicada por contexto.
 // "valor_campo" compara o campo da ficha indicado em campo.
-// A Doença Crônica ainda usa efeito, incremento, limite e criterio como exceção legada;
-// essas propriedades não fazem parte do novo padrão e serão revisadas separadamente.
+// "ocorrencias" compara o número de eventos contabilizados pelo processador.
+// Sem unidade, o contador usa o escopo da regra; "dia" significa o dia de jogo atual.
+// Olhar Intimidador: contador de encontros visuais por inimigo/personagem.
+// Insônia Crônica: contador de descansos mágicos realizados pelo personagem no dia.
+// Os eventos e escopos específicos devem ser vinculados no processador, sem criar
+// valores descritivos exclusivos. Não confundir contagem desconhecida com zero.
+// "percepcao" filtra o objeto percebido; não é o atributo de Percepção da ficha.
+// "arma" compara a identidade da arma com a referência indicada no parâmetro.
+// Parâmetros obrigatórios são validados no cadastro, não por condições de efeito.
+// Doença Crônica: -1 base automatizável; agravamento cumulativo até -4 pelo Mestre
+// (futuro modificador manual genérico, sem propriedades exclusivas no cadastro).
 export const PROPRIEDADES_CONDICAO = [
   "condicao",
   "valor",
@@ -91,6 +100,8 @@ export const CAMPOS_AFETAVEIS = [
 // Listas em `contexto` indicam operações distintas/alternativas do mesmo efeito.
 // `condicoes` são filtros/gatilhos cumulativos; `valores` aceita qualquer item da lista.
 // `afetados: []` não restringe a um campo específico; filtros podem estar em condicoes.
+// Atributos que agrupam especializações (ex.: corpo) incluem seus testes associados;
+// um modificador com contexto "teste" altera a rolagem, não o valor base do atributo.
 // `periodicidade` indica quando aplicar (ex.: turno, hora), não a duração do efeito.
 // Em `valor`, unidade, minimo e renovacao são metadados opcionais da operação.
 // Quando efeitos equivalentes da mesma aquisição coincidirem na mesma operação,
