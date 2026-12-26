@@ -573,7 +573,8 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "interacao_amistosa",
+            condicao: "interacao",
+            valor: "amistosa",
           },
           {
             condicao: "tipo_teste",
@@ -1203,9 +1204,6 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "receber_dinheiro",
-          },
-          {
             condicao: "recurso",
             valor: "dinheiro",
           },
@@ -1396,8 +1394,9 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "sem_orientacao",
+            condicao: "orientacao",
             valores: ["som", "toque"],
+            comparacao: "!=",
           },
           {
             condicao: "tipo_ataque",
@@ -1655,7 +1654,7 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "tempo_sem_conjurar",
+            condicao: "tempo",
             valor: 1,
             unidade: "dia",
             comparacao: ">",
@@ -1734,9 +1733,10 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "periodo_sem_consumir_sangue",
+            condicao: "tempo",
             valor: 24,
             unidade: "hora",
+            comparacao: ">=",
           },
           {
             condicao: "recurso",
@@ -1762,9 +1762,10 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "necessidade_sangue_nao_saciada",
+            condicao: "tempo",
             valor: 24,
             unidade: "hora",
+            comparacao: ">=",
           },
           {
             condicao: "periodicidade",
@@ -2258,7 +2259,7 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "origem_dano",
+            condicao: "origem",
             valores: ["queda", "veneno", "doenca"],
           },
         ],
