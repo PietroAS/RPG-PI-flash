@@ -1,0 +1,176 @@
+import { races } from "./data/races.js";
+import { advantages } from "./data/advantages.js";
+import { disadvantages } from "./data/disadvantages.js";
+
+const skills = advantages.filter(a => a.categoria === "Racial");
+const benefits = advantages.filter(a => a.categoria !== "Racial" && Number.isFinite(a.custo));
+const key = "pi-flash.racas.v1";
+const find = (list, id) => list.find(x => x.id === id);
+const sorted = list => [...list].sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
+export function custo(race) {
+  const sum = (refs, list) => refs.reduce((n, ref) => n + find(list, ref.id).custo, 0);
+  const ganhos = sum(race.vantagens, benefits);
+  const descontos = sum(race.desvantagens, disadvantages);
+  return { ganhos, descontos, total: ganhos - descontos };
+}
+
+function iniciar(host) {
+  // Isola os campos das rotinas globais de limpeza e exportação da ficha.
+  const root = host.attachShadow({mode:"open"});
+  root.innerHTML = `
+    <style>
+      :host {display:block;clear:both;max-width:960px;margin:auto}
+      * {box-sizing:border-box}
+      form {margin:0}
+      .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+      label,section {display:block;font-weight:bold;margin:.6rem 0}
+      select,input,button {font:inherit;border:1px solid var(--cor-borda);border-radius:6px;padding:.45rem}
+      select,input {width:100%;display:block;font-weight:normal;background:var(--cor-ficha);color:inherit}
+      option {background:var(--cor-ficha)}
+      small {display:block;font-weight:normal;line-height:1.35;margin:.35rem 0 .7rem}
+      button {cursor:pointer;background:#23664e;color:white;font-weight:bold}
+      footer {position:sticky;bottom:0;background:var(--cor-ficha);border-top:1px solid var(--cor-borda);
+        padding:.65rem 0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+      output {margin-right:auto;font-weight:bold}
+      [role=status] {font-size:.9rem}
+    </style>
+    <form>
+      <label>Modelo de partida<select id="model"></select></label>
+      <div class="grid">
+        <label>Nome da raça<input id="name" required maxlength="80" pattern=".*\\S.*"></label>
+        <label>Especialização (+1)<select id="bonus"></select></label>
+      </div>
+      <div class="grid"><section id="vantagens">Vantagens · 1 a 3</section>
+        <section id="desvantagens">Desvantagens · até 3</section></div>
+      <section id="skill">Habilidade única · sem custo</section>
+      <small>Golpe Especial ficará disponível com o construtor de ataques. Salvar cria uma cópia neste navegador e mantém a ficha intacta.</small>
+      <footer><output></output><button>Salvar cópia</button><span role="status"></span></footer>
+    </form>`;
+  const get = s => root.querySelector(s);
+  const model = get("#model"), bonus = get("#bonus"), msg = get("[role=status]");
+  const copies = [];
+  try {
+    copies.push(...JSON.parse(localStorage.getItem(key) || "[]"));
+  } catch {
+    msg.textContent = "Não foi possível ler as cópias locais.";
+  }
+  model.add(new Option("Nova raça", ""));
+  function addModel(r, local) {
+    model.add(new Option(local ? "Minha raça · " + r.nome : r.nome, r.id));
+  }
+  races.forEach(r => addModel(r,false));
+  copies.forEach(r => addModel(r,true));
+  bonus.add(new Option("Livre • escolher na ficha", ""));
+  for (const label of document.querySelectorAll("#especializacoes label[for]")) {
+    bonus.add(new Option(label.textContent.split("(")[0].trim(), label.htmlFor));
+  }
+
+  let race;
+  function update() {
+    const { ganhos, descontos, total } = custo(race);
+    get("output").textContent = "Custo · " + ganhos + " − " + descontos + " = " + total + " pt";
+    msg.textContent = "";
+  }
+
+  function buildGroup(selector, list, refs, count, required) {
+    const group = get(selector);
+    group.querySelectorAll("div").forEach(el => el.remove());
+    const slots = [];
+    function sync() {
+      for (const select of slots) {
+        for (const option of select.options) {
+          option.disabled = !!option.value && slots.some(other => other !== select && other.value === option.value);
+        }
+      }
+      const selected = refs.filter(Boolean);
+      if (required) slots[0].required = !selected.length;
+      if (count === 1) race.habilidade = selected[0];
+      else race[selector.slice(1)] = selected;
+      update();
+    }
+    for (let i=0; i<count; i++) {
+      const row = document.createElement("div");
+      const select = document.createElement("select");
+      const info = document.createElement("small");
+      select.setAttribute("aria-label", group.firstChild.textContent + " opção " + (i+1));
+      select.required = required && i === 0;
+      select.add(new Option(select.required ? "Selecione…" : "Nenhuma", ""));
+      for (const item of sorted(list)) {
+        select.add(new Option(item.nome + (count === 1 ? "" : " · " + item.custo + " pt"), item.id));
+      }
+      select.value = refs[i]?.id || "";
+      slots.push(select);
+      row.append(select,info);
+      group.append(row);
+      function details() {
+        const item = find(list, select.value);
+        info.textContent = item?.descricao || "";
+        row.querySelectorAll("label").forEach(el => el.remove());
+        for (const p of item?.parametros || []) {
+          const ref = refs[i];
+          ref.parametros ??= [];
+          let param = find(ref.parametros,p.id);
+          if (!param) {
+            param = {id:p.id};
+            ref.parametros.push(param);
+          }
+          const label = document.createElement("label");
+          label.textContent = p.nome;
+          const field = document.createElement(p.tipo === "selecao" ? "select" : "input");
+          if (p.tipo === "selecao") {
+            field.add(new Option("Selecione…",""));
+            for (const v of param.opcoes ?? p.opcoes) field.add(new Option(v,v));
+          } else field.pattern = ".*\\S.*";
+          field.required = p.obrigatorio;
+          field.value = param.valor || "";
+          field.oninput = () => { param.valor = field.value.trim(); };
+          label.append(field);
+          row.append(label);
+        }
+      }
+      select.onchange = () => {
+        refs[i] = select.value ? {id:select.value} : null;
+        details();
+        sync();
+      };
+      details();
+    }
+    sync();
+  }
+
+  function load() {
+    race = structuredClone(find([...races,...copies],model.value) ||
+      {nome:"", especializacao:null, vantagens:[], desvantagens:[]});
+    get("#name").value = race.nome;
+    bonus.value = race.especializacao || "";
+    buildGroup("#vantagens", benefits, [...race.vantagens], 3, true);
+    buildGroup("#desvantagens", disadvantages, [...race.desvantagens], 3, false);
+    buildGroup("#skill", skills, [race.habilidade], 1, true);
+  }
+  model.onchange = load;
+  get("form").oninput = () => { msg.textContent = ""; };
+  get("form").onsubmit = event => {
+    event.preventDefault();
+    const copy = structuredClone(race);
+    delete copy.numero;
+    copy.id = crypto.randomUUID();
+    copy.nome = get("#name").value.trim();
+    copy.especializacao = bonus.value || null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      localStorage.setItem(key, JSON.stringify([...saved,copy]));
+    } catch {
+      msg.textContent = "Falha ao salvar neste navegador.";
+      return;
+    }
+    copies.push(copy);
+    addModel(copy,true);
+    model.value = copy.id;
+    msg.textContent = "Cópia salva.";
+  };
+  load();
+}
+
+const host = document.getElementById("editorRacas");
+if (host) iniciar(host);
