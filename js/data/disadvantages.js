@@ -27,9 +27,6 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "perigo_ou_ameaca",
-          },
-          {
             condicao: "tipo_teste",
             valor: "coragem",
           },
@@ -167,7 +164,7 @@ export const disadvantages = [
     categoria: "Sobrevivência",
 
     descricao:
-      "Sofre -1 em testes físicos prolongados e precisa de tratamento regular ou a penalidade aumenta. (máximo -4)",
+      "Sofre -1 em testes físicos prolongados e precisa de tratamento regular. A cada tratamento não realizado, a penalidade aumenta cumulativamente em 1 ponto (–1 adicional), até -4, conforme critério do Mestre.",
 
     parametros: [
       {
@@ -188,25 +185,18 @@ export const disadvantages = [
           quantidade: 1,
         },
 
-        afetados: [],
+        afetados: ["corpo"],
 
         contexto: ["teste"],
 
         condicoes: [
-          {
-            condicao: "tratamento_nao_realizado",
-            efeito: "aumentar_penalidade",
-            incremento: 1,
-            limite: 4,
-            criterio: "mestre",
-          },
           {
             condicao: "tipo_teste",
             valor: "fisico_prolongado",
           },
         ],
 
-        automatizavel: false,
+        automatizavel: true,
       },
     ],
 
@@ -438,7 +428,7 @@ export const disadvantages = [
 
     efeitos: [
       {
-        tipo: "Especial",
+        tipo: "Narrativo",
         alvo: "Self",
 
         valor: null,
@@ -447,12 +437,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "exposto_fobia",
-            alvoParametro: "fobia",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -766,11 +751,7 @@ export const disadvantages = [
 
         contexto: ["resultado_falha_critica"],
 
-        condicoes: [
-          {
-            condicao: "ativacao_mestre",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -1001,12 +982,7 @@ export const disadvantages = [
 
         contexto: ["forcar_teste"],
 
-        condicoes: [
-          {
-            condicao: "estado",
-            valores: ["ridicularizado", "sujo"],
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -1107,11 +1083,7 @@ export const disadvantages = [
 
         contexto: ["forcar_teste"],
 
-        condicoes: [
-          {
-            condicao: "ver_sangue",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -1306,7 +1278,7 @@ export const disadvantages = [
 
     efeitos: [
       {
-        tipo: "Especial",
+        tipo: "Narrativo",
         alvo: "Qualquer",
 
         valor: null,
@@ -1315,11 +1287,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "contato_fisico",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2218,10 +2186,10 @@ export const disadvantages = [
 
         condicoes: [
           {
-            condicao: "inicio_dia",
-          },
-          {
-            condicao: "sem_descanso_magico",
+            condicao: "ocorrencias",
+            comparacao: "=",
+            valor: 0,
+            unidade: "dia",
           },
         ],
 
