@@ -471,7 +471,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "objeto_percepcao",
+            condicao: "percepcao",
             valores: ["emboscada", "armadilha"],
           },
         ],
@@ -1205,7 +1205,7 @@ export const advantages = [
             valor: "proximo",
           },
           {
-            condicao: "objeto_percepcao",
+            condicao: "percepcao",
             valores: ["presenca_magica", "energia_oculta"],
           },
         ],
@@ -1838,7 +1838,7 @@ export const advantages = [
             valor: "curta",
           },
           {
-            condicao: "objeto_percepcao",
+            condicao: "percepcao",
             valores: ["invisivel", "oculto"],
           },
         ],
@@ -2020,7 +2020,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "arma_vinculada",
+            condicao: "arma",
             alvoParametro: "arma",
           },
           {
@@ -2174,12 +2174,7 @@ export const advantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "parametro_definido",
-            alvoParametro: "efeitoAncestral",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2221,12 +2216,7 @@ export const advantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "parametro_definido",
-            alvoParametro: "golpe",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2776,8 +2766,9 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "primeira_vez_encarando",
-            valor: true,
+            condicao: "ocorrencias",
+            comparacao: "=",
+            valor: 1,
           },
           {
             condicao: "tipo_teste",
