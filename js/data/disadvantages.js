@@ -53,26 +53,22 @@ export const disadvantages = [
     categoria: "Social",
 
     descricao:
-      "Age antes de pensar. Deve rolar teste de autocontrole para evitar atitudes precipitadas.",
+      "Age antes de pensar. Deve rolar teste de Sabedoria para evitar atitudes precipitadas.",
 
     parametros: [],
 
     efeitos: [
       {
-        tipo: "Narrativo",
+        tipo: "Especial",
         alvo: "Self",
 
         valor: null,
 
-        afetados: [],
+        afetados: ["sabedoria"],
 
-        contexto: [],
+        contexto: ["forcar_teste"],
 
-        condicoes: [
-          {
-            condicao: "atitude_precipitada",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -344,11 +340,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "receber_ajuda",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -396,18 +388,26 @@ export const disadvantages = [
       },
 
       {
-        tipo: "Narrativo",
+        tipo: "Debuff",
         alvo: "Self",
 
-        valor: null,
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
 
         afetados: [],
 
-        contexto: [],
+        contexto: ["penalidade_recebida"],
 
-        condicoes: [],
+        condicoes: [
+          {
+            condicao: "origem",
+            valor: "magia",
+          },
+        ],
 
-        automatizavel: false,
+        automatizavel: true,
       },
     ],
 
@@ -529,11 +529,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "misterio_ou_situacao_desconhecida",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -1611,11 +1607,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "ativacao_mestre",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -1870,11 +1862,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "permanente",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -1928,7 +1916,7 @@ export const disadvantages = [
     categoria: "Magia",
 
     descricao:
-      "Quebrou um juramento mágico. Sofre azar constante e penalidades em magias de sua antiga escola.",
+      "Quebrou um juramento mágico. Sofre azar constante e -5 em testes de conjuração de magias de sua antiga escola.",
 
     parametros: [
       {
@@ -1940,6 +1928,33 @@ export const disadvantages = [
     ],
 
     efeitos: [
+      {
+        tipo: "Debuff",
+        alvo: "Self",
+
+        valor: {
+          operador: "-",
+          quantidade: 5,
+        },
+
+        afetados: [],
+
+        contexto: ["teste"],
+
+        condicoes: [
+          {
+            condicao: "tipo_teste",
+            valor: "magico",
+          },
+          {
+            condicao: "escola",
+            alvoParametro: "escolaMagia",
+          },
+        ],
+
+        automatizavel: true,
+      },
+
       {
         tipo: "Narrativo",
         alvo: "Self",
@@ -2060,11 +2075,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "presenca_percebida",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2297,11 +2308,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "momento_critico",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2487,11 +2494,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "tempo_restante_definido_mestre",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2643,11 +2646,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "estresse",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
@@ -2682,11 +2681,7 @@ export const disadvantages = [
 
         contexto: [],
 
-        condicoes: [
-          {
-            condicao: "ativacao_mestre",
-          },
-        ],
+        condicoes: [],
 
         automatizavel: false,
       },
