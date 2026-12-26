@@ -22,6 +22,11 @@ export const UNIDADES_TEMPO = ["turno", "hora", "dia"];
 // "campo": referência a CAMPOS_AFETAVEIS para comparações de campos.
 // Não usar valor, valores e alvoParametro simultaneamente para a mesma comparação.
 // Condições sem esses campos são verificações de evento/estado, não comparações numéricas.
+// Use somente condições objetivamente verificáveis por dados do sistema (número, estado,
+// categoria ou evento identificável). Circunstâncias puramente narrativas ficam na descrição.
+// Em "forcar_teste", afetados indica o campo usado na rolagem; a decisão do Mestre
+// pode acionar manualmente o efeito sem inventar uma condição para a circunstância narrativa.
+// "escola" compara a escola da magia com o valor ou parâmetro cadastrado.
 // Condições distintas devem ser satisfeitas em conjunto (AND).
 // Para listas com comparacao: "!=", nenhum dos valores pode corresponder.
 // "estado" verifica presença/ausência de um estado; "!=" significa ausência.
@@ -113,6 +118,7 @@ export const CONTEXTOS_EFEITO = [
   "redirecionar_ataque", // Redirecionar ataque para outro alvo
   "imunidade", // Impedir efeito recebido específico
   "ignorar_penalidade", // Ignorar penalidade específica
+  "penalidade_recebida", // Modificar a magnitude de uma penalidade recebida (positiva; +1 agrava)
 
   // Ações e movimento
   "acao_extra", // Ação adicional restrita ou geral
