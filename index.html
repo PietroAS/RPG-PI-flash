@@ -252,6 +252,8 @@
         <div class="abas-barra">
             <button id="toggleBarra" class="aba">📊 Status</button>
             <button id="toggleRegras" class="aba">📖 Regras</button>
+            <button type="button" id="toggleConstrutores" class="aba" aria-haspopup="dialog"
+                    aria-controls="painelConstrutores">🛠️ Construtores</button>
         </div>
 
         <div class="conteudo-barra">
@@ -352,6 +354,22 @@
             </div>
         </div>
     </footer>
+
+    <dialog id="painelConstrutores" aria-labelledby="tituloConstrutores">
+        <form method="dialog">
+            <button class="btn small">✖ Fechar</button>
+        </form>
+        <h2 id="tituloConstrutores">🛠️ Construtores</h2>
+        <p>Construtores planejados para as próximas etapas</p>
+        <ul>
+            <li>Raças</li>
+            <li>Magias</li>
+            <li>Ataques especiais</li>
+            <li>Equipamentos</li>
+            <li>Conjuntos</li>
+            <li>Personagens</li>
+        </ul>
+    </dialog>
 
     <!-- Painel de Regras -->
     <div id="painelRegras" class="painel-regras">

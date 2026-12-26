@@ -451,6 +451,7 @@ Informaçoes Basicas e especializações
 }
 
 .abas-barra {
+  width: max-content;
   position: absolute;
   top: -1.8rem;
   left: 50%;
@@ -469,6 +470,29 @@ Informaçoes Basicas e especializações
   cursor: pointer;
   padding: 0.25rem 0.75rem;
   font-size: 0.85rem;
+}
+
+@media (max-width: 360px) {
+  .abas-barra .aba {
+    padding-inline: 0.3rem;
+  }
+}
+
+#painelConstrutores {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 5%;
+  background: var(--cor-ficha);
+  color: inherit;
+  border: none;
+  border-top: 2px solid var(--cor-borda);
+  line-height: 1.6;
+}
+
+#painelConstrutores form {
+  float: right;
 }
 
 .abas-barra .aba:hover {

@@ -18,6 +18,10 @@ export function iniciarRegras() {
     barra.classList.toggle("colapsada");
   });
 
+  byId("toggleConstrutores")?.addEventListener("click", () => {
+    byId("painelConstrutores").showModal();
+  });
+
   byId("toggleRegras")?.addEventListener("click", () => {
     painelRegras.classList.add("aberto");
     barra.classList.add("colapsada");
