@@ -745,7 +745,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | Nº  | Nome                      | Custo | Descrição                                                                                                                   |
 | :-: | :------------------------ | :---: | :-------------------------------------------------------------------------------------------------------------------------- |
 |  1  | Medroso                   |  +1   | Fica abalado facilmente diante de perigo ou ameaças. Testes de coragem sofrem -2.                                           |
-|  2  | Impulsivo                 |  +1   | Age antes de pensar. Deve rolar teste de autocontrole para evitar atitudes precipitadas.                                    |
+|  2  | Impulsivo                 |  +1   | Age antes de pensar. Deve rolar teste de Sabedoria para evitar atitudes precipitadas.                                    |
 |  3  | Miopia                    |  +1   | Sofre -2 em ataques ou testes à longa distância.                                                                            |
 |  4  | Fraco                     |  +1   | Penalidade de -2 em testes de Força e para empurrar, erguer ou quebrar coisas.                                              |
 |  5  | Doença Crônica            |  +2   | Sofre -1 em testes físicos prolongados e precisa de tratamento regular.                                                     |
@@ -790,7 +790,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 39  | Espírito Perturbado   |  +3   | Sofre visões e sussurros espirituais. -2 em concentração e testes mentais prolongados.                                                          |
 | 40  | Amaldiçoado           |  +4   | Está sob uma maldição poderosa. O Mestre escolhe um efeito negativo permanente.                                                                 |
 | 41  | Alvo dos Mortos       |  +3   | Espíritos e mortos-vivos são atraídos por você. Eles o reconhecem instantaneamente.                                                             |
-| 42  | Pacto Quebrado        |  +3   | Quebrou um juramento mágico. Sofre azar constante e penalidades em magias de sua antiga escola.                                                 |
+| 42  | Pacto Quebrado        |  +3   | Quebrou um juramento mágico. Sofre azar constante e -5 em testes de conjuração de magias de sua antiga escola.                                                 |
 | 43  | Sem Emoções           |  +3   | Não sente empatia. Recebe -4 em testes sociais e de liderança.                                                                                  |
 | 44  | Aura Sombria          |  +3   | Sua presença causa medo em inocentes. -2 em Carisma e não pode passar despercebido.                                                             |
 | 45  | Vulnerável a Ferro    |  +3   | Armas de ferro ignoram metade de sua defesa.                                                                                                    |
