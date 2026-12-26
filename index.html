@@ -360,15 +360,11 @@
             <button class="btn small">✖ Fechar</button>
         </form>
         <h2 id="tituloConstrutores">🛠️ Construtores</h2>
-        <p>Construtores planejados para as próximas etapas</p>
-        <ul>
-            <li>Raças</li>
-            <li>Magias</li>
-            <li>Ataques especiais</li>
-            <li>Equipamentos</li>
-            <li>Conjuntos</li>
-            <li>Personagens</li>
-        </ul>
+        <details open>
+            <summary class="btn">🧬 Construtor de Raças</summary>
+            <div id="editorRacas">Carregando catálogo…</div>
+        </details>
+        <p>Em breve · Magias, Ataques especiais, Equipamentos, Conjuntos e Personagens</p>
     </dialog>
 
     <!-- Painel de Regras -->
@@ -383,6 +379,7 @@
 
         <button id="voltarTopoRegras" class="btn small voltar-topo">⬆ Topo</button>
     </div>
+    <script type="module" src="js/race-builder.js"></script>
 </body>
 
 </html>
