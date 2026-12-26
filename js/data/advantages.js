@@ -2848,4 +2848,229 @@ export const advantages = [
       maximo: 1,
     },
   },
+
+  //-------------------------------
+  // Vantagens Raciais (exclusivas da seleção de raças)
+  //-------------------------------
+  {
+    numero: 62,
+    id: "versatil",
+    nome: "Versátil",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Escolha 1 vantagem de até 1 ponto gratuitamente.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: [],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 63,
+    id: "passos-leves",
+    nome: "Passos Leves",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Elfos não fazem ruído ao se mover devagar.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: ["movimento_silencioso"],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 64,
+    id: "determinacao-ana",
+    nome: "Determinação Anã",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Pode ignorar penalidade por dor uma vez por combate.",
+    parametros: [],
+    usos: {
+      quantidade: 1,
+      periodo: "combate",
+    },
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: ["ignorar_penalidade"],
+        condicoes: [
+          {
+            condicao: "origem",
+            valor: "dor",
+          },
+        ],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 65,
+    id: "furia-menor",
+    nome: "Fúria Menor",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "1 vez por combate, +1 no ataque físico por 2 turnos.",
+    parametros: [],
+    usos: {
+      quantidade: 1,
+      periodo: "combate",
+    },
+    efeitos: [
+      {
+        tipo: "Buff",
+        alvo: "Self",
+        valor: {
+          operador: "+",
+          quantidade: 1,
+        },
+        afetados: [],
+        contexto: ["ataque"],
+        condicoes: [
+          {
+            condicao: "tipo_ataque",
+            valor: "fisico",
+          },
+          {
+            condicao: "tempo",
+            comparacao: "<",
+            valor: 2,
+            unidade: "turno",
+          },
+        ],
+        automatizavel: true,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 66,
+    id: "pequeno-e-esperto",
+    nome: "Pequeno e Esperto",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Ataques pesados contra você têm -1 de dano.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Buff",
+        alvo: "Self",
+        valor: {
+          operador: "-",
+          quantidade: 1,
+        },
+        afetados: [],
+        contexto: ["dano_recebido"],
+        condicoes: [
+          {
+            condicao: "tipo_golpe",
+            valor: "pesado",
+          },
+        ],
+        automatizavel: true,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 67,
+    id: "improviso-goblin",
+    nome: "Improviso Goblin",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Armas improvisadas causam +0.5 de dano.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Buff",
+        alvo: "Self",
+        valor: {
+          operador: "+",
+          quantidade: 0.5,
+        },
+        afetados: [],
+        contexto: ["dano_causado"],
+        condicoes: [
+          {
+            condicao: "tipo_arma",
+            valor: "improvisada",
+          },
+        ],
+        automatizavel: true,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 68,
+    id: "redemoinho",
+    nome: "Redemoinho",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "1x por combate, pode se mover 2 zonas ignorando obstáculos e inimigos.",
+    parametros: [],
+    usos: {
+      quantidade: 1,
+      periodo: "combate",
+    },
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: ["deslocamento"],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
 ];
