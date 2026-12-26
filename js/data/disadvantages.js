@@ -986,7 +986,7 @@ export const disadvantages = [
     categoria: "Social",
 
     descricao:
-      "Perde foco em combate se for ridicularizado ou sujo (teste de autocontrole).",
+      "Perde foco em combate se for ridicularizado ou sujo (teste de Sabedoria).",
 
     parametros: [],
 
@@ -997,7 +997,7 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: [],
+        afetados: ["sabedoria"],
 
         contexto: ["forcar_teste"],
 
@@ -1005,10 +1005,6 @@ export const disadvantages = [
           {
             condicao: "estado",
             valores: ["ridicularizado", "sujo"],
-          },
-          {
-            condicao: "tipo_teste",
-            valor: "autocontrole",
           },
         ],
 
@@ -1096,7 +1092,7 @@ export const disadvantages = [
     categoria: "Combate",
 
     descricao:
-      "Dificuldade em parar de lutar. Teste de autocontrole ao ver sangue.",
+      "Dificuldade em parar de lutar. Teste de Sabedoria ao ver sangue.",
 
     parametros: [],
 
@@ -1107,17 +1103,13 @@ export const disadvantages = [
 
         valor: null,
 
-        afetados: [],
+        afetados: ["sabedoria"],
 
         contexto: ["forcar_teste"],
 
         condicoes: [
           {
             condicao: "ver_sangue",
-          },
-          {
-            condicao: "tipo_teste",
-            valor: "autocontrole",
           },
         ],
 
