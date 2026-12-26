@@ -137,7 +137,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "origem_penalidade",
+            condicao: "origem",
             valor: "mao_secundaria",
           },
         ],
@@ -545,7 +545,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "origem_penalidade",
+            condicao: "origem",
             valor: "panico",
           },
         ],
@@ -588,7 +588,8 @@ export const advantages = [
             valor: "social",
           },
           {
-            condicao: "interacao_amistosa",
+            condicao: "interacao",
+            valor: "amistosa",
           },
         ],
 
@@ -713,8 +714,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "liderando",
-            valor: true,
+            condicao: "estado",
+            valor: "liderando",
           },
           {
             condicao: "distancia",
@@ -764,7 +765,9 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "pv_igual",
+            condicao: "valor_campo",
+            campo: "pv",
+            comparacao: "=",
             valor: 0,
           },
         ],
@@ -1068,7 +1071,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "elemento_magia",
+            condicao: "elemento",
             alvoParametro: "elemento",
           },
           {
@@ -1159,8 +1162,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "ataque_acertaria",
-            valor: true,
+            condicao: "resultado_ataque",
+            valor: "acertaria",
           },
         ],
 
@@ -1245,8 +1248,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "cooperacao",
-            valor: true,
+            condicao: "estado",
+            valor: "cooperando",
           },
           {
             condicao: "distancia",
@@ -1298,12 +1301,14 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "fora_de_combate",
-            valor: true,
+            condicao: "estado",
+            valor: "em_combate",
+            comparacao: "!=",
           },
           {
-            condicao: "descansando",
-            valor: false,
+            condicao: "estado",
+            valor: "descansando",
+            comparacao: "!=",
           },
           {
             condicao: "periodicidade",
@@ -1329,8 +1334,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "descansando",
-            valor: true,
+            condicao: "estado",
+            valor: "descansando",
           },
           {
             condicao: "periodicidade",
@@ -1478,8 +1483,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "surpreendido",
-            valor: true,
+            condicao: "estado",
+            valor: "surpreendido",
           },
           {
             condicao: "acao",
@@ -1534,11 +1539,11 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "furia_ativa",
-            valor: true,
+            condicao: "estado",
+            valor: "furia",
           },
           {
-            condicao: "turnos_desde_ativacao",
+            condicao: "tempo",
             valor: 3,
             unidade: "turno",
             comparacao: "<",
@@ -1563,11 +1568,11 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "furia_ativa",
-            valor: true,
+            condicao: "estado",
+            valor: "furia",
           },
           {
-            condicao: "turnos_desde_ativacao",
+            condicao: "tempo",
             valor: 3,
             unidade: "turno",
             comparacao: "<",
@@ -1610,8 +1615,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "concentrando",
-            valor: true,
+            condicao: "estado",
+            valor: "concentrando",
           },
           {
             condicao: "distancia",
@@ -1705,7 +1710,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "elemento_dano",
+            condicao: "elemento",
             alvoParametro: "elemento",
           },
         ],
@@ -2019,7 +2024,7 @@ export const advantages = [
             alvoParametro: "arma",
           },
           {
-            condicao: "turnos_desde_perda",
+            condicao: "tempo",
             valor: 1,
             unidade: "turno",
             comparacao: ">=",
@@ -2171,7 +2176,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "efeito_ancestral_definido",
+            condicao: "parametro_definido",
             alvoParametro: "efeitoAncestral",
           },
         ],
@@ -2218,7 +2223,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "golpe_definido",
+            condicao: "parametro_definido",
             alvoParametro: "golpe",
           },
         ],
@@ -2306,8 +2311,8 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "ataque_fatal",
-            valor: true,
+            condicao: "resultado_ataque",
+            valor: "fatal",
           },
         ],
 
@@ -2394,11 +2399,11 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "intangibilidade_ativa",
-            valor: true,
+            condicao: "estado",
+            valor: "intangibilidade",
           },
           {
-            condicao: "turnos_desde_ativacao",
+            condicao: "tempo",
             valor: 1,
             unidade: "turno",
             comparacao: "<",
@@ -2420,11 +2425,11 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "intangibilidade_ativa",
-            valor: true,
+            condicao: "estado",
+            valor: "intangibilidade",
           },
           {
-            condicao: "turnos_desde_ativacao",
+            condicao: "tempo",
             valor: 1,
             unidade: "turno",
             comparacao: "<",
@@ -2481,7 +2486,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "elemento_magia",
+            condicao: "elemento",
             alvoParametro: "elemento",
           },
         ],
@@ -2666,15 +2671,15 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "invisibilidade_ativa",
-            valor: true,
+            condicao: "estado",
+            valor: "invisibilidade",
           },
           {
             condicao: "ambiente",
             valor: "escuro",
           },
           {
-            condicao: "turnos_desde_ativacao",
+            condicao: "tempo",
             valor: 3,
             unidade: "turno",
             comparacao: "<",
@@ -2838,7 +2843,7 @@ export const advantages = [
 
         condicoes: [
           {
-            condicao: "movimento",
+            condicao: "estado",
             valor: "voando",
           },
         ],
