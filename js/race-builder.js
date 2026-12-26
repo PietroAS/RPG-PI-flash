@@ -1,10 +1,10 @@
 import { races } from "./data/races.js";
 import { advantages } from "./data/advantages.js";
-import { iniciarTracos } from "./trait-builder.js";
+import { iniciarTracos } from "./trait-builder.js?v=racial2";
 import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
 
 const disadvantages = [...baseDisadvantages];
-const skills = advantages.filter(a => a.categoria === "Racial");
+const skills = advantages.filter(a => a.categoria === "Racial" || a.custo === 1);
 const benefits = advantages.filter(a => a.categoria !== "Racial" && Number.isFinite(a.custo));
 const key = "pi-flash.racas.v1";
 const find = (list, id) => list.find(x => x.id === id);
@@ -33,6 +33,8 @@ function iniciar(host) {
       option {background:var(--cor-ficha)}
       small {display:block;font-weight:normal;line-height:1.35;margin:.35rem 0 .7rem}
       button {cursor:pointer;background:#23664e;color:white;font-weight:bold}
+      #remove,#confirmRemove {background:#932f33}
+      #ask {padding:.6rem;border:1px solid var(--cor-borda);border-radius:6px}
       footer {position:sticky;bottom:0;background:var(--cor-ficha);border-top:1px solid var(--cor-borda);
         padding:.65rem 0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
       output {margin-right:auto;font-weight:bold}
@@ -40,13 +42,19 @@ function iniciar(host) {
     </style>
     <form>
       <label>Modelo de partida<select id="model"></select></label>
+      <button type="button" id="remove" hidden>Excluir raça salva</button>
+      <div id="ask" hidden>
+        <p></p>
+        <button type="button" id="cancelRemove">Cancelar</button>
+        <button type="button" id="confirmRemove">Confirmar exclusão</button>
+      </div>
       <div class="grid">
         <label>Nome da raça<input id="name" required maxlength="80" pattern=".*\\S.*"></label>
         <label>Especialização (+1)<select id="bonus"></select></label>
       </div>
       <div class="grid"><section id="vantagens">Vantagens · 1 a 3</section>
         <section id="desvantagens">Desvantagens · até 3</section></div>
-      <section id="skill">Habilidade única · sem custo</section>
+      <section id="skill">Habilidade única · racial ou vantagem padrão de 1 ponto (sem custo)</section>
       <small>Golpe Especial ficará disponível com o construtor de ataques. Salvar cria uma cópia neste navegador e mantém a ficha intacta.</small>
       <footer><output></output><button>Salvar cópia</button><span role="status"></span></footer>
     </form>`;
@@ -71,6 +79,14 @@ function iniciar(host) {
 
   let race;
   function update() {
+    // Recalcula os bloqueios nas duas direções, inclusive ao trocar de modelo.
+    const choices = [...root.querySelectorAll("#skill > div > select, #vantagens > div > select")];
+    for (const select of choices) {
+      for (const option of select.options) {
+        option.disabled = !!option.value && choices.some(other =>
+          other !== select && other.value === option.value);
+      }
+    }
     const { ganhos, descontos, total } = custo(race);
     get("output").textContent = "Custo · " + ganhos + " − " + descontos + " = " + total + " pt";
     msg.textContent = "";
@@ -99,7 +115,16 @@ function iniciar(host) {
       select.setAttribute("aria-label", group.firstChild.textContent + " opção " + (i+1));
       select.required = required && i === 0;
       select.add(new Option(select.required ? "Selecione…" : "Nenhuma", ""));
-      for (const item of sorted(list)) {
+      if (count === 1) {
+        for (const racial of [true,false]) {
+          const section = document.createElement("optgroup");
+          section.label = racial ? "Habilidades raciais" : "Vantagens padrão de 1 ponto";
+          for (const item of sorted(list.filter(a => (a.categoria === "Racial") === racial))) {
+            section.append(new Option(item.nome,item.id));
+          }
+          select.append(section);
+        }
+      } else for (const item of sorted(list)) {
         select.add(new Option(item.nome + (count === 1 ? "" : " · " + item.custo + " pt"), item.id));
       }
       select.value = refs[i]?.id || "";
@@ -162,7 +187,9 @@ function iniciar(host) {
     const slots = [...group.querySelectorAll("div > select")];
     for (const select of slots) {
       const suffix = type === "skill" ? "" : " · " + item.custo + " pt";
-      select.add(new Option(item.nome + suffix, item.id));
+      const option = new Option(item.nome + suffix, item.id);
+      if (type === "skill") select.querySelector("optgroup").append(option);
+      else select.add(option);
     }
     const target = type === "skill" ? slots[0] : slots.find(s => !s.value);
     if (target) {
@@ -182,7 +209,44 @@ function iniciar(host) {
     button.onclick = () => openCreator(id);
     get("#" + id).append(button);
   }
-  model.onchange = load;
+  const remove = get("#remove"), ask = get("#ask");
+  function refreshActions() {
+    ask.hidden = true;
+    remove.hidden = !find(copies,model.value);
+  }
+  remove.onclick = () => {
+    const selected = find(copies,model.value);
+    if (!selected) return;
+    get("#ask p").textContent = "Excluir a cópia “" + selected.nome +
+      "” deste navegador? As habilidades e as outras raças serão mantidas.";
+    remove.hidden = true;
+    ask.hidden = false;
+    get("#cancelRemove").focus();
+  };
+  get("#cancelRemove").onclick = refreshActions;
+  get("#confirmRemove").onclick = () => {
+    const id = model.value;
+    const index = copies.findIndex(copy => copy.id === id);
+    if (ask.hidden || index < 0 || find(races,id)) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      const position = saved.findIndex(copy => copy.id === id);
+      if (position >= 0) {
+        saved.splice(position,1);
+        localStorage.setItem(key,JSON.stringify(saved));
+      }
+    } catch {
+      msg.textContent = "Não foi possível excluir a raça deste navegador.";
+      return;
+    }
+    copies.splice(index,1);
+    model.remove(model.selectedIndex);
+    model.value = "";
+    refreshActions();
+    msg.textContent = "Cópia excluída. Os campos continuam como rascunho.";
+    model.focus();
+  };
+  model.onchange = () => { refreshActions(); load(); };
   get("form").oninput = () => { msg.textContent = ""; };
   get("form").onsubmit = event => {
     event.preventDefault();
@@ -201,6 +265,7 @@ function iniciar(host) {
     copies.push(copy);
     addModel(copy,true);
     model.value = copy.id;
+    refreshActions();
     msg.textContent = "Cópia salva.";
   };
   load();
