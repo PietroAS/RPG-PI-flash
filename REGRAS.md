@@ -766,9 +766,9 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 20  | Débil Mental              |  +2   | Sofre -2 em testes de Inteligência e de memorização.                                                                        |
 | 21  | Dependência (escolha)     |  +2   | Precisa consumir ou usar algo regularmente (bebida, droga, item mágico), -1 em todos os testes se não saciar a dependência. |
 | 22  | Ferida Antiga             |  +1   | Sofre dor e penalidades (-1 em testes físicos) em clima frio ou úmido.                                                      |
-| 23  | Vaidoso                   |  +1   | Perde foco em combate se for ridicularizado ou sujo (teste de autocontrole).                                                |
+| 23  | Vaidoso                   |  +1   | Perde foco em combate se for ridicularizado ou sujo (teste de Sabedoria).                                                |
 | 24  | Ingênuo                   |  +1   | Sofre -2 em testes de engano, manipulação ou percepção de mentiras.                                                         |
-| 25  | Sanguinário               |  +1   | Dificuldade em parar de lutar. Teste de autocontrole ao ver sangue.                                                         |
+| 25  | Sanguinário               |  +1   | Dificuldade em parar de lutar. Teste de Sabedoria ao ver sangue.                                                         |
 | 26  | Odiado (grupo específico) |  +1   | Um grupo social ou raça o detesta e pode atacá-lo ou evitá-lo.                                                              |
 | 27  | Gasto Excessivo           |  +1   | Não consegue guardar dinheiro. Sempre que ganha algo, gasta metade.                                                         |
 | 28  | Corpo Marcado             |  +1   | Símbolo, tatuagem ou maldição visível que chama atenção indesejada.                                                         |
