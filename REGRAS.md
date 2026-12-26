@@ -45,8 +45,10 @@
 - [📖 Listas de Raças](#listas-de-raças)
 - [🌟 Vantagens (1–2 Pontos)](#vantagens-12-pontos)
 - [💎 Vantagens Maiores (3–5 Pontos)](#vantagens-maiores-35-pontos)
+- [Vantagens Raciais](#vantagens-raciais)
 - [🧩 Desvantagens Menores](#desvantagens-menores)
 - [⚠️ Desvantagens Maiores (3–4 Pontos)](#desvantagens-maiores-34-pontos)
+- [Desvantagens Raciais](#desvantagens-raciais)
 
 </details>
 
@@ -155,13 +157,13 @@ Para equilibrar, algumas raças recebem **1 a 3 desvantagens menores.**
 
 #### 4️⃣ Habilidade Única
 
-Uma habilidade temática equivalente a **1 ponto** (algo simples, mas marcante da raça).
+Uma habilidade temática equivalente a **1 ponto** (algo simples, mas marcante da raça). Essa habilidade única é concedida pela raça e não entra no cálculo do custo final.
 
 #### 5️⃣ Cálculo de Custo
 
 > **Custo Final = (Soma das vantagens) – (soma das desvantagens)**
 
-O custo pode ser **positivo, zero ou negativo**.
+O custo pode ser **positivo, zero ou negativo**. As vantagens e desvantagens de categoria **Racial** são exclusivas da seleção de raças e não podem ser adquiridas diretamente como opções gerais do personagem.
 
 ---
 
@@ -548,7 +550,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 #### 🧔 Anão
 
-**Custo:** 2 pontos
+**Custo:** 3 pontos
 
 **Especialização:**
 
@@ -595,7 +597,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 #### 🧒 Pequenino (Halfling)
 
-**Custo:** 1 ponto
+**Custo:** 2 pontos
 
 **Especialização:**
 
@@ -633,7 +635,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 **Desvantagens raciais:**
 
-- Corpo Frágil (+2)
+- Corpo Frágil (+3)
 - Odiado Universalmente (+4)
 - Fraco (+1)
 
@@ -740,6 +742,22 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 ---
 
+### Vantagens Raciais
+
+Exclusivas das raças; as habilidades únicas de referência são concedidas sem custo adicional ao personagem.
+
+| Nº | Nome | Pontos | Descrição |
+| -- | ---- | ------ | --------- |
+| 62 | Versátil | -1 | Escolha 1 vantagem de até 1 ponto gratuitamente. |
+| 63 | Passos Leves | -1 | Elfos não fazem ruído ao se mover devagar. |
+| 64 | Determinação Anã | -1 | Pode ignorar penalidade por dor uma vez por combate. |
+| 65 | Fúria Menor | -1 | 1 vez por combate, +1 no ataque físico por 2 turnos. |
+| 66 | Pequeno e Esperto | -1 | Ataques pesados contra você têm -1 de dano. |
+| 67 | Improviso Goblin | -1 | Armas improvisadas causam +0.5 de dano. |
+| 68 | Redemoinho | -1 | 1x por combate, pode se mover 2 zonas ignorando obstáculos e inimigos. |
+
+---
+
 ### 🧩 Desvantagens Menores
 
 | Nº  | Nome                      | Custo | Descrição                                                                                                                   |
@@ -809,6 +827,17 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 58  | Corrupção Interna     |  +4   | Uma energia maligna cresce dentro de você. O Mestre decide efeitos crescentes e mutações.                                                       |
 | 59  | Sem Sorte             |  +3   | Não pode rolar críticos positivos. Crítico é tratado como sucesso normal.                                                                       |
 | 60  | Conexão Infernal      |  +4   | Um demônio o observa. Pode oferecer poder, mas interfere nas decisões e atrai inimigos.                                                         |
+
+### Desvantagens Raciais
+
+Exclusivas das raças; entram no cálculo do custo racial.
+
+| Nº | Nome | Pontos | Descrição |
+| -- | ---- | ------ | --------- |
+| 61 | Raça Sem Magia | +2 | Precisa pagar 2 pontos para poder ser de uma classe mágica ou aprender magias. |
+| 62 | Perneta | +1 | Tem apenas uma perna. |
+
+---
 
 ### ⚡ Essas são as regras basicas
 
