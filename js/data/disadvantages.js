@@ -2727,4 +2727,57 @@ export const disadvantages = [
       maximo: 1,
     },
   },
+
+  //-------------------------------
+  // Desvantagens Raciais (exclusivas da seleção de raças)
+  //-------------------------------
+  {
+    numero: 61,
+    id: "raca-sem-magia",
+    nome: "Raça Sem Magia",
+    custo: 2,
+    categoria: "Racial",
+    descricao: "Precisa pagar 2 pontos para poder ser de uma classe mágica ou aprender magias.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: [],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
+
+  {
+    numero: 62,
+    id: "perneta",
+    nome: "Perneta",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Tem apenas uma perna.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Narrativo",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: [],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1,
+    },
+  },
 ];
