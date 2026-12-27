@@ -343,8 +343,9 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 
 | Modificador | Mana | Efeito |
 | --- | --- | --- |
-| Potência | Variável | Determina a magnitude de efeitos quantificáveis, como dano, cura, proteção, bônus, penalidades ou deslocamento. Só o dano tem custo definido por Fibonacci. |
-| Duração | A definir | Determina por quantos turnos o efeito permanece ativo. |
+| Potência | Fibonacci | Aplica-se a efeitos que exigem custo crescente, como o dano fixo da tabela abaixo. |
+| Controle | +1 a +5 | O efeito determina o grau. A duração é cobrada separadamente. |
+| Duração | +2 por unidade | Cada unidade acrescenta 1 turno em combate ou 5 minutos fora de combate. |
 | Poderosa | +3 | Dobra o dano e exige dois turnos completos. |
 | Rápida | +2 | Causa metade do dano sem gastar PA. Intervalo entre usos a definir. |
 | Alvo adicional | +1/alvo | Acrescenta alvos individuais. |
@@ -353,6 +354,21 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 | Tipo adicional | +1/tipo | O primeiro tipo é gratuito. Combine dano, cura, controle ou utilidade. |
 | Canalizar | +2 | Permite acumular na magia mais mana que a reserva pessoal. Transfira toda a mana disponível a cada turno até completar o custo. A reserva regenera normalmente. |
 | Seletiva | +2 | Escolha quem é afetado dentro da área. Por padrão, magias ofensivas em área também atingem aliados. |
+| Colossal | +1.000 por efeito | Cada aquisição acrescenta um novo efeito colossal à mesma magia, sem exigir vantagem específica. Exemplos incluem 500 de dano extra, área continental ou duração permanente. |
+
+Uma magia de área continental e duração permanente soma 2.000 de mana aos demais custos. Com 500 de dano extra, o adicional sobe para 3.000.
+
+##### Graus de Controle
+
+| Grau | Mana | Exemplos |
+| --- | --- | --- |
+| Leve | +1 | Distração, desequilíbrio ou impedir uma reação específica. |
+| Moderado | +2 | Lentidão, medo leve ou desarmamento. |
+| Forte | +3 | Imobilização, silêncio ou cegueira. |
+| Severo | +4 | Atordoamento, sono ou paralisia. |
+| Absoluto | +5 | Dominação mental, possessão ou controle completo das ações. |
+
+##### Potência de dano
 
 O dano fixo usa Fibonacci direto. Leia o custo total na tabela. A partir da terceira posição, cada custo soma os dois anteriores.
 
