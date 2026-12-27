@@ -336,6 +336,8 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 - Cada ponto em **Mente** → +1 magia conhecida.
 - Cada ponto em **Inteligência** → +2 magias conhecidas.
 - Uma conjuração comum custa **1 PA + custo de mana**. Ao canalizar ou conjurar por vários turnos, o personagem compromete **todos os PA de cada turno**, incluindo o de liberação, salvo vantagem específica.
+- **Movimento.** Durante a canalização, o personagem pode se deslocar como parte da conjuração, com redução de uma zona de movimento. O deslocamento padrão passa de Médio para Curto (até 3 m).
+- **Concentração.** Ao sofrer dano de um ataque durante a conjuração prolongada, teste Mente + Inteligência ou Espírito + Sabedoria. Para manter a concentração, o resultado deve superar o total da rolagem de ataque. Empate ou resultado inferior interrompe a conjuração.
 
 **Custos adicionais de modificadores:**
 
