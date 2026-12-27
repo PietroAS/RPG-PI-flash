@@ -211,9 +211,11 @@ Caso falhe no primeiro teste, o personagem entra em coma e o jogador precisa faz
 
 A mana total é igual a:
 
-> **Mana = Espírito × 2 + 1**
+> **Mana = Espírito × 2 + Especialização + 1**
 
-Recupera um valor igual ao **Espírito** a cada rodada.
+Jogador e mestre escolhem uma especialização coerente com a origem da magia. Some apenas o valor dela (zero se não houver investimento). Mana Expandida substitui o fator 2 por 5.
+
+Recupera um valor igual ao **Espírito** a cada rodada, até a reserva máxima. Com Regeneração de Energia, recupera **2 × Espírito** no total por rodada.
 
 ---
 
@@ -333,12 +335,21 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 - Base: **Mente + Especialização x ATR do defensor**.
 - Cada ponto em **Mente** → +1 magia conhecida.
 - Cada ponto em **Inteligência** → +2 magias conhecidas.
-- Conjurar custa **1 PA + custo de mana**.
+- Uma conjuração comum custa **1 PA + custo de mana**. Ao canalizar ou conjurar por vários turnos, o personagem compromete **todos os PA de cada turno**, incluindo o de liberação, salvo vantagem específica.
 
 **Custos adicionais de modificadores:**
 
-- +1 dano → (+1)
-- Poderosa (dano ×2, 1 rodada inteira) → (+2)
+O dano fixo usa Fibonacci direto. Leia o custo total na tabela. A partir da terceira posição, cada custo soma os dois anteriores.
+
+| Dano base | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mana | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 | 89 |
+
+- **Poderosa (+3)** dobra o dano e exige dois turnos completos.
+- **Canalizar (+2)** permite acumular mana acima da reserva pessoal. A cada turno, transfira toda a mana disponível até completar o custo. A reserva se regenera normalmente durante a canalização.
+- **Canalização Forçada (−2 por turno adicional obrigatório)** exige espera mesmo com mana suficiente.
+- **Preparação (−1 por elemento de preparação)** exige deixar a magia pronta antes do combate.
+- Magias ofensivas em área atingem aliados por padrão. **Não causa Fogo Amigo (+2)** protege os aliados.
 - Rápida (½ dano, sem custo de PA, a cada X turnos) → (+2)
 - Alvo adicional → (+1 cada)
 - Área → (+3 por zona)
@@ -731,14 +742,15 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 51  | Espírito Protetor            |  -3   | Uma entidade invisível o guarda; uma vez por sessão, bloqueia um ataque fatal.                             |
 | 52  | Imunidade Natural            |  -3   | Imune a doenças e venenos naturais.                                                                        |
 | 53  | Corpo Etéreo                 |  -4   | Pode se tornar intangível por 1 turno, evitando qualquer ataque físico. 3 vezes por dia.                   |
-| 54  | Afinidade Elemental Avançada |  -4   | Dobra o efeito de magias de seu elemento (ex: fogo causa o dobro de dano).                                 |
+| 54  | Afinidade Elemental Avançada |  -5   | Dobra o efeito de magias de seu elemento (ex: fogo causa o dobro de dano).                                 |
 | 55  | Vontade dos Deuses           |  -4   | Uma vez por campanha, pode pedir uma intervenção divina — o Mestre decide o efeito.                        |
 | 56  | Dom Empático                 |  -3   | Pode sentir emoções e intenções de outros seres próximos. +2 em interações sociais.                        |
-| 57  | Regeneração de Energia       |  -3   | Recupera +2 pontos de mana a cada turno.                                                                   |
+| 57  | Regeneração de Energia       |  -3   | Recupera 2 × Espírito de mana por rodada.                                                                   |
 | 58  | Mestre das Sombras           |  -4   | Pode se fundir a sombras por até 3 turnos, tornando-se invisível em áreas escuras.                         |
 | 59  | Passo Dimensional            |  -4   | Pode se teleportar a até 10 metros como ação bônus, 1x por combate.                                        |
 | 60  | Olhar Intimidador            |  -3   | Inimigos devem passar em teste de coragem (Espírito) ao enfrentá-lo pela primeira vez.                     |
 | 61  | Voar                         |  -3   | Ganha a capacidade de voar, a movimentação é triplicada                                                    |
+| 69 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
 
 ---
 
