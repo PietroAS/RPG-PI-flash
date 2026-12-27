@@ -349,8 +349,6 @@ O dano fixo usa Fibonacci direto. Leia o custo total na tabela. A partir da terc
 
 - **Poderosa (+3)** dobra o dano e exige dois turnos completos.
 - **Canalizar (+2)** permite acumular mana acima da reserva pessoal. A cada turno, transfira toda a mana disponível até completar o custo. A reserva se regenera normalmente durante a canalização.
-- **Canalização Forçada (−2 por turno adicional obrigatório)** exige espera mesmo com mana suficiente.
-- **Preparação (−1 por elemento de preparação)** exige deixar a magia pronta antes do combate.
 - Magias ofensivas em área atingem aliados por padrão. **Não causa Fogo Amigo (+2)** protege os aliados.
 - Rápida (½ dano, sem custo de PA, a cada X turnos) → (+2)
 - Alvo adicional → (+1 cada)
@@ -360,6 +358,75 @@ O dano fixo usa Fibonacci direto. Leia o custo total na tabela. A partir da terc
 
 Críticos funcionam como no físico: **dano dobrado, ignora metade da armadura**.  
 Ataques mágicos seguem as mesmas regras de ataque e defesa que ataques físicos, a menos que a magia descreva outra forma de resolução.
+
+#### Modificadores negativos
+
+O custo final mínimo é 1 de mana. Cada limitação só concede desconto uma vez. Modificadores contraditórios são incompatíveis. Só aplique descontos por restrições reais para a magia.
+
+Em Preparação, conte cada etapa distinta que exige tempo antes do combate. Desenhar um símbolo, encantá-lo e executar os gestos preparatórios são três elementos (−3 de mana). Se os mesmos gestos já renderam esse desconto, não conte também Gestual por eles.
+
+##### Conjuração
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Canalização Forçada | −2/turno | Exige turnos adicionais de conjuração. |
+| Preparação | −1/elemento | Exige etapas distintas antes do combate. |
+| Imobilidade | −1 | Impede o movimento durante a conjuração. |
+| Cântico | −1 | Exige pronunciar palavras audíveis. |
+| Gestual | −1 | Exige uma mão livre. |
+| Gestual Complexo | −2 | Exige ambas as mãos livres. |
+| Ritual | −3 | Exige construir um círculo ou espaço ritualístico. |
+| Concentração Frágil | −2 | Qualquer dano interrompe automaticamente a conjuração. |
+| Conjuração Exaustiva | −2 | Reduz em 1 os PA do próximo turno. |
+
+##### Componentes e recursos
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Catalisador | −1 | Exige um objeto específico. |
+| Componente Comum | −1 | Consome um material facilmente encontrado. |
+| Componente Incomum | −2 | Consome um material de disponibilidade limitada. |
+| Componente Raro | −3 | Consome um material difícil de obter. |
+| Sacrifício Vital | −2/PV | Consome pontos de vida do conjurador. |
+| Sacrifício de Equipamento | Variável | Destrói um equipamento durante a conjuração. |
+
+##### Restrições de utilização
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Recarga | −1/turno | Impede reutilizar a magia durante o período indicado. |
+| Uso Limitado | −2 | Permite até três usos por descanso. |
+| Uso Único | −4 | Permite um uso por descanso. |
+| Condição Temporal | −2 | Exige determinado período do dia. |
+| Condição Ambiental | −2 | Exige determinada condição ambiental. |
+| Condição Climática | −3 | Exige determinado fenômeno climático. |
+| Alvo Restrito | −1 | Afeta somente uma categoria de criaturas. |
+| Alvo Específico | −3 | Afeta somente um indivíduo previamente determinado. |
+
+##### Efeitos colaterais
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Autolesiva | −2 | O conjurador recebe parte do dano causado. |
+| Vulnerabilidade | −2 | Impõe uma penalidade à defesa após a conjuração. |
+| Instável | −2 | Acrescenta uma chance de falha. |
+| Recuo | −1 | Desloca o conjurador na direção oposta. |
+| Atordoamento | −3 | O conjurador perde o próximo turno. |
+| Esgotamento Mágico | −2/turno | Impede a regeneração de mana. |
+| Silenciamento | −2/turno | Impede novas conjurações. |
+| Descontrole | −2 | Parte do efeito é determinada aleatoriamente. |
+
+##### Limitações do efeito
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Efeito Retardado | −1/turno | O efeito ocorre após determinado número de turnos. |
+| Trajetória Visível | −1 | Permite perceber antecipadamente o percurso da magia. |
+| Área Anunciada | −2 | Revela antecipadamente a área que será atingida. |
+| Sustentação | Variável | Exige pagamento periódico de mana. |
+| Dissipação Fácil | −1 | Facilita a anulação da magia. |
+| Alcance Condicional | −1 | Exige uma condição adicional para alcançar o alvo. |
+| Efeito Interrompível | −2 | Interromper a concentração do conjurador pode encerrar o efeito. |
 
 ---
 
