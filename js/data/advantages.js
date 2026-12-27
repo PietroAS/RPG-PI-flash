@@ -2444,7 +2444,7 @@ export const advantages = [
     numero: 54,
     id: "afinidade-elemental-avancada",
     nome: "Afinidade Elemental Avançada",
-    custo: 4,
+    custo: 5,
     categoria: "Magia",
 
     descricao:
@@ -2601,35 +2601,21 @@ export const advantages = [
     custo: 3,
     categoria: "Magia",
 
-    descricao: "Recupera +2 de mana a cada turno.",
+    descricao: "Recupera 2 × Espírito de mana por rodada no total.",
 
     parametros: [],
 
     efeitos: [
       {
-        tipo: "Buff",
+        tipo: "Especial",
         alvo: "Self",
-
-        valor: {
-          operador: "+",
-          quantidade: 2,
-        },
-
+        valor: null,
         afetados: ["mana"],
-
         contexto: ["recuperacao"],
-
-        condicoes: [
-          {
-            condicao: "periodicidade",
-            valor: "turno",
-          },
-        ],
-
-        automatizavel: true,
+        condicoes: [],
+        automatizavel: false,
       },
     ],
-
     repeticoes: {
       permitido: false,
       maximo: 1,
@@ -3072,5 +3058,26 @@ export const advantages = [
       permitido: false,
       maximo: 1,
     },
+  },
+  {
+    numero: 69,
+    id: "mana-expandida",
+    nome: "Mana Expandida",
+    custo: 3,
+    categoria: "Magia",
+    descricao: "Mana máxima = 5 × Espírito + Especialização + 1.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: ["mana"],
+        contexto: ["mana_maxima"],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: { permitido: false, maximo: 1 },
   },
 ];
