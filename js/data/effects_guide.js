@@ -152,9 +152,17 @@ export const CONTEXTOS_EFEITO = [
   "percepcao_especial", // Permitir percepção especial
   "visao_parcial", // Permitir visão parcial em ambiente específico
 
+  // Suspensão temporária de uma habilidade do catálogo oficial.
+  // tipo Especial, habilidadeId aponta para o id do catálogo correspondente.
+  // valor null, afetados vazio. A suspensão só vale enquanto o efeito e
+  // todas as condições estiverem ativos. Não altera aquisições nem custos.
+  "suspender_vantagem",
+  "suspender_desvantagem",
+
   // Estados e itens especiais
   "intangibilidade", // Conceder estado de intangibilidade
   "invisibilidade", // Conceder estado de invisibilidade
   "adiar_incapacitacao", // Adiar a incapacitação
   "retorno_item", // Retornar item vinculado ao dono
 ];
+
