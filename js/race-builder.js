@@ -1,6 +1,6 @@
 import { races } from "./data/races.js";
 import { advantages } from "./data/advantages.js";
-import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=campos1";
+import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=export1";
 import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
 
 const disadvantages = [...baseDisadvantages];
@@ -164,6 +164,7 @@ function iniciar(host) {
           row.append(label);
         }
       }
+      select.addEventListener("refresh-trait",details);
       select.onchange = () => {
         refs[i] = select.value ? {id:select.value} : null;
         details();
@@ -189,15 +190,29 @@ function iniciar(host) {
     buildGroup("#skill", skills, [race.habilidade], 1, true);
   }
   const catalogs = {vantagens:benefits, desvantagens:disadvantages, skill:skills};
-  const openCreator = iniciarTracos(catalogs, (type,item) => {
+  const openCreator = iniciarTracos(catalogs, (type,item,action) => {
     const group = get("#" + type);
     const slots = [...group.querySelectorAll("div > select")];
     for (const select of slots) {
       const suffix = type === "skill" ? "" : " · " + item.custo + " pt";
+      if (action==="edit" || action==="delete") {
+        const option=[...select.options].find(o=>o.value===item.id);
+        if (!option) continue;
+        const selected=select.value===item.id;
+        if (action==="delete") {
+          option.remove();
+          if (selected) { select.value=""; select.onchange(); }
+        } else {
+          option.textContent=item.nome+suffix;
+          if (selected) select.dispatchEvent(new Event("refresh-trait"));
+        }
+        continue;
+      }
       const option = new Option(item.nome + suffix, item.id);
       if (type === "skill") select.querySelector("optgroup").append(option);
       else select.add(option);
     }
+    if (action==="edit" || action==="delete") { update(); return; }
     const target = type === "skill" ? slots[0] : slots.find(s => !s.value);
     if (target) {
       target.value = item.id;
@@ -280,3 +295,4 @@ function iniciar(host) {
 
 const host = document.getElementById("editorRacas");
 if (host) iniciar(host);
+
