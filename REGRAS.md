@@ -341,7 +341,7 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 
 #### Magia Livre e memorização
 
-Jogadores e mestre personalizam as escolas. Os sete elementos são Terra, Fogo, Água, Ar, Raio, Vida (Natureza) e Magia Arcana.
+Jogadores e mestre personalizam as escolas. Os dez elementos são Terra, Fogo, Água, Ar, Raio, Vida (Natureza), Magia Arcana, Luz, Sombra e Morte.
 
 Especialista em Feitiço (1 ponto) — Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.
 
@@ -799,7 +799,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 23  | Aura de Confiança   |  -1   | Pessoas tendem a acreditar e seguir suas palavras.                                    |
 | 24  | Resistência Mágica  |  -2   | Reduz em 2 o dano mágico recebido.                                                    |
 | 25  | Espírito Calmo      |  -1   | Não pode ser afetado por magias de pânico ou confusão.                                |
-| 26  | Ligação Elemental   |  -2   | Escolha um elemento (fogo, água, terra, ar). Recebe +2 em magias desse tipo.          |
+| 26  | Ligação Elemental   |  -2   | Escolha um dos dez elementos. Recebe +2 em magias desse tipo.          |
 | 27  | Treinamento Militar |  -2   | +2 em testes de estratégia, armas e disciplina.                                       |
 | 28  | Sorte em Combate    |  -2   | Uma vez por combate, pode ignorar um ataque que teria acertado.                       |
 | 29  | Sentido Místico     |  -1   | Percebe presenças mágicas e energias ocultas próximas.                                |
