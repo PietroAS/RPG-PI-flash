@@ -1,6 +1,6 @@
 import { races } from "./data/races.js";
 import { advantages } from "./data/advantages.js";
-import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=escolhas1";
+import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=suspensao1";
 import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
 
 const disadvantages = [...baseDisadvantages];
@@ -135,7 +135,7 @@ function iniciar(host) {
         const item = find(list, select.value);
         info.textContent = item?.descricao || "";
         for (const effect of item?.efeitos || []) {
-          if (!effect.afetados?.length) continue;
+          if (!effect.afetados?.length && !effect.habilidadeId) continue;
           const line = document.createElement("span");
           line.style.display = "block";
           line.textContent = resumoEfeito(effect);
@@ -295,6 +295,7 @@ function iniciar(host) {
 
 const host = document.getElementById("editorRacas");
 if (host) iniciar(host);
+
 
 
 
