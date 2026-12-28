@@ -3080,4 +3080,105 @@ export const advantages = [
     ],
     repeticoes: { permitido: false, maximo: 1 },
   },
+  {
+    "numero": 70,
+    "id": "especialista-em-feitico",
+    "nome": "Especialista em Feitiço",
+    "custo": 1,
+    "categoria": "Magia",
+    "descricao": "Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.",
+    "parametros": [
+      {
+        "id": "feitico",
+        "nome": "Feitiço conhecido",
+        "tipo": "texto",
+        "obrigatorio": true
+      }
+    ],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 71,
+    "id": "metamagia",
+    "nome": "Metamagia",
+    "custo": 2,
+    "categoria": "Magia",
+    "descricao": "Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 72,
+    "id": "dominio-elemental",
+    "nome": "Domínio Elemental",
+    "custo": 5,
+    "categoria": "Magia",
+    "descricao": "Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos.",
+    "parametros": [
+      {
+        "id": "elemento",
+        "nome": "Elemento",
+        "tipo": "selecao",
+        "obrigatorio": true,
+        "opcoes": [
+          "terra",
+          "fogo",
+          "agua",
+          "ar",
+          "raio",
+          "vida",
+          "arcana"
+        ]
+      }
+    ],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": true,
+      "maximo": 7
+    }
+  },
 ];
