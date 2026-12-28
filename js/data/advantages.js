@@ -1043,7 +1043,7 @@ export const advantages = [
     categoria: "Magia",
 
     descricao:
-      "Escolha um elemento (fogo, água, terra ou ar). Recebe +2 em magias desse tipo.",
+      "Escolha um dos dez elementos. Recebe +2 em magias desse tipo.",
 
     parametros: [
       {
@@ -1051,7 +1051,7 @@ export const advantages = [
         nome: "Elemento",
         tipo: "selecao",
         obrigatorio: true,
-        opcoes: ["fogo", "agua", "terra", "ar"],
+        opcoes: ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"],
       },
     ],
 
@@ -1690,7 +1690,7 @@ export const advantages = [
         nome: "Elemento",
         tipo: "selecao",
         obrigatorio: true,
-        opcoes: ["fogo", "agua", "terra", "ar"],
+        opcoes: ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"],
       },
     ],
 
@@ -2456,7 +2456,7 @@ export const advantages = [
         nome: "Elemento",
         tipo: "selecao",
         obrigatorio: true,
-        opcoes: ["fogo", "agua", "terra", "ar"],
+        opcoes: ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"],
       },
     ],
 
@@ -3152,15 +3152,7 @@ export const advantages = [
         "nome": "Elemento",
         "tipo": "selecao",
         "obrigatorio": true,
-        "opcoes": [
-          "terra",
-          "fogo",
-          "agua",
-          "ar",
-          "raio",
-          "vida",
-          "arcana"
-        ]
+        "opcoes": ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"]
       }
     ],
     "efeitos": [
@@ -3178,7 +3170,7 @@ export const advantages = [
     ],
     "repeticoes": {
       "permitido": true,
-      "maximo": 7
+      "maximo": 10
     }
   },
 ];
