@@ -1,3 +1,5 @@
+import { advantages } from "./data/advantages.js";
+import { disadvantages } from "./data/disadvantages.js";
 import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js";
 import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js";
 import { CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js";
@@ -60,6 +62,14 @@ function editorEfeitos(root,kind) {
         <label>Operação<select class="op"></select></label>
         <label>Quantidade<input type="number" min="0" step="any" required value="1"></label>
       </div>
+      <details class="extra"><summary>Detalhes do modificador</summary>
+        <div class="grid">
+          <label>Segunda aplicação<select class="second"><option value="">Nenhuma</option></select></label>
+          <label>Unidade<input class="unit" placeholder="Ex. turno"></label>
+          <label>Valor mínimo<input class="minimum" type="number" step="any"></label>
+          <label>Renovação<input class="renew" placeholder="Ex. combate"></label>
+        </div>
+      </details>
       <label><input class="auto" type="checkbox"> Automatizável</label>
       <details><summary>Condições do efeito (opcional)</summary>
         <small>Lista JSON do guia. Exemplo [{"condicao":"estado","valor":"invisivel"}]</small>
@@ -78,6 +88,7 @@ function editorEfeitos(root,kind) {
     const type = options(".type",TIPOS_EFEITO,negative?"Debuff":"Buff");
     const target = options(".target",ALVOS_EFEITO,"Self");
     const context = options(".context",CONTEXTOS_EFEITO);
+    const second = options(".second",CONTEXTOS_EFEITO);
     const op = options(".op",OPERADORES_EFEITO,negative?"-":"+");
     op.add(new Option("Sem modificador numérico",""));
     const amount = get("input");
@@ -107,6 +118,12 @@ function editorEfeitos(root,kind) {
       type.value=old.tipo;
       target.value=old.alvo;
       context.value=old.contexto[0] || "";
+      second.value=old.contexto[1] || "";
+      get(".unit").value=old.valor?.unidade ?? "";
+      get(".minimum").value=old.valor?.minimo ?? "";
+      get(".renew").value=old.valor?.renovacao ?? "";
+      get(".extra").open=!!(second.value || get(".unit").value || get(".minimum").value || get(".renew").value);
+      get(".conditions").parentElement.open=!!old.condicoes?.length;
       op.value=old.valor?.operador || "";
       amount.value=old.valor?.quantidade ?? 1;
       for (const box of boxes) box.checked=old.afetados.includes(box.value);
@@ -115,15 +132,19 @@ function editorEfeitos(root,kind) {
     }
     function read() {
       return {tipo:type.value, alvo:target.value,
-        valor:op.value ? {operador:op.value,quantidade:amount.valueAsNumber} : null,
+        valor:op.value ? {operador:op.value,quantidade:amount.valueAsNumber,
+          ...(get(".unit").value.trim() ? {unidade:get(".unit").value.trim()} : {}),
+          ...(get(".minimum").value ? {minimo:get(".minimum").valueAsNumber} : {}),
+          ...(get(".renew").value.trim() ? {renovacao:get(".renew").value.trim()} : {})} : null,
         afetados:boxes.filter(b=>b.checked).map(b=>b.value),
-        contexto:context.value ? [context.value] : [], condicoes:conditions.value.trim(), automatizavel:get(".auto").checked};
+        contexto:[...new Set([context.value,second.value].filter(Boolean))], condicoes:conditions.value.trim(), automatizavel:get(".auto").checked};
     }
     function preview() {
       amount.disabled = !op.value;
+      for (const sel of [".unit",".minimum",".renew"]) get(sel).disabled=!op.value;
       amount.setCustomValidity(op.value === "/" && amount.valueAsNumber === 0 ? "Não é possível dividir por zero." : "");
       const e = read();
-      get(".preview").textContent = !e.afetados.length ? "Marque pelo menos um campo."
+      get(".preview").textContent = !e.afetados.length ? "Sem restrição a um campo específico."
         : amount.validity.valid ? resumoEfeito(e) : "Confira a quantidade.";
     }
     card.oninput = preview;
@@ -176,11 +197,21 @@ export function iniciarTracos(catalogs, onSave) {
       input[type=checkbox]{display:inline;width:auto;accent-color:#23664e}
       #library{margin-bottom:1rem;padding:.75rem;border:1px solid var(--cor-borda);border-radius:8px}
       #library button{margin:.25rem .25rem .25rem 0}
-      #library pre{overflow:auto;max-height:17rem;font-size:.84rem}
+      #official pre, #library pre{overflow:auto;max-height:17rem;font-size:.84rem}
       #library button:disabled{opacity:.5;cursor:default}
       #library [role=status]{font-weight:bold}
       [hidden]{display:none!important}
     </style>
+    <details id="official">
+      <summary>Consultar catálogo oficial e usar como modelo</summary>
+      <label>Modelo oficial<select id="source"></select></label>
+      <small id="sourceInfo"></small>
+      <button id="useModel" type="button">Usar como base</button>
+      <button id="copyModel" type="button">Copiar código original</button>
+      <small id="modelNotice" role="status"></small>
+      <details><summary>Ver código original</summary><pre tabindex="0"></pre></details>
+      <small>Usar como base substitui os campos do formulário. A cópia só entra em Minhas criações quando você salvar. O catálogo oficial permanece intacto.</small>
+    </details>
     <section id="library">
       <strong>Minhas criações</strong>
       <select id="mine" aria-label="Criação salva"></select>
@@ -216,10 +247,11 @@ export function iniciarTracos(catalogs, onSave) {
       </details>
       <small id="hint"></small>
       <label>Descrição do efeito<textarea required rows="3" maxlength="1500" placeholder="Ex. Recebe +2 em testes de percepção debaixo d’água."></textarea></label>
-      <label>Escolha ao usar<select id="mode">
+      <label>Escolha ao usar<select id="mode" aria-describedby="modeHelp">
         <option value="">Sem parâmetro</option><option value="texto">Texto livre</option>
         <option value="selecao">Lista de opções</option>
       </select></label>
+      <small id="modeHelp">O que o jogador precisa definir ao adicionar a habilidade à raça? Deixe “Sem parâmetro” se ela já estiver completa. Use “Texto livre” para indicar uma fobia ou “Lista de opções” para escolher um elemento. Uma condição que muda durante o jogo, como estar em tamanho médio, pertence ao efeito.</small>
       <div id="parameter" hidden>
         <label>ID do parâmetro<input id="paramId" value="escolha" maxlength="60"></label>
         <label><input id="required" type="checkbox" checked> Escolha obrigatória</label>
@@ -390,8 +422,8 @@ export function iniciarTracos(catalogs, onSave) {
       }
     }
   }
-  function edit(duplicate) {
-    const row=read().find(r=>r.item.id===mine.value);
+  function edit(duplicate,source) {
+    const row=source || read().find(r=>r.item.id===mine.value);
     if (!row) return;
     const {type,item}=row;
     reset();
@@ -403,7 +435,8 @@ export function iniciarTracos(catalogs, onSave) {
     get("#title").value=item.nome+(duplicate?" (cópia)":"");
     get("#exportId").value=duplicate?"":row.exportId||slug(item.nome);
     category.value=item.categoria;
-    points.value=item.custo;
+    points.value=item.custo ?? "";
+    if (item.custo===null) get("#hint").textContent="O original tem custo variável. Informe o custo desta cópia para salvá-la.";
     get("textarea").value=item.descricao;
     get("#limit").value=item.repeticoes.maximo??0;
     get("#uses").value=item.usos?.quantidade||0;
@@ -421,6 +454,42 @@ export function iniciarTracos(catalogs, onSave) {
     get("button[type=submit]").textContent=duplicate?"Salvar cópia":"Salvar alterações";
     get("#title").focus();
   }
+  const source=get("#source"), official=get("#official"), entries=[];
+  for (const [title,list,type] of [
+    ["Vantagens",advantages.filter(a=>a.categoria!=="Racial"),"vantagens"],
+    ["Habilidades raciais",advantages.filter(a=>a.categoria==="Racial"),"skill"],
+    ["Desvantagens",disadvantages,"desvantagens"]
+  ]) {
+    const group=document.createElement("optgroup");
+    group.label=title;
+    for (const item of [...list].sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"))) {
+      group.append(new Option(item.nome+" · nº "+item.numero,String(entries.length)));
+      entries.push({type,item});
+    }
+    source.append(group);
+  }
+  const original=()=>entries[Number(source.value)];
+  const preview=official.querySelector("pre");
+  source.onchange=()=>{
+    const {item,type}=original();
+    get("#modelNotice").textContent="";
+    get("#sourceInfo").textContent=[names[type],item.categoria,item.custo===null?"Custo variável":item.custo+" pt",item.descricao].join(" · ");
+    preview.textContent=trecho([{data:item}]);
+  };
+  source.onchange();
+  get("#copyModel").onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(preview.textContent);
+      get("#modelNotice").textContent="Código original copiado.";
+    } catch {
+      preview.parentElement.open=true;
+      get("#modelNotice").textContent="Selecione o código na prévia para copiar.";
+    }
+  };
+  get("#useModel").onclick=()=>{
+    edit(true,structuredClone(original()));
+    official.open=false;
+  };
   get("#edit").onclick=()=>edit(false);
   get("#duplicate").onclick=()=>edit(true);
   get("#delete").onclick=()=>{
@@ -452,4 +521,5 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
+
 
