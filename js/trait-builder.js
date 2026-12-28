@@ -1,8 +1,8 @@
 import { advantages } from "./data/advantages.js";
 import { disadvantages } from "./data/disadvantages.js";
 import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js";
-import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js";
-import { CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js";
+import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=suspensao1";
+import { CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=suspensao1";
 
 const labels = {
   espirito:"Espírito", forca:"Força", resistencias:"Resistências", inteligencia:"Inteligência",
@@ -27,7 +27,18 @@ function label(id) {
   return id.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
 }
 
+const suspensions = {
+  suspender_vantagem: {titulo:"Suspender vantagem", lista:advantages},
+  suspender_desvantagem: {titulo:"Suspender desvantagem", lista:disadvantages}
+};
+
 export function resumoEfeito(e) {
+  const rule=suspensions[e.contexto[0]];
+  if (rule) {
+    const name=rule.lista.find(item=>item.id===e.habilidadeId)?.nome || e.habilidadeId;
+    const when=e.condicoes.map(conditionText).join(" e ");
+    return [rule.titulo,name,when].filter(Boolean).join(" · ");
+  }
   const fields = e.afetados.map(label).join(", ");
   const change = e.valor ? label(e.valor.operador) + e.valor.quantidade : label(e.tipo);
   const context = e.contexto.map(label).join(", ") || "Valor na ficha";
@@ -139,10 +150,14 @@ function editorEfeitos(root,kind) {
       <div class="grid">
         <label>Tipo de efeito<select class="type"></select></label>
         <label>Alvo<select class="target"></select></label>
-        <label>Aplicação<select class="context"><option value="">Valor na ficha</option></select></label>
+        <label class="normalContext">Aplicação<select class="context"><option value="">Valor na ficha</option></select></label>
+      </div>
+      <div class="suspension" hidden>
+        <label>Habilidade a suspender<select class="trait"></select></label>
+        <small>O personagem mantém a habilidade, mas ela fica sem efeito enquanto as condições abaixo forem atendidas. Quando elas deixam de valer, a habilidade volta a funcionar. Sem condições, a suspensão dura enquanto este efeito estiver ativo.</small>
       </div>
       <div class="fields"></div>
-      <div class="grid">
+      <div class="grid numeric">
         <label>Operação<select class="op"></select></label>
         <label>Quantidade<input type="number" min="0" step="any" required value="1"></label>
       </div>
@@ -179,9 +194,26 @@ function editorEfeitos(root,kind) {
       return select;
     }
     const type = options(".type",TIPOS_EFEITO,negative?"Debuff":"Buff");
+    for (const [id,rule] of Object.entries(suspensions)) type.add(new Option(rule.titulo,id));
+    const trait=get(".trait");
+    let previousType;
+    function showSuspension() {
+      const rule=suspensions[type.value];
+      if (rule && previousType!==type.value) {
+        trait.replaceChildren(new Option("Selecione uma habilidade oficial",""));
+        for (const item of [...rule.lista].sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR")))
+          trait.add(new Option(item.nome,item.id));
+      }
+      previousType=type.value;
+      trait.required=!!rule;
+      trait.disabled=!rule;
+      get(".suspension").hidden=!rule;
+      for (const sel of [".normalContext",".fields",".numeric",".extra"]) get(sel).hidden=!!rule;
+      return rule;
+    }
     const target = options(".target",ALVOS_EFEITO,"Self");
-    const context = options(".context",CONTEXTOS_EFEITO);
-    const second = options(".second",CONTEXTOS_EFEITO);
+    const context = options(".context",CONTEXTOS_EFEITO.filter(id=>!suspensions[id]));
+    const second = options(".second",CONTEXTOS_EFEITO.filter(id=>!suspensions[id]));
     const op = options(".op",OPERADORES_EFEITO,negative?"-":"+");
     op.add(new Option("Sem modificador numérico",""));
     const amount = get("input");
@@ -208,9 +240,10 @@ function editorEfeitos(root,kind) {
     }
     const conditions = conditionPicker(card,old?.condicoes || []);
     if (old) {
-      type.value=old.tipo;
+      type.value=suspensions[old.contexto[0]] ? old.contexto[0] : old.tipo;
+      if (showSuspension()) trait.value=old.habilidadeId;
       target.value=old.alvo;
-      context.value=old.contexto[0] || "";
+      context.value=suspensions[type.value] ? "" : old.contexto[0] || "";
       second.value=old.contexto[1] || "";
       get(".unit").value=old.valor?.unidade ?? "";
       get(".minimum").value=old.valor?.minimo ?? "";
@@ -224,6 +257,11 @@ function editorEfeitos(root,kind) {
 
     }
     function read() {
+      if (suspensions[type.value]) return {
+        tipo:"Especial", alvo:target.value, valor:null, afetados:[], contexto:[type.value],
+        habilidadeId:trait.value, condicoes:conditions(), extras:get(".conditions").value.trim(),
+        automatizavel:get(".auto").checked
+      };
       return {tipo:type.value, alvo:target.value,
         valor:op.value ? {operador:op.value,quantidade:amount.valueAsNumber,
           ...(get(".unit").value.trim() ? {unidade:get(".unit").value.trim()} : {}),
@@ -233,14 +271,17 @@ function editorEfeitos(root,kind) {
         contexto:[...new Set([context.value,second.value].filter(Boolean))], condicoes:conditions(), extras:get(".conditions").value.trim(), automatizavel:get(".auto").checked};
     }
     function preview() {
-      amount.disabled = !op.value;
-      for (const sel of [".unit",".minimum",".renew"]) get(sel).disabled=!op.value;
+      const suspension=showSuspension();
+      amount.disabled = !!suspension || !op.value;
+      for (const sel of [".unit",".minimum",".renew"]) get(sel).disabled=amount.disabled;
       amount.setCustomValidity(op.value === "/" && amount.valueAsNumber === 0 ? "Não é possível dividir por zero." : "");
       const e = read();
-      get(".preview").textContent = !e.afetados.length ? "Sem restrição a um campo específico."
+      get(".preview").textContent = suspension ? (trait.value ? resumoEfeito(e) : "Escolha a habilidade a suspender.") : !e.afetados.length ? "Sem restrição a um campo específico."
         : amount.validity.valid ? resumoEfeito(e) : "Confira a quantidade.";
     }
     card.oninput = preview;
+    card.onchange = preview;
+    get(".when").onclick = () => queueMicrotask(preview);
     get(".removeEffect").onclick = () => { cards.delete(card); card.remove(); };
     cards.set(card,read);
     preview();
@@ -309,8 +350,8 @@ export function iniciarTracos(catalogs, onSave) {
       <details><summary>Ver código original</summary><pre tabindex="0"></pre></details>
       <small>Usar como base substitui os campos do formulário. A cópia só entra em Minhas criações quando você salvar. O catálogo oficial permanece intacto.</small>
     </details>
-    <section id="library">
-      <strong>Minhas criações</strong>
+    <details id="library">
+      <summary>Minhas criações</summary>
       <select id="mine" aria-label="Criação salva"></select>
       <div id="actions">
         <button id="edit">Editar</button><button id="duplicate">Duplicar</button><button id="delete">Excluir</button>
@@ -322,7 +363,7 @@ export function iniciarTracos(catalogs, onSave) {
         <div id="downloads"></div>
       </details>
       <small role="status"></small>
-    </section>
+    </details>
     <form>
       <div class="grid">
         <label>Tipo de criação<select id="kind"></select></label>
@@ -335,7 +376,6 @@ export function iniciarTracos(catalogs, onSave) {
       <details>
         <summary>Dados do catálogo e limites de uso</summary>
         <div class="grid">
-          <label>ID para exportação<input id="exportId" maxlength="100" placeholder="Gerado pelo nome"></label>
           <label>Máximo de aquisições<input id="limit" type="number" min="0" value="1" required></label>
           <label>Usos por período<input id="uses" type="number" min="0" value="0" required></label>
           <label>Período<select id="period"><option value="combate">Combate</option><option value="turno">Turno</option><option value="dia">Dia</option><option value="sessao">Sessão</option><option value="campanha">Campanha</option></select></label>
@@ -434,6 +474,9 @@ export function iniciarTracos(catalogs, onSave) {
     }
     const efeitos = effects.read();
     for (const e of efeitos) {
+      const rule=suspensions[e.contexto[0]];
+      if (rule && !rule.lista.some(item=>item.id===e.habilidadeId))
+        return fail("Escolha a habilidade que será suspensa.");
       try {
         const extra=JSON.parse(e.extras || "[]");
         delete e.extras;
@@ -462,7 +505,7 @@ export function iniciarTracos(catalogs, onSave) {
     const item = {id:editing || crypto.randomUUID(), nome, descricao, custo, categoria:category.value,
       parametros, efeitos, repeticoes:{permitido:max!==1,maximo:max||null}};
     if (uses) item.usos={quantidade:uses,periodo:get("#period").value};
-    const exportId=slug(get("#exportId").value.trim() || nome);
+    const exportId=slug(nome);
     try {
       const saved = read();
       const matches = x => x.id!==editing && normalize(x.nome) === normalize(nome);
@@ -477,8 +520,7 @@ export function iniciarTracos(catalogs, onSave) {
         saved[i]=row;
       } else saved.push(row);
       const plan=planejar(saved);
-      if (plan.some((p,i)=>p.ajustado && saved[i].exportId && p.local===item.id))
-        return fail("ID já usado. Escolha outro em Dados do catálogo.");
+      row.exportId=plan.find(p=>p.local===item.id).data.id;
       localStorage.setItem(storageKey,JSON.stringify(saved));
     } catch {
       return fail("Não foi possível salvar. Confira o armazenamento do navegador.");
@@ -489,7 +531,7 @@ export function iniciarTracos(catalogs, onSave) {
     reset();
     render(item.id);
     onSave(type,item,action);
-    if (action==="edit") panel.open=true;
+    if (action==="edit") { panel.open=true; get("#library").open=true; }
   };
   configure();
   const mine=get("#mine"), notice=get("#library [role=status]");
@@ -540,7 +582,6 @@ export function iniciarTracos(catalogs, onSave) {
     kind.disabled=!duplicate;
     configure();
     get("#title").value=item.nome+(duplicate?" (cópia)":"");
-    get("#exportId").value=duplicate?"":row.exportId||slug(item.nome);
     category.value=item.categoria;
     points.value=item.custo ?? "";
     if (item.custo===null) get("#hint").textContent="O original tem custo variável. Informe o custo desta cópia para salvá-la.";
@@ -628,6 +669,7 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
+
 
 
 
