@@ -1,3 +1,5 @@
+import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js";
+import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js";
 import { CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js";
 
 const labels = {
@@ -42,7 +44,8 @@ function editorEfeitos(root,kind) {
     groups.get(group).push(id);
   }
 
-  root.querySelector("#addEffect").onclick = () => {
+  root.querySelector("#addEffect").onclick = () => add();
+  function add(old) {
     const negative = kind.value === "desvantagens";
     const card = document.createElement("fieldset");
     card.innerHTML = `
@@ -57,6 +60,11 @@ function editorEfeitos(root,kind) {
         <label>Operação<select class="op"></select></label>
         <label>Quantidade<input type="number" min="0" step="any" required value="1"></label>
       </div>
+      <label><input class="auto" type="checkbox"> Automatizável</label>
+      <details><summary>Condições do efeito (opcional)</summary>
+        <small>Lista JSON do guia. Exemplo [{"condicao":"estado","valor":"invisivel"}]</small>
+        <textarea class="conditions" rows="3" aria-label="Condições em JSON" placeholder="[]"></textarea>
+      </details>
       <small class="preview" aria-live="polite"></small>
       <button type="button">Remover efeito</button>`;
     container.append(card);
@@ -94,11 +102,22 @@ function editorEfeitos(root,kind) {
       section.append(grid);
       get(".fields").append(section);
     }
+    const conditions = get(".conditions");
+    if (old) {
+      type.value=old.tipo;
+      target.value=old.alvo;
+      context.value=old.contexto[0] || "";
+      op.value=old.valor?.operador || "";
+      amount.value=old.valor?.quantidade ?? 1;
+      for (const box of boxes) box.checked=old.afetados.includes(box.value);
+      get(".auto").checked=old.automatizavel;
+      if (old.condicoes?.length) conditions.value=JSON.stringify(old.condicoes,null,2);
+    }
     function read() {
       return {tipo:type.value, alvo:target.value,
         valor:op.value ? {operador:op.value,quantidade:amount.valueAsNumber} : null,
         afetados:boxes.filter(b=>b.checked).map(b=>b.value),
-        contexto:context.value ? [context.value] : [], condicoes:[], automatizavel:false};
+        contexto:context.value ? [context.value] : [], condicoes:conditions.value.trim(), automatizavel:get(".auto").checked};
     }
     function preview() {
       amount.disabled = !op.value;
@@ -111,10 +130,10 @@ function editorEfeitos(root,kind) {
     get("button").onclick = () => { cards.delete(card); card.remove(); };
     cards.set(card,read);
     preview();
-    type.focus();
+    if (!old) type.focus();
   };
   return {
-    read: () => Array.from(cards.values(),read=>read()),
+    add, read: () => Array.from(cards.values(),read=>read()),
     clear() { container.replaceChildren(); cards.clear(); }
   };
 }
@@ -154,7 +173,28 @@ export function iniciarTracos(catalogs, onSave) {
       .checks input {display:inline;width:auto;accent-color:#23664e;margin-right:.5rem}
       .preview {padding:.65rem 0;font-weight:bold}
       #addEffect {margin:.6rem 0}
+      input[type=checkbox]{display:inline;width:auto;accent-color:#23664e}
+      #library{margin-bottom:1rem;padding:.75rem;border:1px solid var(--cor-borda);border-radius:8px}
+      #library button{margin:.25rem .25rem .25rem 0}
+      #library pre{overflow:auto;max-height:17rem;font-size:.84rem}
+      #library button:disabled{opacity:.5;cursor:default}
+      #library [role=status]{font-weight:bold}
+      [hidden]{display:none!important}
     </style>
+    <section id="library">
+      <strong>Minhas criações</strong>
+      <select id="mine" aria-label="Criação salva"></select>
+      <div id="actions">
+        <button id="edit">Editar</button><button id="duplicate">Duplicar</button><button id="delete">Excluir</button>
+        <button id="copy">Copiar código</button><button id="js">Baixar .JS</button><button id="txt">Baixar .TXT</button>
+        <details><summary id="destination"></summary><pre id="code" tabindex="0"></pre></details>
+        <small>Copie o trecho ou use o TXT para inserir antes de ]; no catálogo. O JS é um módulo separado só com as criações selecionadas. Preserve os arquivos originais.</small>
+      </div>
+      <details id="batch"><summary>Exportar todos por catálogo</summary>
+        <div id="downloads"></div>
+      </details>
+      <small role="status"></small>
+    </section>
     <form>
       <div class="grid">
         <label>Tipo de criação<select id="kind"></select></label>
@@ -164,6 +204,16 @@ export function iniciarTracos(catalogs, onSave) {
         <label>Categoria<select id="category"></select></label>
         <label>Pontos<input id="points" type="number" min="1" step="1" required value="1"></label>
       </div>
+      <details>
+        <summary>Dados do catálogo e limites de uso</summary>
+        <div class="grid">
+          <label>ID para exportação<input id="exportId" maxlength="100" placeholder="Gerado pelo nome"></label>
+          <label>Máximo de aquisições<input id="limit" type="number" min="0" value="1" required></label>
+          <label>Usos por período<input id="uses" type="number" min="0" value="0" required></label>
+          <label>Período<select id="period"><option value="combate">Combate</option><option value="turno">Turno</option><option value="dia">Dia</option><option value="sessao">Sessão</option><option value="campanha">Campanha</option></select></label>
+        </div>
+        <small>Zero indica sem limite. O número é calculado a partir do catálogo atual. Confira a numeração antes de colar exportações parciais.</small>
+      </details>
       <small id="hint"></small>
       <label>Descrição do efeito<textarea required rows="3" maxlength="1500" placeholder="Ex. Recebe +2 em testes de percepção debaixo d’água."></textarea></label>
       <label>Escolha ao usar<select id="mode">
@@ -171,6 +221,8 @@ export function iniciarTracos(catalogs, onSave) {
         <option value="selecao">Lista de opções</option>
       </select></label>
       <div id="parameter" hidden>
+        <label>ID do parâmetro<input id="paramId" value="escolha" maxlength="60"></label>
+        <label><input id="required" type="checkbox" checked> Escolha obrigatória</label>
         <label>Nome do parâmetro<input id="field" maxlength="60" placeholder="Ex. Elemento"></label>
         <label id="values">Opções separadas por vírgula<input id="choices" maxlength="500" placeholder="Fogo, Água, Terra, Ar"></label>
       </div>
@@ -216,7 +268,11 @@ export function iniciarTracos(catalogs, onSave) {
   kind.onchange = configure;
   mode.onchange = parameter;
   form.oninput = () => { error.textContent = ""; };
+  let editing = null;
   function reset() {
+    editing = null;
+    kind.disabled = false;
+    get("button[type=submit]").textContent="Salvar criação";
     effects.clear();
     form.reset();
     error.textContent = "";
@@ -236,7 +292,9 @@ export function iniciarTracos(catalogs, onSave) {
     if (mode.value) {
       const label = get("#field").value.trim();
       if (!label) return fail("Informe o nome do parâmetro.");
-      const p = {id:"escolha", nome:label, tipo:mode.value, obrigatorio:true};
+      const id=get("#paramId").value.trim();
+      if (!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(id)) return fail("Use um ID de parâmetro sem espaços, começando com letra.");
+      const p = {id, nome:label, tipo:mode.value, obrigatorio:get("#required").checked};
       if (mode.value === "selecao") {
         p.opcoes = get("#choices").value.split(",").map(v => v.trim()).filter(Boolean);
         if (p.opcoes.length < 2 || new Set(p.opcoes.map(normalize)).size !== p.opcoes.length)
@@ -245,25 +303,148 @@ export function iniciarTracos(catalogs, onSave) {
       parametros.push(p);
     }
     const efeitos = effects.read();
-    if (efeitos.some(e => !e.afetados.length))
-      return fail("Selecione ao menos um campo por efeito ou remova o efeito vazio.");
-    const item = {id:crypto.randomUUID(), nome, descricao, custo, categoria:category.value,
-      parametros, efeitos, repeticoes:{permitido:false,maximo:1}};
+    for (const e of efeitos) {
+      try {
+        e.condicoes=JSON.parse(e.condicoes || "[]");
+        if (!Array.isArray(e.condicoes) || e.condicoes.some(c =>
+          typeof c?.condicao !== "string" || !c.condicao.trim() ||
+          Object.keys(c).some(k=>!PROPRIEDADES_CONDICAO.includes(k)) ||
+          ["valor","valores","alvoParametro"].filter(k=>k in c).length>1 ||
+          ("valores" in c && !Array.isArray(c.valores)) ||
+          ("campo" in c && !CAMPOS_AFETAVEIS.includes(c.campo)) ||
+          ("comparacao" in c && !OPERADORES_COMPARACAO.includes(c.comparacao)) ||
+          ("alvoParametro" in c && !parametros.some(p=>p.id===c.alvoParametro)))) throw Error();
+      } catch { return fail("Revise a lista JSON de condições e os IDs conforme o guia de efeitos."); }
+    }
+    if (efeitos.some(e => !e.afetados.length && !e.contexto.length && e.tipo!=="Narrativo" && e.tipo!=="Especial"))
+      return fail("Selecione um campo ou uma aplicação para cada efeito numérico.");
+    const max=get("#limit").valueAsNumber, uses=get("#uses").valueAsNumber;
+    if (![max,uses].every(Number.isSafeInteger)) return fail("Revise os limites de uso.");
+    const item = {id:editing || crypto.randomUUID(), nome, descricao, custo, categoria:category.value,
+      parametros, efeitos, repeticoes:{permitido:max!==1,maximo:max||null}};
+    if (uses) item.usos={quantidade:uses,periodo:get("#period").value};
+    const exportId=slug(get("#exportId").value.trim() || nome);
     try {
       const saved = read();
-      const matches = x => normalize(x.nome) === normalize(nome);
+      const matches = x => x.id!==editing && normalize(x.nome) === normalize(nome);
       if (catalogs[type].some(matches) || saved.some(x => x.type === type && matches(x.item)))
         return fail("Já existe uma criação desse tipo com esse nome.");
-      localStorage.setItem(storageKey, JSON.stringify([...saved,{type,item}]));
+      const row={type,item,exportId};
+      if (editing) {
+        const i=saved.findIndex(r=>r.item.id===editing);
+        if (i<0) return fail("Criação removida em outra aba.");
+        if (linked(editing) && JSON.stringify(saved[i].item.parametros)!==JSON.stringify(parametros))
+          return fail("Há uma raça vinculada. Duplique a criação para mudar os parâmetros.");
+        saved[i]=row;
+      } else saved.push(row);
+      const plan=planejar(saved);
+      if (plan.some((p,i)=>p.ajustado && saved[i].exportId && p.local===item.id))
+        return fail("ID já usado. Escolha outro em Dados do catálogo.");
+      localStorage.setItem(storageKey,JSON.stringify(saved));
     } catch {
       return fail("Não foi possível salvar. Confira o armazenamento do navegador.");
     }
-    catalogs[type].push(item);
+    const action=editing?"edit":"add";
+    if (editing) Object.assign(catalogs[type].find(x=>x.id===editing),item);
+    else catalogs[type].push(item);
     reset();
-    onSave(type,item);
+    render(item.id);
+    onSave(type,item,action);
+    if (action==="edit") panel.open=true;
   };
   configure();
+  const mine=get("#mine"), notice=get("#library [role=status]");
+  function linked(id) {
+    const races=JSON.parse(localStorage.getItem("pi-flash.racas.v1") || "[]");
+    return races.some(r=>[...r.vantagens,...r.desvantagens,r.habilidade].some(x=>x?.id===id));
+  }
+  function render(id) {
+    const rows=read(), plan=planejar(rows);
+    mine.replaceChildren();
+    for (const {type,item} of rows) mine.add(new Option(names[type]+" · "+item.nome,item.id));
+    if (id && plan.some(p=>p.local===id)) mine.value=id;
+    if (!rows.length) mine.add(new Option("Nenhuma criação salva",""));
+    mine.disabled=get("#actions").hidden=get("#batch").hidden=!rows.length;
+    const current=plan.find(p=>p.local===mine.value);
+    notice.textContent="";
+    if (!current) return;
+    const single=[current], code=trecho(single);
+    get("#destination").textContent="Prévia · "+current.file+".js · nº "+current.data.numero+" · "+current.data.id;
+    get("#code").textContent=code;
+    get("#copy").onclick=async()=>{
+      try { await navigator.clipboard.writeText(code); notice.textContent="Código copiado."; }
+      catch { get("#destination").parentElement.open=true; notice.textContent="Copie o trecho na prévia ou baixe o TXT."; }
+    };
+    get("#js").onclick=()=>baixar(current.data.id+".js",modulo(single));
+    get("#txt").onclick=()=>baixar(current.data.id+".txt",code);
+    const downloads=get("#downloads");
+    downloads.replaceChildren();
+    for (const file of ["advantages","disadvantages"]) {
+      const items=plan.filter(p=>p.file===file);
+      if (!items.length) continue;
+      for (const ext of ["js","txt"]) {
+        const b=document.createElement("button");
+        b.textContent=(file==="advantages"?"Vantagens e raciais":"Desvantagens")+" ("+items.length+") ."+ext;
+        b.onclick=()=>baixar(file+"-novos."+ext,ext==="js"?modulo(items):trecho(items));
+        downloads.append(b);
+      }
+    }
+  }
+  function edit(duplicate) {
+    const row=read().find(r=>r.item.id===mine.value);
+    if (!row) return;
+    const {type,item}=row;
+    reset();
+    panel.open=true;
+    editing=duplicate?null:item.id;
+    kind.value=type;
+    kind.disabled=!duplicate;
+    configure();
+    get("#title").value=item.nome+(duplicate?" (cópia)":"");
+    get("#exportId").value=duplicate?"":row.exportId||slug(item.nome);
+    category.value=item.categoria;
+    points.value=item.custo;
+    get("textarea").value=item.descricao;
+    get("#limit").value=item.repeticoes.maximo??0;
+    get("#uses").value=item.usos?.quantidade||0;
+    get("#period").value=item.usos?.periodo||"combate";
+    const p=item.parametros[0];
+    if (p) {
+      mode.value=p.tipo;
+      get("#field").value=p.nome;
+      get("#paramId").value=p.id;
+      get("#required").checked=p.obrigatorio;
+      get("#choices").value=p.opcoes?.join(", ")||"";
+    }
+    parameter();
+    item.efeitos.forEach(e=>effects.add(e));
+    get("button[type=submit]").textContent=duplicate?"Salvar cópia":"Salvar alterações";
+    get("#title").focus();
+  }
+  get("#edit").onclick=()=>edit(false);
+  get("#duplicate").onclick=()=>edit(true);
+  get("#delete").onclick=()=>{
+    try {
+      const id=mine.value, rows=read(), row=rows.find(r=>r.item.id===id);
+      if (!row) return;
+      if (linked(id)) {
+        notice.textContent="Uma raça salva usa esta criação. Remova o vínculo antes de excluir.";
+        return;
+      }
+      if (!confirm("Excluir “"+row.item.nome+"” deste navegador?")) return;
+      localStorage.setItem(storageKey,JSON.stringify(rows.filter(r=>r!==row)));
+      const list=catalogs[row.type], index=list.findIndex(x=>x.id===id);
+      if (index>=0) list.splice(index,1);
+      if (editing===id) {reset();panel.open=true;}
+      onSave(row.type,row.item,"delete");
+      render();
+      notice.textContent="Criação excluída.";
+    } catch { notice.textContent="Falha ao excluir. Confira o armazenamento local."; }
+  };
+  mine.onchange=()=>render(mine.value);
+  try { render(); } catch { notice.textContent="Não foi possível abrir as criações."; }
   return type => {
+    if (editing) reset();
     kind.value = type;
     configure();
     panel.open = true;
@@ -271,3 +452,4 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
+
