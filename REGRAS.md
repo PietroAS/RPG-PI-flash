@@ -339,6 +339,20 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 - **Movimento.** Durante a canalização, o personagem pode se deslocar como parte da conjuração, com redução de uma zona de movimento. O deslocamento padrão passa de Médio para Curto (até 3 m).
 - **Concentração.** Ao sofrer dano de um ataque durante a conjuração prolongada, teste Mente + Inteligência ou Espírito + Sabedoria. Para manter a concentração, o resultado deve superar o total da rolagem de ataque. Empate ou resultado inferior interrompe a conjuração.
 
+#### Magia Livre e memorização
+
+Jogadores e mestre personalizam as escolas. Os sete elementos são Terra, Fogo, Água, Ar, Raio, Vida (Natureza) e Magia Arcana.
+
+Especialista em Feitiço (1 ponto) — Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.
+
+Metamagia (2 pontos) — Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.
+
+Domínio Elemental (5 pontos) — Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos.
+
+É possível combinar elementos dominados. Improvisar não ocupa espaço de conhecimento. Memorizar uma criação ocupa um dos espaços de Mente + 2 × Inteligência e permite conjurá-la por 1 PA básico. Salvar um favorito não concede memorização.
+
+Exemplo — com Domínio de Fogo, a Bola de Fogo memorizada custa 1 PA básico. Para alterar sua potência, improvise por 2 PA ou use Especialista nesse feitiço ou Metamagia por 1 PA. Os modificadores de tempo e ações continuam valendo.
+
 #### Modificadores positivos
 
 | Modificador | Mana | Efeito |
@@ -790,6 +804,8 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 28  | Sorte em Combate    |  -2   | Uma vez por combate, pode ignorar um ataque que teria acertado.                       |
 | 29  | Sentido Místico     |  -1   | Percebe presenças mágicas e energias ocultas próximas.                                |
 | 30  | Espírito de Equipe  |  -1   | Aliados próximos recebem +1 em rolagens quando trabalham junto com você.              |
+| 71 | Metamagia | -2 | Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
+| 70 | Especialista em Feitiço | -1 | Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
 
 ### 💎 Vantagens Maiores (3–5 Pontos)
 
@@ -827,6 +843,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 60  | Olhar Intimidador            |  -3   | Inimigos devem passar em teste de coragem (Espírito) ao enfrentá-lo pela primeira vez.                     |
 | 61  | Voar                         |  -3   | Ganha a capacidade de voar, a movimentação é triplicada                                                    |
 | 69 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
+| 72 | Domínio Elemental | -5 | Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos. |
 
 ---
 
