@@ -21,7 +21,7 @@ const labels = {
   "*":"×", "/":"÷", "-":"−"
 };
 function label(id) {
-  if (labels[id]) return labels[id];
+  if (Object.hasOwn(labels,id)) return labels[id];
   const part = id.match(/^(pv|ar)_(.+)$/);
   if (part) return labels[part[1]] + " · " + label(part[2]);
   return id.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
@@ -32,6 +32,90 @@ export function resumoEfeito(e) {
   const change = e.valor ? label(e.valor.operador) + e.valor.quantidade : label(e.tipo);
   const context = e.contexto.map(label).join(", ") || "Valor na ficha";
   return [label(e.alvo),context,fields,change].join(" · ");
+}
+
+function parameterId(name) {
+  const id=slug(name).replace(/-([a-z0-9])/g,(_,letter)=>letter.toUpperCase());
+  return /^[0-9]/.test(id) ? "escolha"+id : id;
+}
+
+const sizes = {tamanho_minusculo:"Minúsculo",tamanho_pequeno:"Pequeno",tamanho_medio:"Médio",tamanho_grande:"Grande"};
+const words = {
+  tipo_teste:"Tipo de teste", tipo_dano:"Tipo de dano", tipo_golpe:"Tipo de golpe", tipo_arma:"Tipo de arma",
+  categoria_arma:"Categoria da arma", material_arma:"Material da arma", tipo_ataque:"Tipo de ataque",
+  tipo_aprendizado:"Tipo de aprendizado", tipo_acao:"Tipo de ação", interacao:"Interação", acao:"Ação",
+  distancia:"Distância", valor_campo:"Valor na ficha", dependencia_nao_saciada:"Dependência não satisfeita",
+  ocorrencias:"Ocorrências", intimidacao:"Intimidação", lembranca:"Lembrança", mao_secundaria:"Mão secundária",
+  reacao:"Reação", percepcao_visual:"Percepção visual", percepcao_auditiva:"Percepção auditiva",
+  localizacao_sons:"Localização de sons", equilibrio:"Equilíbrio", superficie_estreita:"Superfície estreita",
+  fisico:"Físico", pericia:"Perícia", panico:"Pânico", doenca:"Doença", proximo:"Próximo", magico:"Mágico",
+  confusao:"Confusão", estrategia:"Estratégia", presenca_magica:"Presença mágica", furia:"Fúria",
+  falha_critica:"Falha crítica", possessao:"Possessão", invisivel:"Invisível", bonus:"Bônus", fisico_prolongado:"Físico prolongado",
+  social_emocao:"Emoção", social_intencao:"Intenção", social_confianca:"Confiança", cooperacao:"Cooperação",
+  npc_sensivel:"Personagem sensível", memorizacao:"Memorização", umido:"Úmido", percepcao_mentiras:"Perceber mentiras",
+  manipulacao:"Manipulação", visao:"Visão", orientacao:"Orientação", comunicacao_social:"Comunicação social",
+  concentracao:"Concentração", sucesso_critico:"Sucesso crítico", em_combate:"Em combate"
+};
+function readable(value) {
+  return Object.hasOwn(words,value) ? words[value] : label(String(value));
+}
+function conditionText(c) {
+  if (c.alvoParametro) return "Usar a escolha do jogador";
+  const values=c.valores ?? (c.valor!==undefined ? [c.valor] : []);
+  const text=values.map(v=>sizes[v] || readable(v)).join(" ou ");
+  const sign={"!=":"Exceto",">=":"Pelo menos","<=":"Até","<":"Menos de",">":"Mais de","=":"Igual a"};
+  return [c.campo && readable(c.campo),sign[c.comparacao],text,c.unidade].filter(Boolean).join(" ") || readable(c.condicao);
+}
+const groups=new Map();
+function preset(group,c) {
+  if (!groups.has(group)) groups.set(group,new Map());
+  groups.get(group).set(conditionText(c),c);
+}
+for (const valor of Object.keys(sizes)) preset("Tamanho",{condicao:"estado",valor});
+for (const valor of ["em_combate","descansando","voando","invisibilidade"]) preset("Estado",{condicao:"estado",valor});
+for (const item of [...advantages,...disadvantages]) {
+  for (const effect of item.efeitos) {
+    for (const c of effect.condicoes) preset(readable(c.condicao),c.alvoParametro ? {...c,alvoParametro:"@escolha"} : c);
+  }
+}
+
+function conditionPicker(card,initial) {
+  const get=s=>card.querySelector(s);
+  const group=get(".group"), choice=get(".choice"), active=get(".activeConditions");
+  const selected=structuredClone(initial);
+  for (const name of groups.keys()) group.add(new Option(name,name));
+  function options() {
+    choice.replaceChildren();
+    for (const text of groups.get(group.value).keys()) choice.add(new Option(text,text));
+  }
+  function draw() {
+    active.replaceChildren();
+    if (!selected.length) active.textContent="Sem condições. O efeito vale sempre que a habilidade for usada.";
+    selected.forEach((c,i)=>{
+      const row=document.createElement("div"), remove=document.createElement("button");
+      const title=(sizes[c.valor]?"Tamanho":readable(c.condicao))+" · "+conditionText(c);
+      remove.type="button";
+      remove.textContent="Remover";
+      remove.ariaLabel="Remover condição "+title;
+      remove.onclick=()=>{selected.splice(i,1);draw();};
+      row.append(title,remove);
+      active.append(row);
+    });
+  }
+  group.onchange=options;
+  get(".include").onclick=()=>{
+    const c=groups.get(group.value).get(choice.value);
+    if (group.value==="Tamanho") {
+      const index=selected.findIndex(x=>x.condicao==="estado" && sizes[x.valor] && !x.comparacao);
+      if (index>=0) selected.splice(index,1);
+    }
+    if (!selected.some(x=>x.condicao===c.condicao && (c.alvoParametro ? x.alvoParametro : conditionText(x)===conditionText(c)))) selected.push({...c});
+    draw();
+  };
+  options();
+  draw();
+  get(".when").open=selected.length>0;
+  return ()=>structuredClone(selected);
 }
 
 function editorEfeitos(root,kind) {
@@ -64,19 +148,28 @@ function editorEfeitos(root,kind) {
       </div>
       <details class="extra"><summary>Detalhes do modificador</summary>
         <div class="grid">
-          <label>Segunda aplicação<select class="second"><option value="">Nenhuma</option></select></label>
+          <label>Segunda aplicação (opcional)<select class="second"><option value="">Nenhuma</option></select>
+            <small>O mesmo bônus ou penalidade também vale em outra situação? Se você escolheu Ataque acima, selecione Defesa aqui para ganhar o mesmo +1 ao atacar ou se defender. O bônus não dobra. Se valer só para atacar, deixe “Nenhuma”.</small></label>
           <label>Unidade<input class="unit" placeholder="Ex. turno"></label>
           <label>Valor mínimo<input class="minimum" type="number" step="any"></label>
           <label>Renovação<input class="renew" placeholder="Ex. combate"></label>
         </div>
       </details>
       <label><input class="auto" type="checkbox"> Automatizável</label>
-      <details><summary>Condições do efeito (opcional)</summary>
-        <small>Lista JSON do guia. Exemplo [{"condicao":"estado","valor":"invisivel"}]</small>
-        <textarea class="conditions" rows="3" aria-label="Condições em JSON" placeholder="[]"></textarea>
+      <details class="when"><summary>Condições do efeito (opcional)</summary>
+        <small>Quando o efeito deve valer? Selecione uma situação e toque em “Adicionar condição”. Se adicionar várias, todas precisam acontecer ao mesmo tempo.</small>
+        <div class="grid">
+          <label>Grupo de condições<select class="group"></select></label>
+          <label>Condição<select class="choice"></select></label>
+        </div>
+        <button type="button" class="include">+ Adicionar condição</button>
+        <div class="activeConditions" aria-live="polite"></div>
+        <details><summary>Avançado · condições extras em JSON</summary>
+          <textarea class="conditions" rows="3" aria-label="Condições extras em JSON" placeholder="[]"></textarea>
+        </details>
       </details>
       <small class="preview" aria-live="polite"></small>
-      <button type="button">Remover efeito</button>`;
+      <button class="removeEffect" type="button">Remover efeito</button>`;
     container.append(card);
     const get = s => card.querySelector(s);
     function options(selector,ids,initial) {
@@ -113,7 +206,7 @@ function editorEfeitos(root,kind) {
       section.append(grid);
       get(".fields").append(section);
     }
-    const conditions = get(".conditions");
+    const conditions = conditionPicker(card,old?.condicoes || []);
     if (old) {
       type.value=old.tipo;
       target.value=old.alvo;
@@ -123,12 +216,12 @@ function editorEfeitos(root,kind) {
       get(".minimum").value=old.valor?.minimo ?? "";
       get(".renew").value=old.valor?.renovacao ?? "";
       get(".extra").open=!!(second.value || get(".unit").value || get(".minimum").value || get(".renew").value);
-      get(".conditions").parentElement.open=!!old.condicoes?.length;
+
       op.value=old.valor?.operador || "";
       amount.value=old.valor?.quantidade ?? 1;
       for (const box of boxes) box.checked=old.afetados.includes(box.value);
       get(".auto").checked=old.automatizavel;
-      if (old.condicoes?.length) conditions.value=JSON.stringify(old.condicoes,null,2);
+
     }
     function read() {
       return {tipo:type.value, alvo:target.value,
@@ -137,7 +230,7 @@ function editorEfeitos(root,kind) {
           ...(get(".minimum").value ? {minimo:get(".minimum").valueAsNumber} : {}),
           ...(get(".renew").value.trim() ? {renovacao:get(".renew").value.trim()} : {})} : null,
         afetados:boxes.filter(b=>b.checked).map(b=>b.value),
-        contexto:[...new Set([context.value,second.value].filter(Boolean))], condicoes:conditions.value.trim(), automatizavel:get(".auto").checked};
+        contexto:[...new Set([context.value,second.value].filter(Boolean))], condicoes:conditions(), extras:get(".conditions").value.trim(), automatizavel:get(".auto").checked};
     }
     function preview() {
       amount.disabled = !op.value;
@@ -148,7 +241,7 @@ function editorEfeitos(root,kind) {
         : amount.validity.valid ? resumoEfeito(e) : "Confira a quantidade.";
     }
     card.oninput = preview;
-    get("button").onclick = () => { cards.delete(card); card.remove(); };
+    get(".removeEffect").onclick = () => { cards.delete(card); card.remove(); };
     cards.set(card,read);
     preview();
     if (!old) type.focus();
@@ -193,6 +286,10 @@ export function iniciarTracos(catalogs, onSave) {
       .checks label {font-weight:normal;cursor:pointer;margin:0;padding:.3rem}
       .checks input {display:inline;width:auto;accent-color:#23664e;margin-right:.5rem}
       .preview {padding:.65rem 0;font-weight:bold}
+      .when select,.second {min-width:0;max-width:100%}
+      .activeConditions {margin:.6rem 0;font-size:.94rem}
+      .activeConditions div {display:flex;gap:.6rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:.3rem 0}
+      .second + small {font-weight:normal;margin-top:.4rem}
       #addEffect {margin:.6rem 0}
       input[type=checkbox]{display:inline;width:auto;accent-color:#23664e}
       #library{margin-bottom:1rem;padding:.75rem;border:1px solid var(--cor-borda);border-radius:8px}
@@ -247,15 +344,15 @@ export function iniciarTracos(catalogs, onSave) {
       </details>
       <small id="hint"></small>
       <label>Descrição do efeito<textarea required rows="3" maxlength="1500" placeholder="Ex. Recebe +2 em testes de percepção debaixo d’água."></textarea></label>
-      <label>Escolha ao usar<select id="mode" aria-describedby="modeHelp">
-        <option value="">Sem parâmetro</option><option value="texto">Texto livre</option>
+      <label>O jogador precisa escolher algo?<select id="mode" aria-describedby="modeHelp">
+        <option value="">Não, a habilidade já está pronta</option><option value="texto">Texto livre</option>
         <option value="selecao">Lista de opções</option>
       </select></label>
-      <small id="modeHelp">O que o jogador precisa definir ao adicionar a habilidade à raça? Deixe “Sem parâmetro” se ela já estiver completa. Use “Texto livre” para indicar uma fobia ou “Lista de opções” para escolher um elemento. Uma condição que muda durante o jogo, como estar em tamanho médio, pertence ao efeito.</small>
+      <small id="modeHelp">Imagine uma habilidade que protege contra um elemento. Ao montar a raça, o jogador escolhe Fogo ou Água. Para isso, use “Lista de opções”. Se ele puder escrever qualquer resposta, use “Texto livre”. Se todos recebem a mesma habilidade, deixe a primeira opção.</small>
       <div id="parameter" hidden>
-        <label>ID do parâmetro<input id="paramId" value="escolha" maxlength="60"></label>
+
         <label><input id="required" type="checkbox" checked> Escolha obrigatória</label>
-        <label>Nome do parâmetro<input id="field" maxlength="60" placeholder="Ex. Elemento"></label>
+        <label>Nome da escolha<input id="field" maxlength="60" placeholder="Ex. Elemento"></label>
         <label id="values">Opções separadas por vírgula<input id="choices" maxlength="500" placeholder="Fogo, Água, Terra, Ar"></label>
       </div>
       <div id="effects"></div>
@@ -300,9 +397,10 @@ export function iniciarTracos(catalogs, onSave) {
   kind.onchange = configure;
   mode.onchange = parameter;
   form.oninput = () => { error.textContent = ""; };
-  let editing = null;
+  let editing = null, originalParameter = null;
   function reset() {
     editing = null;
+    originalParameter=null;
     kind.disabled = false;
     get("button[type=submit]").textContent="Salvar criação";
     effects.clear();
@@ -324,8 +422,8 @@ export function iniciarTracos(catalogs, onSave) {
     if (mode.value) {
       const label = get("#field").value.trim();
       if (!label) return fail("Informe o nome do parâmetro.");
-      const id=get("#paramId").value.trim();
-      if (!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(id)) return fail("Use um ID de parâmetro sem espaços, começando com letra.");
+      const id=originalParameter && (editing || originalParameter.nome===label)
+        ? originalParameter.id : parameterId(label);
       const p = {id, nome:label, tipo:mode.value, obrigatorio:get("#required").checked};
       if (mode.value === "selecao") {
         p.opcoes = get("#choices").value.split(",").map(v => v.trim()).filter(Boolean);
@@ -337,7 +435,16 @@ export function iniciarTracos(catalogs, onSave) {
     const efeitos = effects.read();
     for (const e of efeitos) {
       try {
-        e.condicoes=JSON.parse(e.condicoes || "[]");
+        const extra=JSON.parse(e.extras || "[]");
+        delete e.extras;
+        if (!Array.isArray(extra)) throw Error();
+        e.condicoes.push(...extra);
+        for (const c of e.condicoes) {
+          if (c?.alvoParametro && (c.alvoParametro==="@escolha" || c.alvoParametro===originalParameter?.id)) {
+            if (!parametros.length) return fail("Essa condição usa a escolha do jogador. Selecione Texto livre ou Lista de opções acima.");
+            c.alvoParametro=parametros[0].id;
+          }
+        }
         if (!Array.isArray(e.condicoes) || e.condicoes.some(c =>
           typeof c?.condicao !== "string" || !c.condicao.trim() ||
           Object.keys(c).some(k=>!PROPRIEDADES_CONDICAO.includes(k)) ||
@@ -346,7 +453,7 @@ export function iniciarTracos(catalogs, onSave) {
           ("campo" in c && !CAMPOS_AFETAVEIS.includes(c.campo)) ||
           ("comparacao" in c && !OPERADORES_COMPARACAO.includes(c.comparacao)) ||
           ("alvoParametro" in c && !parametros.some(p=>p.id===c.alvoParametro)))) throw Error();
-      } catch { return fail("Revise a lista JSON de condições e os IDs conforme o guia de efeitos."); }
+      } catch { return fail("Confira as condições extras na seção Avançado."); }
     }
     if (efeitos.some(e => !e.afetados.length && !e.contexto.length && e.tipo!=="Narrativo" && e.tipo!=="Especial"))
       return fail("Selecione um campo ou uma aplicação para cada efeito numérico.");
@@ -445,7 +552,7 @@ export function iniciarTracos(catalogs, onSave) {
     if (p) {
       mode.value=p.tipo;
       get("#field").value=p.nome;
-      get("#paramId").value=p.id;
+      originalParameter=p;
       get("#required").checked=p.obrigatorio;
       get("#choices").value=p.opcoes?.join(", ")||"";
     }
@@ -521,5 +628,6 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
+
 
 
