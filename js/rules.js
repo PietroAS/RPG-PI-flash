@@ -19,7 +19,12 @@ export function iniciarRegras() {
   });
 
   byId("toggleConstrutores")?.addEventListener("click", () => {
-    byId("painelConstrutores").showModal();
+    const painel = byId("painelConstrutores");
+    if (!painel) return;
+    painel.querySelectorAll(":scope > details").forEach(secao => {
+      secao.open = false;
+    });
+    painel.showModal();
   });
 
   byId("toggleRegras")?.addEventListener("click", () => {
