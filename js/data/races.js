@@ -129,4 +129,14 @@ export const races = [
     desvantagens: [{id:"fotossensibilidade"}],
     habilidade: {id:"canto-lunar"},
   },
+  {
+    numero: 9,
+    id: "fada",
+    nome: "Fada",
+    especializacao: null,
+    vantagens: [{ id: "reflexos-rapidos" }],
+    desvantagens: [{ id: "corpo-enfraquecido" }],
+    habilidade: { id: "mudar-de-tamanho" },
+  },
 ];
+
