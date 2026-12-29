@@ -20,7 +20,7 @@ function penalty([name,price,description],i){
   const id='n'+i;
   const options={0:'Sem desconto'};
   variants[i]?.forEach((x,j)=>{if(x) options[j+1]=x+' (−'+(j+1)+')'});
-  const field=variants[i]?select(id,name,options):price==='Variável'?number(id,name+' · desconto'):
+  const field=i===15?number(id,"Vulnerabilidade · turnos (X)"):i===23?number(id,"Dissipação Fácil · X"):variants[i]?select(id,name,options):price==='Variável'?number(id,name+' · desconto'):
     price.includes('/')?number(id,name+' ('+price+')'):check(id,name+' ('+price+')');
   return '<div>'+field+'<small>'+description+'</small></div>';
 }
@@ -78,7 +78,7 @@ ${number('huge','Colossal · +1.000/efeito')}
 </div><small id="time"></small>
 <div class="row">${check('power','Poderosa +3')}${check('fast','Rápida +2')}${check('channel','Canalizar +2')}${check('select','Seletiva +2')}${check('affinity','Afinidade avançada ×2')}</div>
 ${number('interval','Intervalo de Rápida (turnos)',1)}
-<small>Fibonacci aplicado ao dano. Defina com o mestre a mana de efeitos sem preço tabelado. Registre efeitos colossais na descrição.</small></section>
+<small>O primeiro ponto de dano é gratuito. A magia custa no mínimo 1 mana. Colossal permite área quilométrica de 10 km², duração permanente ou +500 de dano por aquisição. Defina com o mestre a mana de efeitos sem preço tabelado. Registre efeitos colossais na descrição.</small></section>
 <details><summary id="neg">Descontos</summary><p>Cada restrição real conta uma vez. Não acumule condições incompatíveis. Custo mínimo de 1 mana.</p>
 <div class="grid">${discounts.map(penalty).join('')}</div></details>
 <div class="row"><button type="button" id="favorite">Salvar favorito</button><button type="button" id="memory">Memorizar</button></div>
@@ -93,7 +93,7 @@ const dialog=root.querySelector('dialog'),form=root.querySelector('form');
 const fields=[...form.querySelectorAll('input,select,textarea')];
 const config=[...$('settings').querySelectorAll('input,select')];
 const read=e=>e.type==='checkbox'?e.checked:e.type==='number'||e.id==='control'?Number(e.value):e.value;
-const write=(e,v)=>{if(e.type==='checkbox') e.checked=!!v;else e.value=v??''};
+const write=(e,v)=>{if(e.type==='checkbox') e.checked=!!v;else e.value=typeof v==='boolean'?Number(v):v??''};
 const draft=()=>Object.fromEntries(fields.map(e=>[e.id,read(e)]));
 const arc=()=>state.arc;
 const list=()=>arc().list||[];
@@ -123,6 +123,13 @@ function refresh(){
   $('costs').textContent=Object.entries(c.costs).filter(([,v])=>v).map(([k,v])=>k+' '+(v>0?'+':'')+v).join(' · ')||'Custo mínimo';
   const wait=m.channel&&c.mana>atualMana()?(regen()?1+Math.ceil((c.mana-Math.max(0,atualMana()))/regen()):Infinity):1;
   $('total').textContent=c.error||[c.mana+' mana',c.full?'Todos os PA':c.pa+' PA',m.damage?'Dano '+c.damage+' · Crítico '+2*c.damage:'',c.full?(isFinite(wait)?Math.max(wait,c.turns)+' turno(s)':'Sem regeneração'):''].filter(Boolean).join(' · ');
+  $('costs').textContent += [
+    m.n14?'Autolesiva: metade do dano causado':'',
+    m.n15?'Defesa com desvantagem por '+m.n15+' turno(s)':'',
+    m.n17?'Recuo de 1 zona':'',
+    m.n22?'Sustentação: pagamento periódico manual':'',
+    m.n23?'Resistir à anulação: −'+2*m.n23:''
+  ].filter(Boolean).map(t=>' · '+t).join('');
   $('cast').disabled=!!q||!!c.error;
   $('cast').textContent=q?'Em conjuração':c.full?'Iniciar':'Conjurar';
 }

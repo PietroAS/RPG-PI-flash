@@ -71,13 +71,13 @@ export const discounts = [
   ],
   [
     "Autolesiva",
-    "−2",
-    "O conjurador recebe parte do dano causado."
+    "−4",
+    "O conjurador recebe metade do dano causado."
   ],
   [
     "Vulnerabilidade",
-    "−2",
-    "Impõe uma penalidade à defesa após a conjuração."
+    "−(1 + X)",
+    "Impõe desvantagem à defesa do conjurador por X turnos após a conjuração."
   ],
   [
     "Instabilidade",
@@ -87,7 +87,7 @@ export const discounts = [
   [
     "Recuo",
     "−1",
-    "Desloca o conjurador na direção oposta."
+    "Desloca o conjurador 1 zona na direção oposta."
   ],
   [
     "Esgotamento Mágico",
@@ -111,13 +111,13 @@ export const discounts = [
   ],
   [
     "Sustentação",
-    "Variável",
-    "Exige pagamento periódico de mana."
+    "0",
+    "Exige pagamento periódico de mana para manter a magia."
   ],
   [
     "Dissipação Fácil",
-    "−1",
-    "Facilita a anulação da magia."
+    "−X",
+    "Aplica −2 × X ao teste para resistir à anulação da magia."
   ],
   [
     "Efeito Interrompível",
@@ -129,7 +129,7 @@ export function fibonacci(n){
   if(!Number.isInteger(n)||n<0||n>76) return NaN;
   let a=0,b=1;
   for(let i=0;i<n;i++) [a,b]=[b,a+b];
-  return n?b:0;
+  return n>1?a:0;
 }
 export function calcularMagia(m,config={}){
   const hit=m.damage, force=m.n0, turns=(m.power?2:1)+force;
@@ -143,7 +143,9 @@ export function calcularMagia(m,config={}){
   };
   discounts.forEach(([name,price],i)=>{
     const value=m['n'+i]||0;
-    if(value) costs[name]=-value*(price.includes('/')||/^−\d$/.test(price)?Number(price[1]):1);
+    if(i===15 && value) costs[name]=-(1+Number(value));
+    else if(i===22) costs[name]=0;
+    else if(value) costs[name]=-value*(price.includes('/')||/^−\d$/.test(price)?Number(price[1]):1);
   });
   const mana=Math.max(1,Object.values(costs).reduce((sum,x)=>sum+x,0));
   const damage=hit?m.powerLevel*(m.power?2:1)*(m.fast?.5:1)*(m.affinity?2:1):0;
