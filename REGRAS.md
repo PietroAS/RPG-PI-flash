@@ -770,6 +770,25 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 ---
 
+#### 🧚 Fada
+
+**Custo de 3 pontos** · +1 em uma especialização à escolha do jogador.
+
+**Vantagens raciais**
+
+- Reflexos Rápidos (2 pontos).
+- Afinidade Elemental Avançada (5 pontos). Ao criar o personagem, escolha um elemento entre Terra, Fogo, Água, Ar, Raio, Vida, Arcana, Luz, Sombra e Morte. A escolha permanece vinculada ao personagem.
+
+**Desvantagem racial**
+
+- Corpo Enfraquecido (4 pontos).
+
+**Habilidade única**
+
+- Mudar de Tamanho (nº 69). Uma vez por turno, sem gastar PA, a Fada pode alternar entre os tamanhos Minúsculo e Médio.
+
+---
+
 #### 🌙 Lunari (Povo da Lua)
 
 Nas cidades dos Lunari, os templos também são observatórios. Ao nascer uma criança, a família registra a fase da Lua e ensina a ela, mais tarde, o canto daquela noite. As marcas na pele lembram constelações e brilham quando o canto começa.
