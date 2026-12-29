@@ -527,6 +527,14 @@ Se os jogadores não escolherem nenhuma vantagem ou desvantagem que altere seu s
 
 Os valores e Economia aqui são apenas sugestões, e podem ser alterados para caberem em qualquer tipo de campanha.
 
+#### Compra de equipamentos na criação
+
+- **1 ponto de equipamento equivale a 250 Cu (2 Ag e 50 Cu)** para calcular o preço base. O mestre pode definir um preço comercial específico em cobre, inclusive para itens avançados fora das faixas comuns abaixo.
+- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. Pode também comprar peças avulsas, inclusive de placas, respeitando os espaços disponíveis.
+- O valor comercial do conjunto é a soma dos preços individuais. Somente na criação, aplique o desconto do conjunto e depois desconte os pontos usados. Pague em moedas a fração restante do subtotal em pontos, arredondada ao cobre mais próximo. Itens de custo zero em pontos com preço definido são pagos integralmente em moedas.
+- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para comprar um peitoral de placas avulso.
+- Pontos não usados não viram moedas. Moedas não compram pontos, atributos, vantagens ou habilidades.
+
 **Moedas:**
 
 |   Moeda    | Valor |
