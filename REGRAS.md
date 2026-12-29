@@ -772,16 +772,19 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 #### 🧚 Fada
 
-**Custo de 3 pontos** · +1 em uma especialização à escolha do jogador.
+**Custo de 4 pontos** · +1 em Carisma.
 
 **Vantagens raciais**
 
-- Reflexos Rápidos (2 pontos).
+- Voar (3 pontos).
 - Afinidade Elemental Avançada (5 pontos). Ao criar o personagem, escolha um elemento entre Terra, Fogo, Água, Ar, Raio, Vida, Arcana, Luz, Sombra e Morte. A escolha permanece vinculada ao personagem.
+- Reflexos Rápidos (2 pontos).
 
-**Desvantagem racial**
+**Desvantagens raciais**
 
 - Corpo Enfraquecido (4 pontos).
+- Ingênuo (1 ponto).
+- Curioso (1 ponto).
 
 **Habilidade única**
 
