@@ -31,13 +31,13 @@ export function salvarLocal() {
   };
 
   try {
-    localStorage.setItem("experimental:" + LS_KEY, JSON.stringify(payload));
+    localStorage.setItem(LS_KEY, JSON.stringify(payload));
   } catch {}
 }
 
 export function restaurarLocal() {
   try {
-    const saved = JSON.parse(localStorage.getItem("experimental:" + LS_KEY));
+    const saved = JSON.parse(localStorage.getItem(LS_KEY));
 
     if (!saved) return;
 
