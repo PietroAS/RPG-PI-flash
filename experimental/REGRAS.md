@@ -368,9 +368,9 @@ Exemplo — com Domínio de Fogo, a Bola de Fogo memorizada custa 1 PA básico. 
 | Tipo adicional | +1/tipo | O primeiro tipo é gratuito. Combine dano, cura, controle ou utilidade. |
 | Canalizar | +2 | Permite acumular na magia mais mana que a reserva pessoal. Transfira toda a mana disponível a cada turno até completar o custo. A reserva regenera normalmente. |
 | Seletiva | +2 | Escolha quem é afetado dentro da área. Por padrão, magias ofensivas em área também atingem aliados. |
-| Colossal | +1.000 por efeito | Cada aquisição acrescenta um novo efeito colossal à mesma magia, sem exigir vantagem específica. Exemplos incluem 500 de dano extra, área continental ou duração permanente. |
+| Colossal | +1.000 por efeito | Cada aquisição acrescenta um novo efeito colossal à mesma magia, sem exigir vantagem específica. Exemplos incluem 500 de dano extra, área quilométrica de 10 km² ou duração permanente. |
 
-Uma magia de área continental e duração permanente soma 2.000 de mana aos demais custos. Com 500 de dano extra, o adicional sobe para 3.000.
+Uma magia de área quilométrica de 10 km² e duração permanente soma 2.000 de mana aos demais custos. Com 500 de dano extra, o adicional sobe para 3.000.
 
 ##### Graus de Controle
 
@@ -384,11 +384,11 @@ Uma magia de área continental e duração permanente soma 2.000 de mana aos dem
 
 ##### Potência de dano
 
-O dano fixo usa Fibonacci direto. Leia o custo total na tabela. A partir da terceira posição, cada custo soma os dois anteriores.
+Toda magia de dano começa com 1 de dano base sem custo de Potência. A partir de 2 de dano, o custo segue Fibonacci. O custo final da magia continua sendo de pelo menos 1 mana.
 
 | Potência (dano) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mana | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 | 89 |
+| Mana | 0 | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 |
 
 Críticos funcionam como no físico: **dano dobrado, ignora metade da armadura**.  
 Ataques mágicos seguem as mesmas regras de ataque e defesa que ataques físicos, a menos que a magia descreva outra forma de resolução.
@@ -432,10 +432,10 @@ Em Preparação, conte cada etapa distinta que exige tempo antes do combate. Des
 
 | Modificador | Mana | Efeito |
 | --- | --- | --- |
-| Autolesiva | −2 | O conjurador recebe parte do dano causado. |
-| Vulnerabilidade | −2 | Impõe uma penalidade à defesa após a conjuração. |
+| Autolesiva | −4 | O conjurador recebe metade do dano causado. |
+| Vulnerabilidade | −(1 + X) | Impõe desvantagem à defesa do conjurador por X turnos após a conjuração. |
 | Instabilidade | −2 | Defina o risco ao criar a magia. Pode haver falha adicional, alvo, área ou potência aleatórios, ou outro efeito inesperado. |
-| Recuo | −1 | Desloca o conjurador na direção oposta. |
+| Recuo | −1 | Desloca o conjurador 1 zona na direção oposta. |
 | Esgotamento Mágico | −2/turno | Impede a regeneração de mana. |
 | Silenciamento | −2/turno | Impede novas conjurações. |
 
@@ -445,8 +445,8 @@ Em Preparação, conte cada etapa distinta que exige tempo antes do combate. Des
 | --- | --- | --- |
 | Efeito Retardado | −1/turno | O efeito ocorre após determinado número de turnos. |
 | Previsível | −1 ou −2 | Revela antecipadamente a trajetória (−1) ou a área atingida (−2). Os descontos não se somam. |
-| Sustentação | Variável | Exige pagamento periódico de mana. |
-| Dissipação Fácil | −1 | Facilita a anulação da magia. |
+| Sustentação | 0 | Exige pagamento periódico de mana para manter a magia. |
+| Dissipação Fácil | −X | Aplica −2 × X ao teste para resistir à anulação da magia. |
 | Efeito Interrompível | −2 | Interromper a concentração do conjurador pode encerrar o efeito. |
 
 ---
