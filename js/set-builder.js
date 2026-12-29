@@ -1,4 +1,4 @@
-import { itens, conjuntos } from "./data/itens.js";
+import { itens, conjuntos, precoItem, moedas, pagamentoInicial } from "./data/itens.js?v=precos1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key = "pi-flash.conjuntos.v1";
@@ -62,6 +62,8 @@ function iniciar(host) {
   </div>
   <div id="list"></div>
   <label>Desconto do conjunto<select id="discount"><option value="1">1 ponto</option><option value="2">2 pontos</option></select></label>
+  <label>Pontos a usar na simulação<input id="paid" type="number" min="0" step="any" value="2"></label>
+  <small>Os primeiros 2 pontos são exclusivos de equipamento. O excedente usa pontos do personagem. Saldo inicial padrão de 10 Ag.</small>
   <div class="box" aria-live="polite"><div id="stats"></div><strong id="total"></strong><small id="extra"></small></div>
   <div class="row"><button id="save">Salvar conjunto</button><button id="clear">Novo conjunto</button></div>
   <div role="status" id="msg"></div>`;
@@ -86,7 +88,7 @@ function iniciar(host) {
       for(const i of items.filter(simple)){
         const id=local?"local:"+i.id:i.id;
         catalog.push({...i,id});
-        group.append(new Option(i.nome+" · "+fmt(i.custo)+" pt",id));
+        group.append(new Option(i.nome+" · "+fmt(i.custo)+" pt · "+moedas(precoItem(i)),id));
       }
       if(group.children.length) select.append(group);
     }
@@ -106,7 +108,7 @@ function iniciar(host) {
       const i=basket.find(x=>x.id===id);
       const line=document.createElement("div"), title=document.createElement("span");
       line.className="item";
-      title.textContent=n+" × "+i.nome+(id.startsWith("local:")?" (local)":"")+" · "+fmt(n*i.custo)+" pt";
+      title.textContent=n+" × "+i.nome+(id.startsWith("local:")?" (local)":"")+" · "+fmt(n*i.custo)+" pt · "+moedas(n*precoItem(i));
       line.append(title);
       for(const sign of ["−","+"]){
         const b=document.createElement("button");
@@ -124,8 +126,14 @@ function iniciar(host) {
     const r=calcularConjunto(basket,discount());
     el("stats").textContent="Subtotal de "+fmt(r.subtotal)+" pt · "+r.espacos+" espaço(s)";
     el("total").textContent=r.erro || "Custo final · "+fmt(r.custo)+" pt";
-    el("extra").textContent=r.erro?"":"Com os 2 pontos exclusivos para equipamentos, você gasta "+fmt(r.adicional)+" pt do personagem.";
+    const paid=el("paid"), extra=el("extra");
+    if(r.erro){extra.textContent="";return;}
+    if(!paid.value || !paid.validity.valid){extra.textContent="Informe pontos iguais ou superiores a zero.";return;}
+    const usados=Math.min(paid.valueAsNumber,r.custo);
+    const {mercado,pagar}=pagamentoInicial(basket,discount(),usados);
+    extra.textContent="Valor comercial · "+moedas(mercado)+" | Na criação · "+fmt(usados)+" pt ("+fmt(Math.max(0,usados-2))+" do personagem) + "+moedas(pagar)+" | "+(pagar>1000?"Faltam ":"Sobram ")+moedas(Math.abs(1000-pagar));
   }
+  el("paid").oninput=render;
   function change(){ dirty=true;say("");render(); }
   el("add").onclick=()=>{
     const i=item();
@@ -194,7 +202,7 @@ function iniciar(host) {
         let id=old?.id||slug(nome);
         for(let n=2;!old && others.some(x=>x.id===id);n++)id=slug(nome)+"-"+n;
         const locais=[...new Map(basket.filter(i=>i.id.startsWith("local:")).map(i=>[i.id,i])).values()];
-        const x={id,nome,...(descricao?{descricao}:{}),itens:basket.map(i=>i.id),desconto:discount(),custo:r.custo,...(locais.length?{itensLocais:locais}:{})};
+        const x={id,nome,...(descricao?{descricao}:{}),itens:basket.map(i=>i.id),desconto:discount(),custo:r.custo,precoCu:pagamentoInicial(basket,0,0).mercado,...(locais.length?{itensLocais:locais}:{})};
         if(old)list[list.findIndex(i=>i.id===id)]=x;
         else list.push(x);
         localStorage.setItem(key,JSON.stringify(list));
