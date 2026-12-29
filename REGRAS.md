@@ -669,6 +669,36 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 ---
 
+#### 🌙 Lunari (Povo da Lua)
+
+Nas cidades dos Lunari, os templos também são observatórios. Ao nascer uma criança, a família registra a fase da Lua e ensina a ela, mais tarde, o canto daquela noite. As marcas na pele lembram constelações e brilham quando o canto começa.
+
+**Custo de 2 pontos** · +1 em Percepção.
+
+**Vantagens raciais**
+
+- Olhos Noturnos (1 ponto)
+- Visão Aguçada (1 ponto)
+- Ligação Elemental (2 pontos) concede +2 em testes de magia da afinidade de nascimento. As opções da tabela abaixo substituem as habituais para os Lunari.
+
+**Desvantagem racial**
+
+- Fotossensibilidade (2 pontos) impõe −2 em testes de percepção visual, ataques e esquivas sob luz solar direta. Aplique a penalidade uma única vez por rolagem.
+
+**Habilidade única — Canto Lunar**
+
+Escolha uma origem ao criar o personagem. A origem é permanente e independe da fase atual da Lua. O canto não soma pontos ao custo da raça. Pode ser usado uma vez a cada 5 turnos. Se for usado no turno 1, estará disponível novamente no turno 6.
+
+| Origem | Afinidade | Efeito do canto |
+| --- | --- | --- |
+| Lua Cheia | Luz | Por 3 turnos, ilumina a zona do cantor, elimina as penalidades da escuridão natural e revela pessoas e objetos escondidos nessa zona. |
+| Lua Nova | Sombra | Por 3 turnos, abafa os sons do próprio cantor e concede +2 em testes de furtividade que dependam de silêncio. |
+| Lua Crescente | Natureza | O cantor ou um aliado na mesma zona recupera 1 PV em uma parte do corpo à escolha, até o máximo daquela parte. |
+| Lua Minguante | Morte | Um inimigo na mesma zona sofre −1 no próximo teste de ataque que fizer em até 3 turnos. |
+| Eclipse | Arcana | A próxima magia que o cantor conjurar em até 3 turnos custa 1 mana a menos, com custo mínimo de 1 mana. |
+
+---
+
 ### 🌟 Vantagens (1–2 Pontos)
 
 | Nº  | Nome                | Custo | Descrição                                                                             |
@@ -755,6 +785,7 @@ Exclusivas das raças; as habilidades únicas de referência são concedidas sem
 | 66 | Pequeno e Esperto | -1 | Ataques pesados contra você têm -1 de dano. |
 | 67 | Improviso Goblin | -1 | Armas improvisadas causam +0.5 de dano. |
 | 68 | Redemoinho | -1 | 1x por combate, pode se mover 2 zonas ignorando obstáculos e inimigos. |
+| 70 | Canto Lunar | -1 | Uma vez a cada 5 turnos, aplica o efeito da origem escolhida na tabela dos Lunari. |
 
 ---
 
@@ -836,6 +867,7 @@ Exclusivas das raças; entram no cálculo do custo racial.
 | -- | ---- | ------ | --------- |
 | 61 | Raça Sem Magia | +2 | Precisa pagar 2 pontos para poder ser de uma classe mágica ou aprender magias. |
 | 62 | Perneta | +1 | Tem apenas uma perna. |
+| 63 | Fotossensibilidade | +2 | −2 em percepção visual, ataques e esquivas sob luz solar direta, uma vez por rolagem. |
 
 ---
 

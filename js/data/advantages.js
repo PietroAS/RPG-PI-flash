@@ -1,3 +1,31 @@
+export const origensLunares = {
+  "Lua Cheia": {
+    "elemento": "luz",
+    "nome": "Luz",
+    "efeito": "Por 3 turnos, ilumina a zona do cantor, elimina as penalidades da escuridão natural e revela pessoas e objetos escondidos nessa zona."
+  },
+  "Lua Nova": {
+    "elemento": "sombra",
+    "nome": "Sombra",
+    "efeito": "Por 3 turnos, abafa os sons do próprio cantor e concede +2 em testes de furtividade que dependam de silêncio."
+  },
+  "Lua Crescente": {
+    "elemento": "natureza",
+    "nome": "Natureza",
+    "efeito": "O cantor ou um aliado na mesma zona recupera 1 PV em uma parte do corpo à escolha, até o máximo daquela parte."
+  },
+  "Lua Minguante": {
+    "elemento": "morte",
+    "nome": "Morte",
+    "efeito": "Um inimigo na mesma zona sofre −1 no próximo teste de ataque que fizer em até 3 turnos."
+  },
+  "Eclipse": {
+    "elemento": "arcana",
+    "nome": "Arcana",
+    "efeito": "A próxima magia que o cantor conjurar em até 3 turnos custa 1 mana a menos, com custo mínimo de 1 mana."
+  }
+};
+
 export const advantages = [
   {
     numero: 1,
@@ -3072,5 +3100,19 @@ export const advantages = [
       permitido: false,
       maximo: 1,
     },
+  },
+  {
+    numero: 70,
+    id: "canto-lunar",
+    nome: "Canto Lunar",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Escolha uma origem lunar ao criar o personagem. O canto pode ser usado uma vez a cada 5 turnos. " +
+      Object.entries(origensLunares).map(([fase, dados]) => fase + " (" + dados.nome + ") — " + dados.efeito).join(" "),
+    parametros: [{id:"origemLunar", nome:"Origem lunar", tipo:"selecao", obrigatorio:true, opcoes:Object.keys(origensLunares)}],
+    usos: {quantidade:1, periodo:"turno", intervalo:5},
+    efeitos: [{tipo:"Especial", alvo:"Self", momento:"ao_ativar", valor:null,
+      afetados:[], contexto:[], condicoes:[], automatizavel:false}],
+    repeticoes: {permitido:false, maximo:1},
   },
 ];

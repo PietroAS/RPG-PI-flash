@@ -116,4 +116,17 @@ export const races = [
     ],
     habilidade: { id: "redemoinho" },
   },
+  {
+    numero: 8,
+    id: "lunari",
+    nome: "Lunari (Povo da Lua)",
+    especializacao: "percepcao",
+    vantagens: [
+      {id:"olhos-noturnos"},
+      {id:"visao-aguçada"},
+      {id:"ligacao-elemental", parametros:[{id:"elemento", opcoes:["luz","sombra","natureza","morte","arcana"]}]},
+    ],
+    desvantagens: [{id:"fotossensibilidade"}],
+    habilidade: {id:"canto-lunar"},
+  },
 ];

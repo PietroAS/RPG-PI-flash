@@ -1,6 +1,6 @@
-import { advantages } from "./data/advantages.js";
-import { disadvantages } from "./data/disadvantages.js";
-import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js";
+import { advantages } from "./data/advantages.js?v=lunari1";
+import { disadvantages } from "./data/disadvantages.js?v=lunari1";
+import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js?v=lunari1";
 import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=momentos1";
 import { MOMENTOS_EFEITO, CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=momentos1";
 
@@ -442,6 +442,7 @@ export function iniciarTracos(catalogs, onSave) {
         <summary>Dados do catálogo e limites de uso</summary>
         <div class="grid">
           <label>Máximo de aquisições<input id="limit" type="number" min="0" value="1" required></label>
+          <label>Intervalo entre usos (turnos)<input id="interval" type="number" min="1" step="1" placeholder="Opcional"></label>
           <label>Usos por período<input id="uses" type="number" min="0" value="0" required></label>
           <label>Período<select id="period"><option value="combate">Combate</option><option value="turno">Turno</option><option value="dia">Dia</option><option value="sessao">Sessão</option><option value="campanha">Campanha</option></select></label>
         </div>
@@ -576,6 +577,10 @@ export function iniciarTracos(catalogs, onSave) {
     const item = {id:editing || crypto.randomUUID(), nome, descricao, custo, categoria:category.value,
       parametros, efeitos, repeticoes:{permitido:max!==1,maximo:max||null}};
     if (uses) item.usos={quantidade:uses,periodo:get("#period").value};
+    if (get("#interval").value) {
+      if (!uses || item.usos.periodo!=="turno") return fail("Para usar um intervalo em turnos, defina os usos e escolha o período Turno.");
+      item.usos.intervalo=get("#interval").valueAsNumber;
+    }
     const exportId=slug(nome);
     try {
       const saved = read();
@@ -658,6 +663,7 @@ export function iniciarTracos(catalogs, onSave) {
     if (item.custo===null) get("#hint").textContent="O original tem custo variável. Informe o custo desta cópia para salvá-la.";
     get("textarea").value=item.descricao;
     get("#limit").value=item.repeticoes.maximo??0;
+    get("#interval").value=item.usos?.intervalo??"";
     get("#uses").value=item.usos?.quantidade||0;
     get("#period").value=item.usos?.periodo||"combate";
     const p=item.parametros[0];
@@ -740,8 +746,3 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
-
-
-
-
-

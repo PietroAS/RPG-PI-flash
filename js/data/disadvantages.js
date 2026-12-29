@@ -2780,4 +2780,21 @@ export const disadvantages = [
       maximo: 1,
     },
   },
+  {
+    numero: 63,
+    id: "fotossensibilidade",
+    nome: "Fotossensibilidade",
+    custo: 2,
+    categoria: "Racial",
+    descricao: "Sob luz solar direta, sofre −2 em testes de percepção visual, ataques e esquivas. A penalidade não se acumula na mesma rolagem.",
+    parametros: [],
+    efeitos: [
+      {tipo:"Debuff", alvo:"Self", valor:{operador:"-",quantidade:2}, afetados:[],
+        contexto:["ataque"], condicoes:[{condicao:"ambiente",valor:"luz_solar_direta"}], automatizavel:false},
+      {tipo:"Debuff", alvo:"Self", valor:{operador:"-",quantidade:2}, afetados:[],
+        contexto:["teste"], condicoes:[{condicao:"ambiente",valor:"luz_solar_direta"},
+          {condicao:"tipo_teste",valores:["percepcao_visual","esquiva"]}], automatizavel:false},
+    ],
+    repeticoes: {permitido:false,maximo:1},
+  },
 ];
