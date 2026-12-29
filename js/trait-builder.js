@@ -1,11 +1,11 @@
 import { advantages } from "./data/advantages.js";
 import { disadvantages } from "./data/disadvantages.js";
 import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js";
-import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=suspensao1";
-import { CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=suspensao1";
+import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=momentos1";
+import { MOMENTOS_EFEITO, CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=momentos1";
 
 const labels = {
-  espirito:"Espírito", forca:"Força", resistencias:"Resistências", inteligencia:"Inteligência",
+  pv_atuais_partes:"PV atuais de cada parte do corpo", espirito:"Espírito", forca:"Força", resistencias:"Resistências", inteligencia:"Inteligência",
   percepcao:"Percepção", mana:"Mana", pa:"PA", pv:"PV", ar:"Armadura",
   cabeca:"Cabeça", tronco:"Tronco", partes_corpo:"Todas as partes", braco_1:"Braço 1",
   braco_2:"Braço 2", perna_1:"Perna 1", perna_2:"Perna 2",
@@ -33,16 +33,22 @@ const suspensions = {
 };
 
 export function resumoEfeito(e) {
+  const timing=MOMENTOS_EFEITO[e.momento ?? "enquanto_ativo"];
+  if (e.contexto[0]==="pv_atuais_partes") {
+    const v=e.valor;
+    return [timing,...e.condicoes.map(conditionText),"PV atuais de cada parte "+label(v.operador)+v.quantidade+
+      (v.adicional ? " + "+v.adicional : ""),v.arredondarAbaixo?"Arredondar para baixo":"","Só com PV acima de zero"].filter(Boolean).join(" · ");
+  }
   const rule=suspensions[e.contexto[0]];
   if (rule) {
     const name=rule.lista.find(item=>item.id===e.habilidadeId)?.nome || e.habilidadeId;
     const when=e.condicoes.map(conditionText).join(" e ");
-    return [rule.titulo,name,when].filter(Boolean).join(" · ");
+    return [timing,rule.titulo,name,when].filter(Boolean).join(" · ");
   }
   const fields = e.afetados.map(label).join(", ");
   const change = e.valor ? label(e.valor.operador) + e.valor.quantidade : label(e.tipo);
   const context = e.contexto.map(label).join(", ") || "Valor na ficha";
-  return [label(e.alvo),context,fields,change].join(" · ");
+  return [timing,label(e.alvo),context,fields,change].join(" · ");
 }
 
 function parameterId(name) {
@@ -147,6 +153,8 @@ function editorEfeitos(root,kind) {
     const card = document.createElement("fieldset");
     card.innerHTML = `
       <legend>Efeito na ficha</legend>
+      <label>Quando aplicar?<select class="timing"></select></label>
+      <small class="timingHelp"></small>
       <div class="grid">
         <label>Tipo de efeito<select class="type"></select></label>
         <label>Alvo<select class="target"></select></label>
@@ -170,6 +178,15 @@ function editorEfeitos(root,kind) {
           <label>Renovação<input class="renew" placeholder="Ex. combate"></label>
         </div>
       </details>
+      <div class="pvTransition" hidden>
+        <small>Aplica a conta uma vez aos PV atuais de cada parte com mais de 0 PV. As partes com 0 PV ou menos ficam como estão.</small>
+        <div class="grid">
+          <label>Operação nos PV<select class="pvOp"><option value="*">Multiplicar</option><option value="/">Dividir</option></select></label>
+          <label>Por quanto?<input type="number" class="factor" step="any" min="0" required value="2"></label>
+          <label>Somar depois<input type="number" class="plus" step="any" min="0" required value="0"></label>
+        </div>
+        <label><input type="checkbox" class="floor"> Arredondar para o inteiro inferior</label>
+      </div>
       <label><input class="auto" type="checkbox"> Automatizável</label>
       <details class="when"><summary>Condições do efeito (opcional)</summary>
         <small>Quando o efeito deve valer? Selecione uma situação e toque em “Adicionar condição”. Se adicionar várias, todas precisam acontecer ao mesmo tempo.</small>
@@ -211,9 +228,12 @@ function editorEfeitos(root,kind) {
       for (const sel of [".normalContext",".fields",".numeric",".extra"]) get(sel).hidden=!!rule;
       return rule;
     }
+    const timing=get(".timing");
+    for (const [id,text] of Object.entries(MOMENTOS_EFEITO)) timing.add(new Option(text,id));
+    timing.value=old?.momento ?? "enquanto_ativo";
     const target = options(".target",ALVOS_EFEITO,"Self");
     const context = options(".context",CONTEXTOS_EFEITO.filter(id=>!suspensions[id]));
-    const second = options(".second",CONTEXTOS_EFEITO.filter(id=>!suspensions[id]));
+    const second = options(".second",CONTEXTOS_EFEITO.filter(id=>!suspensions[id] && id!=="pv_atuais_partes"));
     const op = options(".op",OPERADORES_EFEITO,negative?"-":"+");
     op.add(new Option("Sem modificador numérico",""));
     const amount = get("input");
@@ -250,6 +270,12 @@ function editorEfeitos(root,kind) {
       get(".renew").value=old.valor?.renovacao ?? "";
       get(".extra").open=!!(second.value || get(".unit").value || get(".minimum").value || get(".renew").value);
 
+      if (context.value==="pv_atuais_partes") {
+        get(".pvOp").value=old.valor.operador;
+        get(".factor").value=old.valor.quantidade;
+        get(".plus").value=old.valor.adicional??0;
+        get(".floor").checked=old.valor.arredondarAbaixo;
+      }
       op.value=old.valor?.operador || "";
       amount.value=old.valor?.quantidade ?? 1;
       for (const box of boxes) box.checked=old.afetados.includes(box.value);
@@ -257,12 +283,19 @@ function editorEfeitos(root,kind) {
 
     }
     function read() {
-      if (suspensions[type.value]) return {
+      const momento=timing.value;
+      if (!suspensions[type.value] && context.value==="pv_atuais_partes") return {
+        momento,tipo:"Especial", alvo:target.value, contexto:[context.value], afetados:["pv_partes_corpo"],
+        valor:{operador:get(".pvOp").value,quantidade:get(".factor").valueAsNumber,
+          adicional:get(".plus").valueAsNumber,arredondarAbaixo:get(".floor").checked},
+        condicoes:conditions(),extras:get(".conditions").value.trim(),automatizavel:get(".auto").checked
+      };
+      if (suspensions[type.value]) return {momento,
         tipo:"Especial", alvo:target.value, valor:null, afetados:[], contexto:[type.value],
         habilidadeId:trait.value, condicoes:conditions(), extras:get(".conditions").value.trim(),
         automatizavel:get(".auto").checked
       };
-      return {tipo:type.value, alvo:target.value,
+      return {momento,tipo:type.value, alvo:target.value,
         valor:op.value ? {operador:op.value,quantidade:amount.valueAsNumber,
           ...(get(".unit").value.trim() ? {unidade:get(".unit").value.trim()} : {}),
           ...(get(".minimum").value ? {minimo:get(".minimum").valueAsNumber} : {}),
@@ -272,7 +305,24 @@ function editorEfeitos(root,kind) {
     }
     function preview() {
       const suspension=showSuspension();
-      amount.disabled = !!suspension || !op.value;
+      const pv=!suspension && context.value==="pv_atuais_partes";
+      if (suspension) timing.value="enquanto_ativo";
+      timing.disabled=!!suspension;
+      if (pv) {
+        type.value="Especial";
+        if (timing.value==="enquanto_ativo") timing.value="ao_ativar";
+        for (const sel of [".fields",".numeric",".extra"]) get(sel).hidden=true;
+      }
+      for (const option of timing.children) option.disabled=pv && option.value==="enquanto_ativo";
+      get(".timingHelp").textContent=suspension ? "A habilidade fica suspensa enquanto a condição for verdadeira." : {
+        enquanto_ativo:"Vale enquanto a condição durar. O bônus não se soma de novo a cada turno.",
+        ao_ativar:"Acontece uma vez quando a condição começa a valer. Por exemplo, ao crescer para o tamanho Médio.",
+        ao_desativar:"Acontece uma vez quando a condição deixa de valer. Para voltar ao tamanho Minúsculo, use a mesma condição Tamanho Médio."
+      }[timing.value];
+      get(".pvTransition").hidden=!pv;
+      get(".factor").disabled=get(".plus").disabled=!pv;
+      get(".factor").setCustomValidity(pv && get(".factor").valueAsNumber===0?"Use um número maior que zero.":"");
+      amount.disabled = !!suspension || pv || !op.value;
       for (const sel of [".unit",".minimum",".renew"]) get(sel).disabled=amount.disabled;
       amount.setCustomValidity(op.value === "/" && amount.valueAsNumber === 0 ? "Não é possível dividir por zero." : "");
       const e = read();
@@ -286,6 +336,21 @@ function editorEfeitos(root,kind) {
     cards.set(card,read);
     preview();
     if (!old) type.focus();
+  };
+  root.querySelector("#addSize").onclick=()=>{
+    const added=new Set(Array.from(cards.values(),read=>read())
+      .filter(e=>e.contexto.includes("pv_atuais_partes") && e.condicoes.some(c=>c.condicao==="estado" && c.valor==="tamanho_medio"))
+      .map(e=>e.momento));
+    let count=0;
+    for (const momento of ["ao_ativar","ao_desativar"]) {
+      if (added.has(momento)) continue;
+      const enter=momento==="ao_ativar";
+      add({momento,tipo:"Especial",alvo:"Self",afetados:["pv_partes_corpo"],contexto:["pv_atuais_partes"],
+        valor:{operador:enter?"*":"/",quantidade:2,adicional:enter?1:0,arredondarAbaixo:!enter},
+        condicoes:[{condicao:"estado",valor:"tamanho_medio"}],automatizavel:true});
+      count++;
+    }
+    root.querySelector("#sizeNotice").textContent=count ? "Contas adicionadas. Confira os efeitos acima e salve a criação." : "Já há contas de entrada e saída para o tamanho Médio.";
   };
   return {
     add, read: () => Array.from(cards.values(),read=>read()),
@@ -397,6 +462,11 @@ export function iniciarTracos(catalogs, onSave) {
       </div>
       <div id="effects"></div>
       <button type="button" id="addEffect">+ Adicionar efeito na ficha</button>
+      <details><summary>Modelo de transformação · Mudar de tamanho</summary>
+        <small>Acrescenta apenas as duas contas de PV. Ao crescer, multiplica por 2 e soma 1. Ao encolher, divide por 2 e arredonda para baixo. Mantenha o bônus de Vitalidade e as suspensões em “Enquanto ativo”.</small>
+        <button type="button" id="addSize">Adicionar contas de PV</button>
+        <small id="sizeNotice" role="status"></small>
+      </details>
       <small>Opcional. Marque vários campos para o mesmo modificador ou adicione outro efeito para valores diferentes.</small>
       <small>As criações ficam neste navegador. Os efeitos descritos são aplicados manualmente.</small>
       <p role="alert"></p>
@@ -444,6 +514,7 @@ export function iniciarTracos(catalogs, onSave) {
     kind.disabled = false;
     get("button[type=submit]").textContent="Salvar criação";
     effects.clear();
+    get("#sizeNotice").textContent="";
     form.reset();
     error.textContent = "";
     configure();
@@ -669,6 +740,7 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
+
 
 
 
