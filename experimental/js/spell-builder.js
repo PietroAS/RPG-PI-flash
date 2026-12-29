@@ -1,3 +1,4 @@
+import { initSpellEditor } from './spell-editor.js';
 import { initGrimoire } from './grimoire.js';
 import { spells } from './data/spells.js';
 import { state } from './state.js';
@@ -26,8 +27,7 @@ function penalty([name,price,description],i){
     price.includes('/')?number(id,name+' ('+price+')'):check(id,name+' ('+price+')');
   return '<div>'+field+'<small>'+description+'</small></div>';
 }
-root.innerHTML=`
-<style>
+const styles=`<style>
 *{box-sizing:border-box}dialog{background:var(--cor-ficha);color:var(--cor-texto);width:min(950px,97vw);max-width:98vw;max-height:94dvh;border:none;border-radius:16px;padding:0;overflow:auto;font:15px/1.4 system-ui}
 dialog::backdrop{background:#10152bcc}header,footer{position:sticky;z-index:1;padding:12px 18px;background:#242347;color:#fff}
 header{top:0}footer{bottom:0;background:#183a42}main{padding:16px}h2{font-size:18px;margin:0}p{margin:6px 0}
@@ -42,29 +42,13 @@ button:disabled{opacity:.55;cursor:default}#notice{color:#ffe7a9}progress{width:
 #costs{overflow-wrap:anywhere}#bars{font-variant-numeric:tabular-nums}#load{max-width:100%}
 @media(max-width:560px){main,header,footer{padding:9px}.grid{grid-template-columns:1fr 1fr;gap:9px}dialog{font-size:13px}.grid>*{min-width:0}footer{position:static}}
 </style>
-<dialog>
-<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><button id="close">Fechar</button></div><div id="bars"></div></header>
-<main>
-<small>Área de teste independente. Ajuste sua ficha antes de conjurar. Os dados ficam neste navegador.</small>
-<details id="settings"><summary>Ficha mágica · especialização e vantagens</summary>
-${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilidade:'Agilidade',destreza:'Destreza',resistencias:'Resistências',vitalidade:'Vitalidade',sabedoria:'Sabedoria',inteligencia:'Inteligência',carisma:'Carisma',percepcao:'Percepção'})}
-<div class="row">${check('expand','Mana Expandida')}${check('regen','Regeneração de Energia')}${check('reduce','Magia Eficiente −1')}${check('zeroCost','Conjuração Gratuita · mínimo 0')}</div>
-<p>Domínio Elemental · 5 pontos por elemento</p><div class="row">${elements.map((x,i)=>check('dom'+i,x)).join('')}</div>
-<small>Marque apenas vantagens adquiridas. O controle de pontos e os requisitos de classe ficam com a mesa.</small>
-</details>
-<section><div class="row spread"><b id="turn"></b><button id="next">Próximo turno</button></div>
-<div id="charge" hidden><p id="progress"></p><progress id="meter"></progress>
-<small>Após sofrer dano, supere o ataque com Mente + Inteligência ou Espírito + Sabedoria. Empate interrompe.</small><div class="grid">${number('attack','Ataque recebido')}${number('test','Total de INT ou SAB')}</div>
-<div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
-<small id="history"></small></section>
-<div class="row"><select id="load" aria-label="Minhas magias e modelos"></select><button id="new">Nova magia</button><button id="copy">Duplicar</button><button id="remove">Excluir</button></div>
-<form>
-<section><div class="grid"><label>Nome<input id="name" maxlength="80" placeholder="Ex. Lança de Ar"></label>
+`;
+const spellFields=combat=>`<section><div class="grid"><label>Nome<input id="name" maxlength="80" placeholder="Ex. Lança de Ar"></label>
 <label>Escola opcional<input id="school" maxlength="80"></label>
-${select('mode','Conjuração',{free:'Livre · 2 PA',known:'Memorizada · 1 PA',adjust:'Ajuste por vantagem · 1 PA',book:'Grimório · 2 PA'})}
+${combat ? `${select('mode','Conjuração',{free:'Livre · 2 PA',known:'Memorizada · 1 PA',adjust:'Ajuste por vantagem · 1 PA',book:'Grimório · 2 PA'})}` : ''}
 </div>
 <p>Elementos</p><div class="row">${elements.map((x,i)=>check('el'+i,x)).join('')}</div>
-<small>Combine elementos dominados ao improvisar. Ajustes numéricos em feitiços memorizados exigem Metamagia ou Especialista. Os tempos especiais prevalecem.</small>
+${combat ? '<small>Combine elementos dominados ao improvisar. Ajustes numéricos em feitiços memorizados exigem Metamagia ou Especialista. Os tempos especiais prevalecem.</small>' : ''}
 <label>Efeitos e condições<textarea id="description" rows="2" placeholder="Teste, resistência, preparação, efeitos colossais…"></textarea></label>
 </section>
 <section><div class="row">${check('damage','Dano')}${check('heal','Cura')}${check('utility','Utilidade')}</div>
@@ -83,8 +67,28 @@ ${number('interval','Intervalo de Rápida (turnos)',1)}
 <small>O primeiro ponto de dano é gratuito. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita. Colossal permite área quilométrica de 10 km², duração permanente ou +500 de dano por aquisição. Defina com o mestre a mana de efeitos sem preço tabelado. Registre efeitos colossais na descrição.</small></section>
 <details><summary id="neg">Descontos</summary><p>Cada restrição real conta uma vez. Não acumule condições incompatíveis. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita.</p>
 <div class="grid">${discounts.map(penalty).join('')}</div></details>
-<div class="row"><button type="button" id="favorite">Salvar no Grimório</button><button type="button" id="memory">Memorizar</button></div>
-<small>Salvar mantém a memorização atual. Gerencie favoritos no Grimório. Use Duplicar para criar outra versão.</small>
+`;
+root.innerHTML=`
+${styles}
+<dialog>
+<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><button id="close">Fechar</button></div><div id="bars"></div></header>
+<main>
+<small>Área de teste independente. Ajuste sua ficha antes de conjurar. Os dados ficam neste navegador.</small>
+<details id="settings"><summary>Ficha mágica · especialização e vantagens</summary>
+${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilidade:'Agilidade',destreza:'Destreza',resistencias:'Resistências',vitalidade:'Vitalidade',sabedoria:'Sabedoria',inteligencia:'Inteligência',carisma:'Carisma',percepcao:'Percepção'})}
+<div class="row">${check('expand','Mana Expandida')}${check('regen','Regeneração de Energia')}${check('reduce','Magia Eficiente −1')}${check('zeroCost','Conjuração Gratuita · mínimo 0')}</div>
+<p>Domínio Elemental · 5 pontos por elemento</p><div class="row">${elements.map((x,i)=>check('dom'+i,x)).join('')}</div>
+<small>Marque apenas vantagens adquiridas. O controle de pontos e os requisitos de classe ficam com a mesa.</small>
+</details>
+<section><div class="row spread"><b id="turn"></b><button id="next">Próximo turno</button></div>
+<div id="charge" hidden><p id="progress"></p><progress id="meter"></progress>
+<small>Após sofrer dano, supere o ataque com Mente + Inteligência ou Espírito + Sabedoria. Empate interrompe.</small><div class="grid">${number('attack','Ataque recebido')}${number('test','Total de INT ou SAB')}</div>
+<div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
+<small id="history"></small></section>
+<div class="row"><select id="load" aria-label="Minhas magias e modelos"></select><button id="new">Nova magia</button></div>
+<form>
+${spellFields(true)}
+<button type="button" id="transfer">Usar no construtor</button>
 <details open><summary>Composição do custo</summary><p id="costs"></p></details>
 <small>Resolva na mesa dano, defesa, crítico, efeitos, condições, componentes e limites por descanso. A recarga automática usa o nome do feitiço. Avançar o turno recupera PA e regenera mana. Ajuste exceções nos controles da ficha.</small>
 </form>
@@ -160,25 +164,11 @@ function load(){
     elements.forEach((name,i)=>{data['el'+i]=template.elements.includes(name)});
     fields.forEach(e=>write(e,data[e.id]));
   }
-  $('remove').disabled=!x||x.id.startsWith('official:');
-  note(template?'Modelo editável. Salvar cria uma cópia na ficha.':'');refresh();
+  note('');refresh();
 }
 function sync(){
   config.forEach(e=>write(e,arc()[e.id]));
   rebuild();
-}
-function save(memory){
-  const m=draft(),x=selected(),c=calcularMagia(m,arc());
-  m.name=m.name.trim();
-  if(x?.id.startsWith('official:'))return note('Use Duplicar para personalizar esta magia oficial.');
-  if(x?.memory)memory=true;
-  if(!form.reportValidity()||c.error) return note(c.error||'Confira os números.');
-  if(!m.name) return note('Informe o nome da magia.');
-  if(memory&&!x?.memory&&used()>=limit())return note('Memória cheia. Confira Mente e Inteligência.');
-  if(list().some(y=>y!==x&&!y.id.startsWith('official:')&&y.data.name.toLowerCase()===m.name.toLowerCase()))return note('Esse nome já existe.');
-  const item={id:x?.id||crypto.randomUUID(),memory,data:{...m,mode:memory?'known':m.mode==='book'?'book':'free'}};
-  arc().list=[...list().filter(y=>y!==x),item];
-  atualizarTudo();rebuild(item.id);note(memory?'Magia memorizada.':'Salva no Grimório.');
 }
 function spend(n){state.gasto.mana=Number(state.gasto.mana||0)+n}
 function log(t){arc().history=t;atualizarTudo();note(t)}
@@ -254,20 +244,8 @@ $('next').onclick=()=>{
   if(a.charge)advanceCharge();else log('Turno '+a.turn+' · Recursos atualizados.');
 };
 $('cast').onclick=cast;
-$('favorite').onclick=()=>save(false);
-$('memory').onclick=()=>save(true);
-$('remove').onclick=()=>{
-  const x=selected();
-  if(x&&confirm('Excluir '+x.data.name+'?')){
-    arc().pins=arc().pins?.filter(id=>id!==x.id);
-    arc().list=list().filter(y=>y!==x);atualizarTudo();rebuild();
-  }
-};
 $('load').onchange=load;
 $('new').onclick=()=>rebuild();
-$('copy').onclick=()=>{
-  $('load').value='';$('name').value+=' (cópia)';$('mode').value='free';$('remove').disabled=true;refresh();
-};
 config.forEach(e=>e.onchange=()=>{arc()[e.id]=read(e);note('');atualizarTudo()});
 form.onsubmit=e=>e.preventDefault();
 form.oninput=()=>{note('');refresh()};
@@ -277,6 +255,14 @@ document.addEventListener('arc-update',refresh);
 document.addEventListener('arc-reload',sync);
 document.addEventListener('DOMContentLoaded',sync);
 
+const editor=initSpellEditor({
+  dialog, styles, fieldsMarkup:spellFields(false), official, list, read, write,
+  changed(id){
+    atualizarTudo();
+    rebuild(id);
+  }
+});
+$('transfer').onclick=()=>editor.open('',draft());
 initGrimoire({
   official,elements,list,used,limit,
   commit(){
@@ -291,13 +277,5 @@ initGrimoire({
       refresh();
     }
   },
-  edit(x,source){
-    rebuild(source?'model:'+x.data.id:x.id);
-    if(source){
-      $('name').value+=' (cópia)';
-      note('Ao salvar, o original permanece no Grimório.');
-    }
-    dialog.showModal();
-    dialog.scrollTop=0;
-  }
+  edit(x){ editor.open(x.id); }
 });
