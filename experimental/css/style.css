@@ -1,0 +1,683 @@
+html {
+  font-size: 16px;
+}
+
+:root {
+  --cor-fundo: #f4f4f4;
+  --cor-texto: #333;
+  --cor-titulo: #222;
+  --cor-ficha: #fff;
+  --cor-borda: #aaa;
+  --cor-sombra: rgba(0, 0, 0, 0.1);
+
+  --pv-bg: #2e7d32;
+  --pv-soft: #e8f5e9;
+  --pv-text: #2e7d32;
+  --ar-bg: #616161;
+  --ar-soft: #eeeeee;
+  --ar-text: #424242;
+  --mana-bg: #0288d1;
+  --mana-soft: #e3f2fd;
+  --mana-text: #1565c0;
+  --pa-bg: #ffb300;
+  --pa-soft: #fff8e1;
+  --pa-text: #f57c00;
+
+  --radius: 0.5rem;
+  --padding: 0.9375rem;
+  /* 15px */
+  --margem: 1.25rem;
+  /* 20px */
+  --gap: 0.5rem;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #7aa2ff;
+  outline-offset: 2px;
+}
+
+body.dark .btn:focus-visible,
+body.dark input:focus-visible,
+body.dark textarea:focus-visible {
+  outline: 2px solid #90caf9;
+}
+
+/* DARK MODE */
+body.dark {
+  --cor-fundo: #121212;
+  --cor-texto: #eaeaea;
+  --cor-titulo: #ffffff;
+  --cor-ficha: #1e1e1e;
+  --cor-borda: #3a3a3a;
+  --cor-sombra: rgba(0, 0, 0, 0.5);
+
+  --pv-soft: #163a1a;
+  --pv-text: #a5d6a7;
+  --ar-soft: #2a2a2a;
+  --ar-text: #bdbdbd;
+  --mana-soft: #0a2a3a;
+  --mana-text: #90caf9;
+  --pa-soft: #3a2b00;
+  --pa-text: #ffd180;
+}
+
+/* Layout base */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: auto;
+  padding: var(--margem);
+  padding-bottom: 7.5rem;
+  /* espaço para a barra fixa */
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  max-width: 80%;
+}
+
+.topbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: var(--margem);
+}
+
+.topbar h1 {
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: #666;
+}
+
+.btn {
+  border: 1px solid var(--cor-borda);
+  background: transparent;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(0.95);
+}
+
+.btn.ghost {
+  opacity: 0.85;
+}
+
+.btn.small {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+}
+
+/* Cartões / seções */
+h2 {
+  margin-bottom: 0.625rem;
+  color: var(--cor-titulo);
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+}
+
+.ficha {
+  background: var(--cor-ficha);
+  border-radius: var(--radius);
+  padding: var(--padding);
+  margin-bottom: var(--margem);
+  box-shadow: 0 0.125rem 0.3125rem var(--cor-sombra);
+}
+
+.ficha label {
+  display: inline-block;
+  width: 9.375rem;
+  margin: 0.3125rem 0.625rem;
+  font-weight: bold;
+}
+
+.ficha input[type="text"] {
+  width: 10rem;
+  padding: 0.3125rem;
+  margin-right: 0.625rem;
+  border-radius: var(--radius);
+  border: 0.0625rem solid var(--cor-borda);
+  background: transparent;
+  color: inherit;
+}
+
+.ficha input[type="number"] {
+  width: 3.75rem;
+  padding: 0.3125rem;
+  margin-right: 0.625rem;
+  border-radius: var(--radius);
+  border: 0.0625rem solid var(--cor-borda);
+  background: transparent;
+  color: inherit;
+}
+
+.ficha span,
+.ficha p {
+  display: inline-block;
+  margin-top: 0.3125rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+textarea {
+  width: 100%;
+  min-height: 3.75rem;
+  margin-top: 0.3125rem;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 0.0625rem solid var(--cor-borda);
+  background: transparent;
+  color: inherit;
+  resize: vertical;
+}
+
+/* ==========================
+   RECURSOS VITAIS (base + extras)
+========================== */
+.recursos-vitais h2 {
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--cor-titulo);
+}
+
+.recursos-vitais {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem auto;
+  padding: 1rem;
+  background: var(--cor-ficha);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px var(--cor-sombra);
+}
+
+.recursos-vitais .recurso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  padding: 0.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.4rem;
+  background: transparent;
+  text-align: center;
+}
+
+.recursos-vitais .titulo {
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.recursos-vitais .valor {
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.3rem;
+  display: inline-block;
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.linha-valor {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.extra-input {
+  width: 4.5rem;
+  padding: 0.3rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--cor-borda);
+  background: transparent;
+  color: inherit;
+}
+
+/* Cores consistentes entre painel e barra */
+.valor.vida {
+  background: var(--pv-soft);
+  color: var(--pv-text);
+}
+
+.valor.armadura {
+  background: var(--ar-soft);
+  color: var(--ar-text);
+}
+
+.valor.mana {
+  background: var(--mana-soft);
+  color: var(--mana-text);
+}
+
+.valor.pa {
+  background: var(--pa-soft);
+  color: var(--pa-text);
+}
+
+/* ==========================
+   BARRA FIXA (TOTAIS + controles)
+========================== */
+:root {
+  --handle-h: 1.75rem;
+}
+
+.barra-status {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #222;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  transition: transform 0.25s ease;
+}
+
+.barra-status.colapsada {
+  transform: translateY(calc(100% - var(--handle-h)));
+}
+
+.status-area {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Escalabilidade visual com clamp */
+.status-box {
+  width: clamp(3.2rem, 8.5vw, 5.2rem);
+  height: clamp(3.2rem, 8.5vw, 5.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+  border: 1px solid #444;
+  background: #333;
+  color: white;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+  padding: 0.25rem;
+}
+
+.status-box span {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.pv {
+  background: var(--pv-bg);
+}
+
+.ar {
+  background: var(--ar-bg);
+}
+
+.mana {
+  background: var(--mana-bg);
+}
+
+.pa {
+  background: var(--pa-bg);
+}
+
+.controls {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+}
+
+/*===========================
+Ajustes pontuais
+===========================*/
+/* === Botões no Dark Mode === */
+body.dark .btn {
+  background: #444;
+  border-color: #666;
+  color: #fff;
+}
+
+body.dark .btn:hover {
+  background: #555;
+}
+
+/* === Inputs e Textareas não ultrapassarem container === */
+input,
+textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  /* nunca passar do limite */
+}
+
+/*===========================
+Informaçoes Basicas e especializações
+===========================*/
+#basicos .conteudo,
+#especializacoes .conteudo {
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#basicos div,
+#especializacoes div {
+  display: flex;
+  align-items: center;
+}
+
+#basicos input,
+#especializacoes input {
+  width: 100%;
+  padding: 0.3rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+/*==========================
+/*botão toggle barra fixa
+===========================*/
+/* Botão de toggle */
+.toggle-barra {
+  position: absolute;
+  top: -1.8rem;
+  right: 1rem;
+  z-index: 1001;
+  background: #444;
+  color: #fff;
+  border: 1px solid #666;
+  border-radius: 0.4rem 0.4rem 0 0;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+:root {
+  --handle-h: 1.75rem;
+}
+
+/* “Aba” (handle) que fica para fora da barra */
+.barra-status .handle {
+  position: absolute;
+  top: calc(-1 * var(--handle-h));
+  /* fica acima da barra */
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--handle-h);
+  line-height: var(--handle-h);
+  padding: 0 0.75rem;
+  background: #444;
+  color: #fff;
+  border: 1px solid #666;
+  border-bottom: none;
+  border-radius: 0.5rem 0.5rem 0 0;
+  cursor: pointer;
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+}
+
+.abas-barra {
+  width: max-content;
+  position: absolute;
+  top: -1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.25rem;
+  z-index: 2001;
+}
+
+.abas-barra .aba {
+  background: #444;
+  color: #fff;
+  border: 1px solid #666;
+  border-bottom: none;
+  border-radius: 0.5rem 0.5rem 0 0;
+  cursor: pointer;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 360px) {
+  .abas-barra .aba {
+    padding-inline: 0.3rem;
+  }
+}
+
+#painelConstrutores {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 5%;
+  background: var(--cor-ficha);
+  color: inherit;
+  border: none;
+  border-top: 2px solid var(--cor-borda);
+  line-height: 1.6;
+}
+
+#painelConstrutores form {
+  float: right;
+}
+
+.abas-barra .aba:hover {
+  background: #555;
+}
+
+/*===========================
+Painel De Regras
+============================*/
+/* Painel de Regras (oculto por padrão) */
+.painel-regras {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background: var(--cor-ficha);
+  border-top: 2px solid var(--cor-borda);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.4);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+/*#painelRegras {
+  max-height: 80vh; /* pode manter a altura limite 
+}
+*/
+
+/* Estado visível */
+.painel-regras.aberto {
+  transform: translateY(0);
+}
+
+/* Conteúdo interno com rolagem */
+.painel-regras .conteudo-regras {
+  padding: 1% 5%;
+  overflow-y: auto;
+  flex: 1;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Botão de fechar sempre no canto, fixo dentro do painel */
+.painel-regras .fechar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  z-index: 10;
+}
+
+/* Botão voltar ao topo, fixo no canto inferior direito do painel de regras */
+/* Botão voltar ao topo preso no painel */
+.voltar-topo {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2100;
+  background: #444;
+  color: #fff;
+  border: 1px solid #666;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.voltar-topo:hover {
+  background: #555;
+}
+
+/* ==========================
+ Export button
+========================= */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: var(--cor-ficha);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 0.5rem;
+  min-width: 180px;
+  z-index: 1001;
+  right: 0;
+}
+
+.dropdown-content .btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Responsividade */
+@media (max-width: 37.5rem) {
+  .ficha label {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.3125rem;
+  }
+
+  .ficha input[type="number"] {
+    width: 100%;
+    margin-bottom: 0.625rem;
+  }
+
+  .ficha input[type="text"] {
+    width: 100%;
+    margin-bottom: 0.625rem;
+  }
+}
+
+@media (max-width: 600px) {
+  #basicos div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #basicos label {
+    width: 100%;
+    /* ocupa a linha inteira */
+    margin-bottom: 0.25rem;
+  }
+
+  #basicos input {
+    width: 100%;
+  }
+}
+
+/*Negativo em vermelho*/
+.status-box span.negativo {
+  color: #ff6b6b; /* vermelho suave */
+  font-weight: bold;
+}
+
+/* Vida acima do máximo */
+.overmax {
+  color: #37b1f8 !important;
+  font-weight: bold;
+}
+
+/* ==========================
+   IMPRESSÃO EM PDF
+========================== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .topbar,
+  .barra-status,
+  .dropdown,
+  .btn,
+  .toggle,
+  #painelRegras {
+    display: none !important;
+  }
+
+  .ficha,
+  .recursos-vitais {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  textarea,
+  input {
+    border: none !important;
+    background: transparent !important;
+    color: black !important;
+  }
+}
