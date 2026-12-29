@@ -62,7 +62,7 @@ function iniciar(host) {
   const model = get("#model"), bonus = get("#bonus"), msg = get("[role=status]");
   const copies = [];
   try {
-    copies.push(...JSON.parse(localStorage.getItem(key) || "[]"));
+    copies.push(...JSON.parse(localStorage.getItem("experimental:" + key) || "[]"));
   } catch {
     msg.textContent = "Não foi possível ler as cópias locais.";
   }
@@ -286,11 +286,11 @@ function iniciar(host) {
     const index = copies.findIndex(copy => copy.id === id);
     if (ask.hidden || index < 0 || find(races,id)) return;
     try {
-      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      const saved = JSON.parse(localStorage.getItem("experimental:" + key) || "[]");
       const position = saved.findIndex(copy => copy.id === id);
       if (position >= 0) {
         saved.splice(position,1);
-        localStorage.setItem(key,JSON.stringify(saved));
+        localStorage.setItem("experimental:" + key,JSON.stringify(saved));
       }
     } catch {
       msg.textContent = "Não foi possível excluir a raça deste navegador.";
@@ -314,8 +314,8 @@ function iniciar(host) {
     copy.nome = get("#name").value.trim();
     copy.especializacao = bonus.value || null;
     try {
-      const saved = JSON.parse(localStorage.getItem(key) || "[]");
-      localStorage.setItem(key, JSON.stringify([...saved,copy]));
+      const saved = JSON.parse(localStorage.getItem("experimental:" + key) || "[]");
+      localStorage.setItem("experimental:" + key, JSON.stringify([...saved,copy]));
     } catch {
       msg.textContent = "Falha ao salvar neste navegador.";
       return;
@@ -331,3 +331,4 @@ function iniciar(host) {
 
 const host = document.getElementById("editorRacas");
 if (host) iniciar(host);
+

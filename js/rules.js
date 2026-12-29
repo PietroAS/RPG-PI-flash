@@ -49,19 +49,9 @@ export function iniciarRegras() {
 
 async function carregarRegras(container) {
   const CACHE_KEY = "regras_md_cache_v1";
-  const REGRAS_URLS = [
-    // 1) URL relativa (recomendado: coloque REGRAS.md na raiz do site)
-    "REGRAS.md",
-    // 2) GitHub Pages absoluto (caso o site esteja em subpasta)
-    "https://pietroas.github.io/RPG-PI-flash/REGRAS.md",
-    // 3) CDN cacheada (rápida e com menos rate limit)
-    "https://cdn.jsdelivr.net/gh/PietroAS/RPG-PI-flash/REGRAS.md",
-    // 4) Raw (último recurso)
-    "https://raw.githubusercontent.com/PietroAS/RPG-PI-flash/main/REGRAS.md",
-  ];
-
+  const REGRAS_URLS = ["REGRAS.md", "https://raw.githubusercontent.com/PietroAS/RPG-PI-flash/rework-magia-teste-01/REGRAS.md"];
   // 0) Se houver cache, renderiza já (e depois tentamos atualizar em bg)
-  const cached = localStorage.getItem(CACHE_KEY);
+  const cached = localStorage.getItem("experimental:" + CACHE_KEY);
   if (cached) {
     renderRegras(cached, container);
     container.dataset.loaded = "true";
@@ -77,7 +67,7 @@ async function carregarRegras(container) {
         // Evita re-renderizar idêntico desnecessariamente
         if (!cached || cached !== md) {
           renderRegras(md, container);
-          localStorage.setItem(CACHE_KEY, md);
+          localStorage.setItem("experimental:" + CACHE_KEY, md);
           container.dataset.loaded = "true";
         }
         return; // sucesso, para aqui
@@ -92,7 +82,7 @@ async function carregarRegras(container) {
         <div style="padding:1rem">
           ❌ Não foi possível carregar as regras agora (limite de requisições).
           <br><br>
-          <a href="https://github.com/PietroAS/RPG-PI-flash/blob/main/REGRAS.md" target="_blank" rel="noopener">
+          <a href="https://github.com/PietroAS/RPG-PI-flash/blob/rework-magia-teste-01/REGRAS.md" target="_blank" rel="noopener">
             Abrir REGRAS.md no GitHub
           </a>
         </div>`;
@@ -202,3 +192,4 @@ function renderRegras(md, container) {
     });
   });
 }
+

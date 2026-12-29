@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RPG PI FLASH</title>
+  <title>Experimental • RPG PI FLASH</title>
 
   <link rel="icon" type="image/x-icon" href="assets/favicon1.ico">
   <link rel="stylesheet" href="css/style.css" />
@@ -11,12 +11,12 @@
   <!-- Marked deve vir antes do seu script; ok manter assim -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script type="module" src="js/app.js"></script>
-</head>
+<style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}</style></head>
 
 <body>
     <header class="topbar">
-        <h1>Ficha de Personagem — RPG PI FLASH</h1>
-        <div class="topbar-actions">
+        <h1>PI Flash · Magia experimental</h1>
+        <div class="topbar-actions"><button class="btn" data-arc>✦ Magia Livre</button>
             <label class="toggle">
                 <input type="checkbox" id="toggleDark" />
                 <span>🌙 Dark</span>
@@ -230,7 +230,7 @@
 
     <!-- Magias -->
     <section class="ficha">
-        <h2>Magias Conhecidas</h2>
+        <h2>Magias Conhecidas</h2><button class="btn" data-arc>Abrir grimório e conjurar</button><p id="arcSummary"></p><small>Anotações livres • a memória é gerenciada no painel.</small>
         <textarea id="magias" placeholder="Liste as magias conhecidas..."></textarea>
     </section>
 
@@ -370,7 +370,7 @@
         </details>
         <details style="margin:1rem 0">
             <summary class="btn">✨ Construtor de Magias</summary>
-            <div id="editorMagias"></div>
+            <button class="btn" data-arc>Abrir construtor de magias</button>
         </details>
         <p>Em breve · Ataques especiais, Equipamentos, Conjuntos e Personagens</p>
     </dialog>
@@ -392,3 +392,4 @@
 </body>
 
 </html>
+

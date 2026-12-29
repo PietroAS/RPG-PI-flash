@@ -18,7 +18,7 @@ export const vidaBaseParte = (v) =>
 
 export const arBaseParte = (v) => v;
 
-export const manaBase = () => getAtributo("espirito") * 2 + 1;
+export const manaBase = () => getAtributo("espirito") * (state.arc.expand ? 5 : 2) + (state.arc.spec ? getAtributo(state.arc.spec) : 0) + 1;
 
 export const paBase = () => 2 + Math.floor(getAtributo("agilidade") / 2);
 
@@ -87,3 +87,4 @@ export function calcularDados(v) {
     .map((l) => `${cont[l]}d${l}`)
     .join(" + ");
 }
+

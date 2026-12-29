@@ -48,6 +48,7 @@ function coletarFicha() {
   );
 
   return {
+    arc: state.arc,
     meta: { versao: "2.3.x", atualizadoEm: new Date().toISOString() },
     basicos: {
       nome: byId("nome").value,
@@ -115,6 +116,7 @@ function aplicarFicha(data) {
   if (byId("manaExtra")) byId("manaExtra").value = state.extras.mana;
   if (byId("paExtra")) byId("paExtra").value = state.extras.pa;
 
+  state.arc = data.arc || {};
   state.gasto = data.gasto || state.gasto;
   ["habilidades", "defeitos", "magias", "equipamentos", "dinheiro"].forEach(
     (id) => {
@@ -128,6 +130,7 @@ function aplicarFicha(data) {
     if (byId("toggleDark")) byId("toggleDark").checked = state.dark;
   }
   atualizarTudo();
+  document.dispatchEvent(new Event("arc-reload"));
 }
 
 // ==================================================
@@ -163,3 +166,4 @@ export function iniciarArquivos() {
     });
   });
 }
+
