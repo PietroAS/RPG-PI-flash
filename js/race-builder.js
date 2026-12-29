@@ -1,7 +1,7 @@
 import { races } from "./data/races.js?v=lunari1";
-import { advantages, origensLunares } from "./data/advantages.js?v=lunari1";
-import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=lunari1";
-import { disadvantages as baseDisadvantages } from "./data/disadvantages.js?v=lunari1";
+import { advantages, origensLunares } from "./data/advantages.js?v=tamanho69";
+import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=tamanho69";
+import { disadvantages as baseDisadvantages } from "./data/disadvantages.js?v=tamanho69";
 
 const disadvantages = [...baseDisadvantages];
 const skills = advantages.filter(a => a.categoria === "Racial" || a.custo === 1);
@@ -147,7 +147,7 @@ function iniciar(host) {
           const section = document.createElement("optgroup");
           section.label = racial ? "Habilidades raciais" : "Vantagens padrão de 1 ponto";
           for (const item of sorted(list.filter(a => (a.categoria === "Racial") === racial))) {
-            section.append(new Option(item.nome,item.id));
+            section.append(new Option(item.numero ? item.nome : item.nome+" (local)",item.id));
           }
           select.append(section);
         }
@@ -229,7 +229,7 @@ function iniciar(host) {
     const group = get("#" + type);
     const slots = [...group.querySelectorAll("div > select")];
     for (const select of slots) {
-      const suffix = type === "skill" ? "" : " · " + item.custo + " pt";
+      const suffix = type === "skill" ? " (local)" : " · " + item.custo + " pt";
       if (action==="edit" || action==="delete") {
         const option=[...select.options].find(o=>o.value===item.id);
         if (!option) continue;

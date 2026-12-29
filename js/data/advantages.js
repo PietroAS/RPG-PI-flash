@@ -3102,6 +3102,129 @@ export const advantages = [
     },
   },
   {
+    numero: 69,
+    id: "mudar-de-tamanho",
+    nome: "Mudar de Tamanho",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Uma vez por turno, sem consumir PA, pode alternar entre os tamanhos Minúsculo e Médio. Enquanto estiver no tamanho Médio, recebe +1 em Vitalidade e suspende os efeitos de Corpo Enfraquecido e Reflexos Rápidos. Ao voltar ao tamanho Minúsculo, esses efeitos terminam.\n\nAo crescer, multiplique os PV atuais de cada parte do corpo por 2 e some 1. Ao encolher, divida os PV atuais por 2 e arredonde para o inteiro inferior. Partes com 0 PV ou menos mantêm seus PV atuais nas duas transformações.",
+    parametros: [],
+    usos: {
+      quantidade: 1,
+      periodo: "turno"
+    },
+    efeitos: [
+      {
+        momento: "enquanto_ativo",
+        tipo: "Buff",
+        alvo: "Self",
+        valor: {
+          operador: "+",
+          quantidade: 1
+        },
+        afetados: [
+          "vitalidade"
+        ],
+        contexto: [],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true
+      },
+      {
+        momento: "enquanto_ativo",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: [
+          "suspender_vantagem"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true,
+        habilidadeId: "reflexos-rapidos"
+      },
+      {
+        momento: "enquanto_ativo",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: [
+          "suspender_desvantagem"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true,
+        habilidadeId: "corpo-enfraquecido"
+      },
+      {
+        momento: "ao_ativar",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: {
+          operador: "*",
+          quantidade: 2,
+          adicional: 1,
+          arredondarAbaixo: false
+        },
+        afetados: [
+          "pv_partes_corpo"
+        ],
+        contexto: [
+          "pv_atuais_partes"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true
+      },
+      {
+        momento: "ao_desativar",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: {
+          operador: "/",
+          quantidade: 2,
+          adicional: 0,
+          arredondarAbaixo: true
+        },
+        afetados: [
+          "pv_partes_corpo"
+        ],
+        contexto: [
+          "pv_atuais_partes"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true
+      }
+    ],
+    repeticoes: {
+      permitido: false,
+      maximo: 1
+    }
+  },
+  {
     numero: 70,
     id: "canto-lunar",
     nome: "Canto Lunar",

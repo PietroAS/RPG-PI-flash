@@ -1,5 +1,5 @@
-import { advantages } from "./data/advantages.js?v=lunari1";
-import { disadvantages } from "./data/disadvantages.js?v=lunari1";
+import { advantages } from "./data/advantages.js?v=tamanho69";
+import { disadvantages } from "./data/disadvantages.js?v=tamanho69";
 
 export const destino = type => type === "desvantagens" ? "disadvantages" : "advantages";
 export const slug = nome => nome.normalize("NFD").replace(/[\u0300-\u036f]/g,"")

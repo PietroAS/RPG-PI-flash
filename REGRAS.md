@@ -785,6 +785,7 @@ Exclusivas das raças; as habilidades únicas de referência são concedidas sem
 | 66 | Pequeno e Esperto | -1 | Ataques pesados contra você têm -1 de dano. |
 | 67 | Improviso Goblin | -1 | Armas improvisadas causam +0.5 de dano. |
 | 68 | Redemoinho | -1 | 1x por combate, pode se mover 2 zonas ignorando obstáculos e inimigos. |
+| 69 | Mudar de Tamanho | -1 | Uma vez por turno, sem consumir PA, pode alternar entre os tamanhos Minúsculo e Médio. Enquanto estiver no tamanho Médio, recebe +1 em Vitalidade e suspende os efeitos de Corpo Enfraquecido e Reflexos Rápidos. Ao voltar ao tamanho Minúsculo, esses efeitos terminam. Ao crescer, multiplique os PV atuais de cada parte do corpo por 2 e some 1. Ao encolher, divida os PV atuais por 2 e arredonde para o inteiro inferior. Partes com 0 PV ou menos mantêm seus PV atuais nas duas transformações. |
 | 70 | Canto Lunar | -1 | Uma vez a cada 5 turnos, aplica o efeito da origem escolhida na tabela dos Lunari. |
 
 ---

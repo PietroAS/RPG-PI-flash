@@ -1,6 +1,6 @@
-import { advantages } from "./data/advantages.js?v=lunari1";
-import { disadvantages } from "./data/disadvantages.js?v=lunari1";
-import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js?v=lunari1";
+import { advantages } from "./data/advantages.js?v=tamanho69";
+import { disadvantages } from "./data/disadvantages.js?v=tamanho69";
+import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js?v=tamanho69";
 import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=momentos1";
 import { MOMENTOS_EFEITO, CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=momentos1";
 
@@ -585,7 +585,8 @@ export function iniciarTracos(catalogs, onSave) {
     try {
       const saved = read();
       const matches = x => x.id!==editing && normalize(x.nome) === normalize(nome);
-      if (catalogs[type].some(matches) || saved.some(x => x.type === type && matches(x.item)))
+      const sameName=editing && saved.some(x=>x.item.id===editing && normalize(x.item.nome)===normalize(nome));
+      if ((!sameName && catalogs[type].some(matches)) || saved.some(x => x.type === type && matches(x.item)))
         return fail("Já existe uma criação desse tipo com esse nome.");
       const row={type,item,exportId};
       if (editing) {
