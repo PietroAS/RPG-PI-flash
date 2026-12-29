@@ -1,3 +1,4 @@
+import { itens, conjuntos } from "./data/itens.js";
 import { editorEfeitos, lerEfeitos } from "./trait-builder.js?v=equip1";
 import { baixar, slug, trecho, modulo } from "./trait-export.js?v=tamanho69";
 
@@ -62,6 +63,13 @@ function iniciar(host){
       #msg{overflow-wrap:anywhere}
       pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:16rem;overflow:auto}
     </style>
+    <details class="box">
+      <summary>Consultar catálogo oficial e conjuntos</summary>
+      <label>Equipamento<select id="modelo"></select></label>
+      <button type="button" id="usar">Usar como modelo</button>
+      <small>Salve uma cópia para personalizar o item neste navegador.</small>
+      <div id="sets"></div>
+    </details>
     <form>
       <div class="box">
         <label>Meus equipamentos<select id="saved"><option value="">Novo equipamento</option></select></label>
@@ -189,6 +197,31 @@ function iniciar(host){
     preview();say("");
   }
   const ok=()=>!dirty || confirm("Descartar as alterações ainda não salvas?");
+  const modelo=field("modelo");
+  for(const item of itens) modelo.add(new Option(item.nome+" · "+fmt(item.custo)+" pt",item.id));
+  field("usar").onclick=()=>{
+    if(!ok())return;
+    const item=itens.find(x=>x.id===modelo.value);
+    open(structuredClone(item),true);
+    if(!lista.some(x=>x.nome===item.nome)) field("nome").value=item.nome;
+    field("nome").focus();
+  };
+  for(const conjunto of conjuntos){
+    const panel=document.createElement("details");
+    const title=document.createElement("summary");
+    title.textContent="Conjunto "+conjunto.nome+" · "+fmt(conjunto.custo)+" pt";
+    panel.append(title);
+    for(const id of conjunto.itens){
+      const item=itens.find(x=>x.id===id);
+      const line=document.createElement("div");
+      line.textContent=item.nome+" · "+fmt(item.custo)+" pt";
+      panel.append(line);
+    }
+    const info=document.createElement("small");
+    info.textContent="Desconto de "+fmt(conjunto.desconto)+" pt já incluído. Usando os 2 pontos iniciais, faltam "+fmt(Math.max(0,conjunto.custo-2))+" pt.";
+    panel.append(info);
+    field("sets").append(panel);
+  }
   const selected=()=>lista.find(x=>x.id===current);
   saved.onchange=()=>{if(ok())open(lista.find(x=>x.id===saved.value));else saved.value=current;};
   form.oninput=e=>{if(e.target!==saved){dirty=true;preview();say("");}};
