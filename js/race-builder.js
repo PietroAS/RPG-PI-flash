@@ -1,7 +1,9 @@
-import { races } from "./data/races.js?v=lunari1";
+import { races } from "./data/races.js?v=fada1";
 import { advantages, origensLunares } from "./data/advantages.js?v=tamanho69";
 import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=tamanho69";
 import { disadvantages as baseDisadvantages } from "./data/disadvantages.js?v=tamanho69";
+
+import { baixar, modulo, slug, trecho } from "./trait-export.js?v=tamanho69";
 
 const disadvantages = [...baseDisadvantages];
 const skills = advantages.filter(a => a.categoria === "Racial" || a.custo === 1);
@@ -56,6 +58,14 @@ function iniciar(host) {
         <section id="desvantagens">Desvantagens · até 3</section></div>
       <section id="skill">Habilidade única · racial ou vantagem padrão de 1 ponto (sem custo)</section>
       <small>Golpe Especial ficará disponível com o construtor de ataques. Salvar cria uma cópia neste navegador e mantém a ficha intacta.</small>
+      <details id="exportRace">
+        <summary style="cursor:pointer;font-weight:bold">Exportar raça</summary>
+        <small>Exporte o modelo atual, mesmo sem salvar. O TXT contém o trecho para o catálogo e o JS contém o módulo completo da raça.</small>
+        <button type="button" id="copy">Copiar código</button>
+        <button type="button" id="js">Baixar .JS</button>
+        <button type="button" id="txt">Baixar .TXT</button>
+        <textarea hidden readonly rows="6" style="width:100%" aria-label="Código da raça"></textarea>
+      </details>
       <footer><output></output><button>Salvar cópia</button><span role="status"></span></footer>
     </form>`;
   const get = s => root.querySelector(s);
@@ -180,16 +190,27 @@ function iniciar(host) {
           const label = document.createElement("label");
           label.textContent = p.nome;
           const field = document.createElement(p.tipo === "selecao" ? "select" : "input");
+          const affinity = item.id==="afinidade-elemental-avancada" && p.id==="elemento";
           if (p.tipo === "selecao") {
             field.add(new Option("Selecione…",""));
+            if (affinity) {
+              field.add(new Option("Escolha do jogador ao criar o personagem","@jogador"));
+              if (!param.valor) param.escolhaDoJogador=true;
+            }
             for (const v of param.opcoes ?? p.opcoes) field.add(new Option(v,v));
           } else field.pattern = ".*\\S.*";
           field.required = p.obrigatorio;
-          field.value = param.valor || "";
+          field.value = affinity && param.escolhaDoJogador ? "@jogador" : param.valor || "";
           if (item.id==="ligacao-elemental") lunarFields.set(ref,field);
           if (item.id==="canto-lunar") lunarFields.set(ref,info);
           field.oninput = () => {
-            param.valor = field.value.trim();
+            if (affinity && field.value==="@jogador") {
+              delete param.valor;
+              param.escolhaDoJogador=true;
+            } else {
+              delete param.escolhaDoJogador;
+              param.valor = field.value.trim();
+            }
             if (item.id==="canto-lunar") syncMoon();
           };
           label.append(field);
@@ -305,14 +326,46 @@ function iniciar(host) {
   };
   model.onchange = () => { refreshActions(); load(); };
   get("form").oninput = () => { msg.textContent = ""; };
-  get("form").onsubmit = event => {
-    event.preventDefault();
+  function currentRace() {
     const copy = structuredClone(race);
     delete copy.numero;
     if (race.id==="lunari") copy.origem="lunari";
-    copy.id = crypto.randomUUID();
+    copy.id = slug(get("#name").value.trim());
     copy.nome = get("#name").value.trim();
     copy.especializacao = bonus.value || null;
+    return copy;
+  }
+  const manual=get("#exportRace textarea");
+  get("form").addEventListener("input",()=>{manual.hidden=true});
+  for(const action of ["js","txt","copy"]) get("#"+action).onclick=async()=>{
+    if(!get("form").reportValidity())return;
+    const data=currentRace();
+    const items=[{file:"races",data}];
+    const refs=[...data.vantagens,...data.desvantagens,data.habilidade];
+    const locals=refs.filter(r=>!find(advantages,r.id)&&!find(baseDisadvantages,r.id))
+      .map(r=>find([...benefits,...disadvantages,...skills],r.id));
+    const extra=locals.length ? "\n// Habilidades locais referenciadas pela raça\nexport const habilidadesLocais = "+JSON.stringify(locals,null,2)+";\n" : "";
+    const code=trecho(items)+extra;
+    manual.hidden=true;
+    if(action!=="copy"){
+      baixar(data.id+"."+action,action==="js"?modulo(items)+extra:code);
+      msg.textContent="Download solicitado.";
+      return;
+    }
+    try{
+      await navigator.clipboard.writeText(code);
+      msg.textContent="Código copiado.";
+    }catch{
+      manual.value=code;
+      manual.hidden=false;
+      manual.select();
+      msg.textContent="Copie o código selecionado.";
+    }
+  };
+  get("form").onsubmit = event => {
+    event.preventDefault();
+    const copy=currentRace();
+    copy.id=crypto.randomUUID();
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "[]");
       localStorage.setItem(key, JSON.stringify([...saved,copy]));
