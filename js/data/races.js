@@ -134,7 +134,10 @@ export const races = [
     id: "fada",
     nome: "Fada",
     especializacao: null,
-    vantagens: [{ id: "reflexos-rapidos" }],
+    vantagens: [
+      { id: "reflexos-rapidos" },
+      { id: "afinidade-elemental-avancada", parametros: [{ id: "elemento", escolhaDoJogador: true }] },
+    ],
     desvantagens: [{ id: "corpo-enfraquecido" }],
     habilidade: { id: "mudar-de-tamanho" },
   },
