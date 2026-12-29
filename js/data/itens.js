@@ -24,7 +24,14 @@ export const itens = [
   {id: "escudo-pequeno", nome: "Escudo pequeno", tipo: "escudo", material: "Madeira e aço", descricao: "Escolha entre defender com o escudo ou esquivar.", magico: false, espacos: 1, efeitos: [], tamanho: "pequeno", defesa: "1d4", manual: 1, custo: 1},
   {id: "escudo-medio", nome: "Escudo médio", tipo: "escudo", material: "Madeira e aço", descricao: "Escolha entre defender com o escudo ou esquivar.", magico: false, espacos: 1, efeitos: [], tamanho: "medio", defesa: "1d6", manual: 1, custo: 1},
   {id: "escudo-grande", nome: "Escudo grande", tipo: "escudo", material: "Madeira e aço", descricao: "Impede a esquiva.", magico: false, espacos: 2, efeitos: [], tamanho: "grande", defesa: "1d8", manual: 2, custo: 2},
-  {id: "mochila", nome: "Mochila", tipo: "mochila", material: "Couro", descricao: "Comporta até 15 itens pequenos.", magico: false, espacos: 1, efeitos: [], capacidade: 15, manual: 1, custo: 1}
+  {id: "mochila", nome: "Mochila", tipo: "mochila", material: "Couro", descricao: "Comporta até 15 itens pequenos.", magico: false, espacos: 1, efeitos: [], capacidade: 15, manual: 1, custo: 1},
+  {id: "capuz", nome: "Capuz", tipo: "armadura", material: "Couro", descricao: "Capuz reforçado. Concede 1 AR na cabeça.", magico: false, espacos: 0, efeitos: [], classe: "simples", partes: ["cabeca"], duravel: false, armadura: 1, custo: 0.5},
+  {id: "zarabatana", nome: "Zarabatana", tipo: "arma", material: "Bambu", descricao: "Dispara dardos a curta distância.", magico: false, espacos: 1, efeitos: [], classe: "simples", categoria: "leve", maos: 1, alcance: "curta", custo: 1, ataques: {penetrante: 0.5, normal: 1, pesado: 2}},
+  {id: "manto", nome: "Manto", tipo: "armadura", material: "Tecido acolchoado", descricao: "Concede 1 AR no tronco.", magico: false, espacos: 0, efeitos: [], classe: "simples", partes: ["tronco"], duravel: false, armadura: 1, custo: 0.5},
+  {id: "chapeu", nome: "Chapéu", tipo: "armadura", material: "Feltro reforçado", descricao: "Concede 1 AR na cabeça.", magico: false, espacos: 0, efeitos: [], classe: "simples", partes: ["cabeca"], duravel: false, armadura: 1, custo: 0.5},
+  // Custos sugeridos para os acessórios do Mago.
+  {id: "foco-magico", nome: "Foco mágico", tipo: "acessorio", material: "Cristal", descricao: "Cristal usado para direcionar a magia do conjurador.", magico: true, espacos: 1, efeitos: [], manual: 1, custo: 1},
+  {id: "livro-de-magias", nome: "Livro de magias", tipo: "acessorio", material: "Couro e pergaminho", descricao: "Livro para registrar fórmulas e anotações sobre as magias conhecidas.", magico: false, espacos: 1, efeitos: [], manual: 1, custo: 1},
 ];
 
 export const conjuntos = [{
@@ -40,4 +47,20 @@ export const conjuntos = [{
   ],
   "desconto": 1,
   "custo": 3
+}, {
+  id: "ladino", nome: "Ladino",
+  itens: ["capuz", "peitoral", "adaga", "adaga", "zarabatana"],
+  desconto: 1, custo: 3
+}, {
+  id: "mago", nome: "Mago",
+  itens: ["foco-magico", "livro-de-magias", "adaga", "manto", "chapeu"],
+  desconto: 1, custo: 3
+}, {
+  id: "paladino", nome: "Paladino",
+  itens: ["capacete", "peitoral", "bracal-1", "bracal-2", "greva-1", "greva-2", "espada", "escudo-medio"],
+  desconto: 1, custo: 4
+}, {
+  id: "patrulheiro", nome: "Patrulheiro",
+  itens: ["peitoral", "capacete", "greva-1", "greva-2", "arco-longo", "machado"],
+  desconto: 1, custo: 3
 }];
