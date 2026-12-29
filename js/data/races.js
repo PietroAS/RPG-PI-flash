@@ -133,12 +133,13 @@ export const races = [
     numero: 9,
     id: "fada",
     nome: "Fada",
-    especializacao: null,
+    especializacao: "carisma",
     vantagens: [
-      { id: "reflexos-rapidos" },
+      { id: "voar" },
       { id: "afinidade-elemental-avancada", parametros: [{ id: "elemento", escolhaDoJogador: true }] },
+      { id: "reflexos-rapidos" },
     ],
-    desvantagens: [{ id: "corpo-enfraquecido" }],
+    desvantagens: [{ id: "corpo-enfraquecido" }, { id: "ingenuo" }, { id: "curioso" }],
     habilidade: { id: "mudar-de-tamanho" },
   },
 ];
