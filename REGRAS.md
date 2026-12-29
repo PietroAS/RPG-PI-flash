@@ -844,6 +844,11 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 61  | Voar                         |  -3   | Ganha a capacidade de voar, a movimentação é triplicada                                                    |
 | 69 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
 | 72 | Domínio Elemental | -5 | Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos. |
+| 73 | Magia de Sangue | -4 | Cada PV próprio sacrificado fornece 2 de mana. Escolha a região, ignore armadura e reduções de dano e faça o salvamento normal se ela chegar a zero. O sangue de um oponente fornece 1 de mana por PV que ele perdeu. É possível combinar sangue e mana na conjuração. |
+| 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
+| 75 | Mana Selvagem | -3 | Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5. |
+| 76 | Canalização Coletiva | -3 | Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina. |
+| 77 | Frenesi | -4 | O primeiro acerto inicia a sequência sem bônus. Após o segundo, o terceiro e o quarto acertos consecutivos, o bônus de dano físico passa a +1, +2 e +3, respectivamente, a partir do ataque seguinte. A defesa cai pelo mesmo valor. O limite é +3 de dano e −3 de defesa. Errar um ataque ou passar um turno inteiro sem atacar encerra o Frenesi. |
 
 ---
 
