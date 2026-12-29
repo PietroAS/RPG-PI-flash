@@ -64,3 +64,22 @@ export const conjuntos = [{
   itens: ["peitoral", "capacete", "greva-1", "greva-2", "arco-longo", "machado"],
   desconto: 1, custo: 3
 }];
+
+export const cobrePorPonto = 250;
+export const precoBase = custo => Math.round(custo * cobrePorPonto);
+export const precoItem = item => item.precoCu ?? precoBase(item.custo);
+export function moedas(cu) {
+  if (!Number.isFinite(cu)) return "—";
+  const ag = Math.floor(cu / 100), resto = cu % 100;
+  return [ag && ag+" Ag", (resto || !ag) && resto+" Cu"].filter(Boolean).join(" e ");
+}
+
+// Distribui desconto e pontos proporcionalmente entre os itens.
+export function pagamentoInicial(items, desconto, pontos) {
+  const mercado = items.reduce((s,i)=>s+precoItem(i),0);
+  const subtotal = items.reduce((s,i)=>s+i.custo,0);
+  const fixo = items.filter(i=>!i.custo).reduce((s,i)=>s+precoItem(i),0);
+  const restante = Math.max(0,subtotal-desconto-pontos);
+  const pagar = fixo + (subtotal ? Math.round((mercado-fixo)*restante/subtotal) : 0);
+  return {mercado,pagar};
+}
