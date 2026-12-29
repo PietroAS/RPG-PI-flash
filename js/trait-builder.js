@@ -362,7 +362,7 @@ const names = {vantagens:"Vantagem", desvantagens:"Desvantagem", skill:"Habilida
 const normalize = text => text.trim().toLocaleLowerCase("pt-BR");
 
 function read() {
-  const entries = JSON.parse(localStorage.getItem("experimental:" + storageKey) || "[]");
+  const entries = JSON.parse(localStorage.getItem(storageKey) || "[]");
   if (!Array.isArray(entries)) throw Error("Catálogo inválido");
   return entries;
 }
@@ -598,7 +598,7 @@ export function iniciarTracos(catalogs, onSave) {
       } else saved.push(row);
       const plan=planejar(saved);
       row.exportId=plan.find(p=>p.local===item.id).data.id;
-      localStorage.setItem("experimental:" + storageKey,JSON.stringify(saved));
+      localStorage.setItem(storageKey,JSON.stringify(saved));
     } catch {
       return fail("Não foi possível salvar. Confira o armazenamento do navegador.");
     }
@@ -613,7 +613,7 @@ export function iniciarTracos(catalogs, onSave) {
   configure();
   const mine=get("#mine"), notice=get("#library [role=status]");
   function linked(id) {
-    const races=JSON.parse(localStorage.getItem("experimental:" + "pi-flash.racas.v1") || "[]");
+    const races=JSON.parse(localStorage.getItem("pi-flash.racas.v1") || "[]");
     return races.some(r=>[...r.vantagens,...r.desvantagens,r.habilidade].some(x=>x?.id===id));
   }
   function render(id) {
@@ -727,7 +727,7 @@ export function iniciarTracos(catalogs, onSave) {
         return;
       }
       if (!confirm("Excluir “"+row.item.nome+"” deste navegador?")) return;
-      localStorage.setItem("experimental:" + storageKey,JSON.stringify(rows.filter(r=>r!==row)));
+      localStorage.setItem(storageKey,JSON.stringify(rows.filter(r=>r!==row)));
       const list=catalogs[row.type], index=list.findIndex(x=>x.id===id);
       if (index>=0) list.splice(index,1);
       if (editing===id) {reset();panel.open=true;}
