@@ -135,7 +135,7 @@ function conditionPicker(card,initial) {
   return ()=>structuredClone(selected);
 }
 
-function editorEfeitos(root,kind) {
+export function editorEfeitos(root,kind) {
   const container = root.querySelector("#effects");
   const cards = new Map();
   const groups = new Map();
@@ -337,7 +337,7 @@ function editorEfeitos(root,kind) {
     preview();
     if (!old) type.focus();
   };
-  root.querySelector("#addSize").onclick=()=>{
+  if (root.querySelector("#addSize")) root.querySelector("#addSize").onclick=()=>{
     const added=new Set(Array.from(cards.values(),read=>read())
       .filter(e=>e.contexto.includes("pv_atuais_partes") && e.condicoes.some(c=>c.condicao==="estado" && c.valor==="tamanho_medio"))
       .map(e=>e.momento));
@@ -357,6 +357,39 @@ function editorEfeitos(root,kind) {
     clear() { container.replaceChildren(); cards.clear(); }
   };
 }
+export function lerEfeitos(effects, parametros=[], originalParameter=null) {
+  const fail=message=>{throw new Error(message);};
+    const efeitos = effects.read();
+    for (const e of efeitos) {
+      const rule=suspensions[e.contexto[0]];
+      if (rule && !rule.lista.some(item=>item.id===e.habilidadeId))
+        return fail("Escolha a habilidade que será suspensa.");
+      try {
+        const extra=JSON.parse(e.extras || "[]");
+        delete e.extras;
+        if (!Array.isArray(extra)) throw Error();
+        e.condicoes.push(...extra);
+        for (const c of e.condicoes) {
+          if (c?.alvoParametro && (c.alvoParametro==="@escolha" || c.alvoParametro===originalParameter?.id)) {
+            if (!parametros.length) return fail("Essa condição usa a escolha do jogador. Selecione Texto livre ou Lista de opções acima.");
+            c.alvoParametro=parametros[0].id;
+          }
+        }
+        if (!Array.isArray(e.condicoes) || e.condicoes.some(c =>
+          typeof c?.condicao !== "string" || !c.condicao.trim() ||
+          Object.keys(c).some(k=>!PROPRIEDADES_CONDICAO.includes(k)) ||
+          ["valor","valores","alvoParametro"].filter(k=>k in c).length>1 ||
+          ("valores" in c && !Array.isArray(c.valores)) ||
+          ("campo" in c && !CAMPOS_AFETAVEIS.includes(c.campo)) ||
+          ("comparacao" in c && !OPERADORES_COMPARACAO.includes(c.comparacao)) ||
+          ("alvoParametro" in c && !parametros.some(p=>p.id===c.alvoParametro)))) throw Error();
+      } catch { return fail("Confira as condições extras na seção Avançado."); }
+    }
+    if (efeitos.some(e => !e.afetados.length && !e.contexto.length && e.tipo!=="Narrativo" && e.tipo!=="Especial"))
+      return fail("Selecione um campo ou uma aplicação para cada efeito numérico.");
+    return efeitos;
+}
+
 const storageKey = "pi-flash.tracos.v1";
 const names = {vantagens:"Vantagem", desvantagens:"Desvantagem", skill:"Habilidade única racial"};
 const normalize = text => text.trim().toLocaleLowerCase("pt-BR");
@@ -544,34 +577,9 @@ export function iniciarTracos(catalogs, onSave) {
       }
       parametros.push(p);
     }
-    const efeitos = effects.read();
-    for (const e of efeitos) {
-      const rule=suspensions[e.contexto[0]];
-      if (rule && !rule.lista.some(item=>item.id===e.habilidadeId))
-        return fail("Escolha a habilidade que será suspensa.");
-      try {
-        const extra=JSON.parse(e.extras || "[]");
-        delete e.extras;
-        if (!Array.isArray(extra)) throw Error();
-        e.condicoes.push(...extra);
-        for (const c of e.condicoes) {
-          if (c?.alvoParametro && (c.alvoParametro==="@escolha" || c.alvoParametro===originalParameter?.id)) {
-            if (!parametros.length) return fail("Essa condição usa a escolha do jogador. Selecione Texto livre ou Lista de opções acima.");
-            c.alvoParametro=parametros[0].id;
-          }
-        }
-        if (!Array.isArray(e.condicoes) || e.condicoes.some(c =>
-          typeof c?.condicao !== "string" || !c.condicao.trim() ||
-          Object.keys(c).some(k=>!PROPRIEDADES_CONDICAO.includes(k)) ||
-          ["valor","valores","alvoParametro"].filter(k=>k in c).length>1 ||
-          ("valores" in c && !Array.isArray(c.valores)) ||
-          ("campo" in c && !CAMPOS_AFETAVEIS.includes(c.campo)) ||
-          ("comparacao" in c && !OPERADORES_COMPARACAO.includes(c.comparacao)) ||
-          ("alvoParametro" in c && !parametros.some(p=>p.id===c.alvoParametro)))) throw Error();
-      } catch { return fail("Confira as condições extras na seção Avançado."); }
-    }
-    if (efeitos.some(e => !e.afetados.length && !e.contexto.length && e.tipo!=="Narrativo" && e.tipo!=="Especial"))
-      return fail("Selecione um campo ou uma aplicação para cada efeito numérico.");
+    let efeitos;
+    try { efeitos=lerEfeitos(effects,parametros,originalParameter); }
+    catch (err) { return fail(err.message); }
     const max=get("#limit").valueAsNumber, uses=get("#uses").valueAsNumber;
     if (![max,uses].every(Number.isSafeInteger)) return fail("Revise os limites de uso.");
     const item = {id:editing || crypto.randomUUID(), nome, descricao, custo, categoria:category.value,
@@ -747,4 +755,3 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
-
