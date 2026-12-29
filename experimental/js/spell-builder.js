@@ -68,12 +68,71 @@ ${number('interval','Intervalo de Rápida (turnos)',1)}
 <details><summary id="neg">Descontos</summary><p>Cada restrição real conta uma vez. Não acumule condições incompatíveis. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita.</p>
 <div class="grid">${discounts.map(penalty).join('')}</div></details>
 `;
+const positives=[
+  ['damage','Dano','Fibonacci','1 de dano base. A potência adicional custa mana pela sequência de Fibonacci.','powerLevel'],
+  ['heal','Cura','0','Descreva a cura e ajuste o custo em Outros efeitos.'],
+  ['utility','Utilidade','0','Descreva o efeito e combine o custo com o mestre.'],
+  ['control','Controle','+1 a +5','Escolha a intensidade e descreva a condição aplicada.'],
+  ['base','Outros efeitos','Variável','Mana adicional acordada com o mestre.'],
+  ['duration','Duração','+2/unidade','Cada unidade equivale a 1 turno ou 5 minutos fora de combate.'],
+  ['targets','Alvos extras','+1/alvo','Quantidade de alvos além do primeiro.'],
+  ['area','Área','+3/zona','Número de zonas atingidas.'],
+  ['range','Alcance','+1/zona','Zonas adicionais de alcance.'],
+  ['power','Poderosa','+3','Dobra o dano e exige dois turnos de conjuração.'],
+  ['fast','Rápida','+2','Custa 0 PA e reduz o dano à metade. Defina o intervalo entre usos.','interval'],
+  ['channel','Canalizar','+2','Acumule mana entre turnos. Consome todos os PA e reduz o movimento em uma zona.'],
+  ['select','Seletiva','+2','Escolha quem será afetado dentro da área.'],
+  ['affinity','Afinidade avançada','0','Dobra o dano. Use se tiver a vantagem correspondente.'],
+  ['huge','Colossal','+1.000/efeito','Descreva cada efeito, como +500 de dano, área de 10 km² ou duração permanente.']
+];
+const groups=[
+  ['Elementos',elements.map((name,i)=>['el'+i,name,'',''])],
+  ['Modificadores positivos',positives],
+  ['Modificadores negativos',discounts.map((entry,i)=>['n'+i,...entry])]
+];
+const freeStyles=`<style>
+#workspace{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-bottom:16px}
+#workspace>*{min-width:0}
+#catalog details{margin:0 0 8px;padding:0;overflow:hidden}
+#catalog summary{padding:13px;background:var(--cor-fundo)}
+#catalog summary span{float:right;font-variant-numeric:tabular-nums}
+.choice{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;border:0;border-top:1px solid var(--cor-fundo);border-radius:0;padding:9px 12px;gap:6px}
+.choice:hover{background:var(--cor-fundo);outline-offset:-2px}
+.choice b{white-space:nowrap;font-size:.88em}
+.choice b{color:#12604c;background:#d7f5eb;padding:2px 7px;border-radius:6px}
+.negative b{background:#ffe6de;color:#8d351c}
+#selection{background:var(--cor-fundo);border-radius:12px;padding:14px;align-self:start;position:sticky;top:108px;max-height:52dvh;overflow:auto}
+#selection h3{font-size:1em;margin:0}
+#cards article{background:var(--cor-ficha);border-radius:9px;margin-top:9px;padding:10px;border-left:4px solid #459c86}
+#cards article.negative{border-color:#d88865}
+#cards article.element{display:inline-flex;align-items:center;gap:8px;border-color:#8883cf;margin-right:6px;padding:5px 9px}
+#cards button{padding:2px 8px;font-size:18px;line-height:1.4}
+#cards label{font-size:.92em}
+#cards input,#cards select{font-size:16px}
+#empty[hidden],#tools[hidden],#identity[hidden],#cards article[hidden],#cards [hidden],.choice[hidden]{display:none}
+#identity{margin:12px 0}
+#description{resize:vertical;min-height:65px}
+#total{display:flex;flex-wrap:wrap;gap:6px}
+#total span{border-radius:7px;padding:5px 9px;color:#17253c;background:#cde5ff;font-weight:700}
+#total .action{background:#e4dcff}#total .hit{background:#ffc6bc}#total .effect{background:#ffe39d}
+#costs,#effects{font-size:.92em;overflow-wrap:anywhere}
+#effects{color:#ffe39d}#notice{font-weight:600}
+#overview{margin-top:12px}
+#overview button{font-size:.93em}
+@media(max-width:680px){
+ #workspace{grid-template-columns:1fr;gap:4px}
+ #selection{position:static;max-height:none}
+ #catalog details[open] .choices{max-height:32dvh;overflow:auto}
+ header,footer{position:static}
+ #overview{gap:6px}
+}
+</style>`;
 root.innerHTML=`
-${styles}
+${styles}${freeStyles}
 <dialog>
-<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><button id="close">Fechar</button></div><div id="bars"></div></header>
+<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><div class="row"><button id="options" aria-expanded="false" aria-controls="tools">Ficha e turnos</button><button id="close">Fechar</button></div></div><div id="bars"></div></header>
 <main>
-<small>Área de teste independente. Ajuste sua ficha antes de conjurar. Os dados ficam neste navegador.</small>
+<div id="tools" hidden>
 <details id="settings"><summary>Ficha mágica · especialização e vantagens</summary>
 ${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilidade:'Agilidade',destreza:'Destreza',resistencias:'Resistências',vitalidade:'Vitalidade',sabedoria:'Sabedoria',inteligencia:'Inteligência',carisma:'Carisma',percepcao:'Percepção'})}
 <div class="row">${check('expand','Mana Expandida')}${check('regen','Regeneração de Energia')}${check('reduce','Magia Eficiente −1')}${check('zeroCost','Conjuração Gratuita · mínimo 0')}</div>
@@ -86,19 +145,106 @@ ${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilid
 <div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
 <small id="history"></small></section>
 <div class="row"><select id="load" aria-label="Minhas magias e modelos"></select><button id="new">Nova magia</button></div>
+</div>
 <form>
-${spellFields(true)}
-<button type="button" id="transfer">Usar no construtor</button>
-<details open><summary>Composição do custo</summary><p id="costs"></p></details>
-<small>Resolva na mesa dano, defesa, crítico, efeitos, condições, componentes e limites por descanso. A recarga automática usa o nome do feitiço. Avançar o turno recupera PA e regenera mana. Ajuste exceções nos controles da ficha.</small>
+<div id="source">${spellFields(true)}</div>
+<div class="grid" id="identity" hidden></div>
+<div id="workspace">
+  <div id="catalog"></div>
+  <aside id="selection"><h3>Seleção atual</h3>
+    <small id="empty">Escolha um elemento e um efeito para começar.</small>
+    <div id="cards"></div>
+  </aside>
+</div>
+<div id="descriptionBox"></div>
+<div id="overview" class="row spread"><b>Resumo da magia</b>
+  <button type="button" id="transfer">Usar no construtor</button>
+</div>
+<p id="costs"></p>
 </form>
 </main>
-<footer><div class="row spread"><b id="total"></b><button class="primary" id="cast">Conjurar</button></div><div role="status" id="notice"></div></footer>
+<footer><div class="row spread"><div id="total" aria-live="polite"></div><button class="primary" id="cast">Conjurar</button></div>
+<div id="effects"></div><div role="status" id="notice"></div></footer>
 </dialog>`;
 const dialog=root.querySelector('dialog'),form=root.querySelector('form');
+// Os campos são os mesmos do construtor. Só os controles ativos ficam visíveis.
+const source=$('source');
+const picks=[];
+function setupCatalog(){
+  const input=id=>source.querySelector('#'+id);
+  for(const id of ['name','school','mode'])$('identity').append(input(id).parentElement);
+  input('description').parentElement.firstChild.textContent='Descrição da magia';
+  $('descriptionBox').append(input('description').parentElement);
+  for(const [index,[title,items]] of groups.entries()){
+    const section=document.createElement('details');
+    section.innerHTML='<summary>'+title+' <span></span></summary><div class="choices"></div>';
+    $('catalog').append(section);
+    for(const [key,name,price,help,extra] of items){
+      const field=input(key),toggle=field.type==='checkbox';
+      const label=field.parentElement;
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='choice'+(index===2?' negative':'');
+      button.innerHTML='<span>'+name+'</span>'+(price?'<b>'+price+'</b>':'');
+      section.lastElementChild.append(button);
+      const card=document.createElement('article');
+      card.className=['element','positive','negative'][index];
+      card.innerHTML='<div class="row spread"><strong>'+name+'</strong><button type="button" aria-label="Remover '+name+'">×</button></div>';
+      const remove=card.querySelector('button');
+      if(help)card.insertAdjacentHTML('beforeend','<small><b>'+price+'</b> · '+help+'</small>');
+      label.hidden=toggle;
+      if(!toggle && field.type==='number')field.min=1;
+      card.append(label);
+      const secondary=extra&&input(extra);
+      if(secondary){
+        secondary.min=1;
+        card.append(secondary.parentElement);
+      }
+      if(!index)card.insertAdjacentHTML('beforeend','<small></small>');
+      $('cards').append(card);
+      const pick={key,name,field,card,button,index};
+      picks.push(pick);
+      button.onclick=()=>{
+        if(toggle)field.checked=true;
+        else if(field.tagName==='SELECT')field.selectedIndex=1;
+        else field.value=1;
+        $('cards').append(card);
+        note('');refresh();
+        const focus=secondary||(!toggle?field:remove);
+        focus.focus({preventScroll:true});
+        if(matchMedia('(max-width:680px)').matches)section.open=false;
+        card.scrollIntoView({block:'nearest'});
+      };
+      remove.onclick=()=>{
+        if(toggle)field.checked=false;
+        else field.value=0;
+        if(secondary)secondary.value=1;
+        note('');refresh();
+        (section.open?button:section.firstElementChild).focus({preventScroll:true});
+      };
+    }
+  }
+  source.remove();
+}
+setupCatalog();
+function showPicks(m){
+  for(const {key,field,card,button,index} of picks){
+    const active=!!m[key]||field.type==='number'&&field.value==='';
+    if(active&&card.hidden)$('cards').append(card);
+    card.hidden=!active;
+    button.hidden=active;
+    field.disabled=!active;
+    if(!index)card.querySelector('small').textContent=arc()['dom'+key.slice(2)]?'Domínio ativo':'Sem domínio';
+  }
+  for(const section of $('catalog').children){
+    const all=[...section.querySelectorAll('button')];
+    section.querySelector('summary span').textContent=all.filter(b=>b.hidden).length+' / '+all.length;
+  }
+  $('empty').hidden=picks.some(x=>!x.card.hidden);
+}
 const fields=[...form.querySelectorAll('input,select,textarea')];
 const config=[...$('settings').querySelectorAll('input,select')];
-const read=e=>e.type==='checkbox'?e.checked:e.type==='number'||e.id==='control'?Number(e.value):e.value;
+const read=e=>e.type==='checkbox'?e.checked:e.type==='number'||e.id==='control'||/^n\d+$/.test(e.id)?Number(e.value):e.value;
 const write=(e,v)=>{if(e.type==='checkbox') e.checked=!!v;else e.value=typeof v==='boolean'?Number(v):v??''};
 const draft=()=>Object.fromEntries(fields.map(e=>[e.id,read(e)]));
 const official=spells.map(spell=>{
@@ -129,11 +275,30 @@ function refresh(){
   const m=draft(),c=calcularMagia(m,a);
   $('interval').parentElement.hidden=!m.fast; $('interval').disabled=!m.fast;
   $('powerLevel').parentElement.hidden=!m.damage; $('powerLevel').disabled=!m.damage;
-  $('time').textContent=m.duration?m.duration+' turno(s) ou '+5*m.duration+' min fora de combate':'Efeito instantâneo';
-  $('neg').textContent='Modificadores negativos · '+discounts.filter((_,i)=>m['n'+i]).length+' de 25';
-  $('costs').textContent=Object.entries(c.costs).filter(([,v])=>v).map(([k,v])=>k+' '+(v>0?'+':'')+v).join(' · ')||'Sem adicionais';
+  showPicks(m);
+  $('costs').textContent=Object.entries(c.costs).filter(([,v])=>v).map(([k,v])=>(k==='Tipos'?'Tipos adicionais':k)+' '+(v>0?'+':'')+v).join(' · ')||'Sem adicionais';
   const wait=m.channel&&c.mana>atualMana()?(regen()?1+Math.ceil((c.mana-Math.max(0,atualMana()))/regen()):Infinity):1;
-  $('total').textContent=c.error||[c.mana+' mana',c.full?'Todos os PA':c.pa+' PA',m.damage?'Dano '+c.damage+' · Crítico '+2*c.damage:'',c.full?(isFinite(wait)?Math.max(wait,c.turns)+' turno(s)':'Sem regeneração'):''].filter(Boolean).join(' · ');
+  $('total').replaceChildren();
+  function badge(value,kind=''){
+    const tag=document.createElement('span');
+    tag.className=kind;
+    tag.textContent=value;
+    $('total').append(tag);
+  }
+  badge(Number.isSafeInteger(c.mana)?c.mana+' mana':'Mana inválida');
+  badge(c.full?'Todos os PA':c.pa+' PA','action');
+  if(m.damage)badge('Dano '+c.damage+' · Crítico '+2*c.damage,'hit');
+  if(c.full)badge(isFinite(wait)?Math.max(wait,c.turns)+' turno(s)':'Sem regeneração','effect');
+  $('effects').textContent=[
+    elements.filter((_,i)=>m['el'+i]).join(' + '),
+    m.heal?'Cura':'',m.utility?'Utilidade':'',
+    m.control?'Controle '+$('control').selectedOptions[0].textContent.split(' +')[0]:'',
+    m.duration?m.duration+' turno(s) ou '+5*m.duration+' min':'',
+    m.targets?'+'+m.targets+' alvo(s)':'',m.area?'Área de '+m.area+' zona(s)':'',
+    m.range?'Alcance +'+m.range+' zona(s)':'',
+    ...picks.filter(p=>m[p.key]&&p.index===2).map(p=>p.name),
+    c.error
+  ].filter(Boolean).join(' · ');
   $('costs').textContent += [
     m.n14?'Autolesiva: metade do dano causado':'',
     m.n15?'Defesa com desvantagem por '+m.n15+' turno(s)':'',
@@ -155,7 +320,7 @@ function rebuild(id=''){
 }
 function load(){
   form.reset();
-  $('damage').checked=true;
+  for(const section of $('catalog').children)section.open=false;
   const x=selected();
   if(x) fields.forEach(e=>write(e,x.data[e.id]));
   const template=spells.find(spell=>'model:'+spell.id===$('load').value);
@@ -196,13 +361,13 @@ function cast(){
   if(m.fast&&!m.interval)return note('Defina o intervalo de Rápida.');
   if(m.mode==='free'){
     const chosen=elements.filter((_,i)=>m['el'+i]);
-    if(!chosen.length||elements.some((_,i)=>m['el'+i]&&!a['dom'+i]))return note('Escolha um elemento e marque os domínios correspondentes em Ficha mágica.');
+    if(!chosen.length||elements.some((_,i)=>m['el'+i]&&!a['dom'+i]))return note('Escolha um elemento e marque os domínios correspondentes em Ficha e turnos → Ficha mágica.');
   }
   if(['known','adjust'].includes(m.mode)){
     if(!x?.memory||used()>limit())return note('Selecione um feitiço memorizado dentro do limite da ficha.');
     const changed=fields.some(e=>{
       const k=e.id;
-      if(['mode','name','affinity'].includes(k)||m[k]===x.data[k]||([15,23].some(i=>k==="n"+i)&&Number(x.data[k])===m[k]))return false;
+      if(['mode','name','affinity'].includes(k)||m[k]===x.data[k]||(/^n\d+$/.test(k)&&Number(x.data[k])===m[k]))return false;
       return m.mode==='known'||typeof m[k]!=='number'||!x.data[k]||k.startsWith('n')||k==='huge';
     });
     if(changed)return note('Configuração alterada. Use Ajuste para valores existentes ou improvise com Magia Livre.');
@@ -214,7 +379,7 @@ function cast(){
   const wait=(a.ready?.[key]||0)-(a.turn||1);
   if(wait>0)return note('Aguarde '+wait+' turno(s) para reutilizar esta magia.');
   const delay=Math.max(m.n10,m.fast?m.interval:0);
-  if(delay&&!m.name.trim())return note('Dê um nome à magia para contar o intervalo.');
+  if(delay&&!m.name.trim()){toolsOpen(true);$('name').focus();return note('Dê um nome à magia para contar o intervalo.')}
   const result=c.mana+' mana'+(m.damage?' · Dano '+c.damage:'');
   if(c.full){
     $('attack').value=$('test').value='';
@@ -249,8 +414,16 @@ $('new').onclick=()=>rebuild();
 config.forEach(e=>e.onchange=()=>{arc()[e.id]=read(e);note('');atualizarTudo()});
 form.onsubmit=e=>e.preventDefault();
 form.oninput=()=>{note('');refresh()};
+function toolsOpen(open){
+  $('tools').hidden=$('identity').hidden=!open;
+  $('options').setAttribute('aria-expanded',String(open));
+  if(open)dialog.scrollTop=0;
+}
+$('options').onclick=()=>toolsOpen($('tools').hidden);
 $('close').onclick=()=>dialog.close();
-document.querySelectorAll('[data-arc]').forEach(e=>e.onclick=()=>{dialog.showModal();refresh()});
+document.querySelectorAll('[data-arc]').forEach(e=>e.onclick=()=>{toolsOpen(false);
+  for(const section of $('catalog').children)section.open=false;
+  dialog.showModal();dialog.scrollTop=0;refresh()});
 document.addEventListener('arc-update',refresh);
 document.addEventListener('arc-reload',sync);
 document.addEventListener('DOMContentLoaded',sync);
