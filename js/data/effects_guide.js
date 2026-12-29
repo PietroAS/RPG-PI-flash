@@ -138,6 +138,8 @@ export const CONTEXTOS_EFEITO = [
   "deslocamento", // Modificar deslocamento
   "movimento_silencioso", // Conceder deslocamento sem ruído
 
+  "pv_atuais_partes", // Apenas na entrada ou saída. Ignora partes com PV <= 0.
+
   // Recursos e modificadores
   "recuperacao", // Recuperar recurso indicado em afetados
   "perda_recurso", // Reduzir recurso diretamente
@@ -152,9 +154,48 @@ export const CONTEXTOS_EFEITO = [
   "percepcao_especial", // Permitir percepção especial
   "visao_parcial", // Permitir visão parcial em ambiente específico
 
+  // Suspensão temporária de uma habilidade do catálogo oficial.
+  // tipo Especial, habilidadeId aponta para o id do catálogo correspondente.
+  // valor null, afetados vazio. A suspensão só vale enquanto o efeito e
+  // todas as condições estiverem ativos. Não altera aquisições nem custos.
+  "suspender_vantagem",
+  "suspender_desvantagem",
+
   // Estados e itens especiais
   "intangibilidade", // Conceder estado de intangibilidade
   "invisibilidade", // Conceder estado de invisibilidade
   "adiar_incapacitacao", // Adiar a incapacitação
   "retorno_item", // Retornar item vinculado ao dono
 ];
+
+
+
+// A condição é a mesma nos três momentos. Na saída, considera-se o estado
+// anterior. Sem condição, use a ativação da própria habilidade como referência.
+// A ausência de momento nos catálogos antigos equivale a enquanto_ativo.
+export const MOMENTOS_EFEITO = {
+  enquanto_ativo: "Enquanto ativo",
+  ao_ativar: "Ao ativar",
+  ao_desativar: "Ao desativar"
+};
+
+export function momentoAplicavel(efeito, antes, agora) {
+  switch (efeito.momento ?? "enquanto_ativo") {
+    case "ao_ativar": return !antes && agora;
+    case "ao_desativar": return antes && !agora;
+    case "enquanto_ativo": return agora; // modificador derivado, não cumulativo
+    default: return false;
+  }
+}
+
+// Operação pontual nos PV atuais de cada região, independente dos PV máximos.
+// Nunca arredondar antes da operação ou reaplicar o bônus de Vitalidade aqui.
+export function calcularPVTransicao(pv, efeito, antes, agora) {
+  if (pv <= 0 || !efeito.contexto.includes("pv_atuais_partes") ||
+      !["ao_ativar","ao_desativar"].includes(efeito.momento) ||
+      !momentoAplicavel(efeito,antes,agora)) return pv;
+  const {operador,quantidade,adicional=0,arredondarAbaixo=false}=efeito.valor;
+  if (!["*","/"].includes(operador) || !(quantidade>0)) throw Error("Fator de PV inválido");
+  const novo=(operador==="*" ? pv*quantidade : pv/quantidade)+adicional;
+  return arredondarAbaixo ? Math.floor(novo) : novo;
+}

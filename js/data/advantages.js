@@ -1,3 +1,31 @@
+export const origensLunares = {
+  "Lua Cheia": {
+    "elemento": "luz",
+    "nome": "Luz",
+    "efeito": "Por 3 turnos, ilumina a zona do cantor, elimina as penalidades da escuridão natural e revela pessoas e objetos escondidos nessa zona."
+  },
+  "Lua Nova": {
+    "elemento": "sombra",
+    "nome": "Sombra",
+    "efeito": "Por 3 turnos, abafa os sons do próprio cantor e concede +2 em testes de furtividade que dependam de silêncio."
+  },
+  "Lua Crescente": {
+    "elemento": "natureza",
+    "nome": "Natureza",
+    "efeito": "O cantor ou um aliado na mesma zona recupera 1 PV em uma parte do corpo à escolha, até o máximo daquela parte."
+  },
+  "Lua Minguante": {
+    "elemento": "morte",
+    "nome": "Morte",
+    "efeito": "Um inimigo na mesma zona sofre −1 no próximo teste de ataque que fizer em até 3 turnos."
+  },
+  "Eclipse": {
+    "elemento": "arcana",
+    "nome": "Arcana",
+    "efeito": "A próxima magia que o cantor conjurar em até 3 turnos custa 1 mana a menos, com custo mínimo de 1 mana."
+  }
+};
+
 export const advantages = [
   {
     numero: 1,
@@ -3061,57 +3089,140 @@ export const advantages = [
   },
   {
     numero: 69,
-    id: "mana-expandida",
-    nome: "Mana Expandida",
-    custo: 3,
-    categoria: "Magia",
-    descricao: "Mana máxima = 5 × Espírito + Especialização + 1.",
+    id: "mudar-de-tamanho",
+    nome: "Mudar de Tamanho",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Uma vez por turno, sem consumir PA, pode alternar entre os tamanhos Minúsculo e Médio. Enquanto estiver no tamanho Médio, recebe +1 em Vitalidade e suspende os efeitos de Corpo Enfraquecido e Reflexos Rápidos. Ao voltar ao tamanho Minúsculo, esses efeitos terminam.\n\nAo crescer, multiplique os PV atuais de cada parte do corpo por 2 e some 1. Ao encolher, divida os PV atuais por 2 e arredonde para o inteiro inferior. Partes com 0 PV ou menos mantêm seus PV atuais nas duas transformações.",
     parametros: [],
+    usos: {
+      quantidade: 1,
+      periodo: "turno"
+    },
     efeitos: [
       {
+        momento: "enquanto_ativo",
+        tipo: "Buff",
+        alvo: "Self",
+        valor: {
+          operador: "+",
+          quantidade: 1
+        },
+        afetados: [
+          "vitalidade"
+        ],
+        contexto: [],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true
+      },
+      {
+        momento: "enquanto_ativo",
         tipo: "Especial",
         alvo: "Self",
         valor: null,
-        afetados: ["mana"],
-        contexto: ["mana_maxima"],
-        condicoes: [],
-        automatizavel: false,
+        afetados: [],
+        contexto: [
+          "suspender_vantagem"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true,
+        habilidadeId: "reflexos-rapidos"
       },
+      {
+        momento: "enquanto_ativo",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: [],
+        contexto: [
+          "suspender_desvantagem"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true,
+        habilidadeId: "corpo-enfraquecido"
+      },
+      {
+        momento: "ao_ativar",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: {
+          operador: "*",
+          quantidade: 2,
+          adicional: 1,
+          arredondarAbaixo: false
+        },
+        afetados: [
+          "pv_partes_corpo"
+        ],
+        contexto: [
+          "pv_atuais_partes"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true
+      },
+      {
+        momento: "ao_desativar",
+        tipo: "Especial",
+        alvo: "Self",
+        valor: {
+          operador: "/",
+          quantidade: 2,
+          adicional: 0,
+          arredondarAbaixo: true
+        },
+        afetados: [
+          "pv_partes_corpo"
+        ],
+        contexto: [
+          "pv_atuais_partes"
+        ],
+        condicoes: [
+          {
+            condicao: "estado",
+            valor: "tamanho_medio"
+          }
+        ],
+        automatizavel: true
+      }
     ],
-    repeticoes: { permitido: false, maximo: 1 },
+    repeticoes: {
+      permitido: false,
+      maximo: 1
+    }
   },
   {
-    "numero": 70,
-    "id": "especialista-em-feitico",
-    "nome": "Especialista em Feitiço",
-    "custo": 1,
-    "categoria": "Magia",
-    "descricao": "Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.",
-    "parametros": [
-      {
-        "id": "feitico",
-        "nome": "Feitiço conhecido",
-        "tipo": "texto",
-        "obrigatorio": true
-      }
-    ],
-    "efeitos": [
-      {
-        "tipo": "Especial",
-        "alvo": "Self",
-        "valor": null,
-        "afetados": [],
-        "contexto": [
-          "magia"
-        ],
-        "condicoes": [],
-        "automatizavel": false
-      }
-    ],
-    "repeticoes": {
-      "permitido": false,
-      "maximo": 1
-    }
+    numero: 70,
+    id: "canto-lunar",
+    nome: "Canto Lunar",
+    custo: 1,
+    categoria: "Racial",
+    descricao: "Escolha uma origem lunar ao criar o personagem. O canto pode ser usado uma vez a cada 5 turnos. " +
+      Object.entries(origensLunares).map(([fase, dados]) => fase + " (" + dados.nome + ") — " + dados.efeito).join(" "),
+    parametros: [{id:"origemLunar", nome:"Origem lunar", tipo:"selecao", obrigatorio:true, opcoes:Object.keys(origensLunares)}],
+    usos: {quantidade:1, periodo:"turno", intervalo:5},
+    efeitos: [{tipo:"Especial", alvo:"Self", momento:"ao_ativar", valor:null,
+      afetados:[], contexto:[], condicoes:[], automatizavel:false}],
+    repeticoes: {permitido:false, maximo:1},
   },
   {
     "numero": 71,
@@ -3293,6 +3404,60 @@ export const advantages = [
         "afetados": [],
         "contexto": [
           "combate"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    numero: 78,
+    id: "mana-expandida",
+    nome: "Mana Expandida",
+    custo: 3,
+    categoria: "Magia",
+    descricao: "Mana máxima = 5 × Espírito + Especialização + 1.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: ["mana"],
+        contexto: ["mana_maxima"],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: { permitido: false, maximo: 1 },
+  },
+  {
+    "numero": 79,
+    "id": "especialista-em-feitico",
+    "nome": "Especialista em Feitiço",
+    "custo": 1,
+    "categoria": "Magia",
+    "descricao": "Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.",
+    "parametros": [
+      {
+        "id": "feitico",
+        "nome": "Feitiço conhecido",
+        "tipo": "texto",
+        "obrigatorio": true
+      }
+    ],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
         ],
         "condicoes": [],
         "automatizavel": false

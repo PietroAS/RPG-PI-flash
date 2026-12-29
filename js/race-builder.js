@@ -1,7 +1,7 @@
-import { races } from "./data/races.js";
-import { advantages } from "./data/advantages.js";
-import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=campos1";
-import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
+import { races } from "./data/races.js?v=lunari1";
+import { advantages, origensLunares } from "./data/advantages.js?v=tamanho69";
+import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=tamanho69";
+import { disadvantages as baseDisadvantages } from "./data/disadvantages.js?v=tamanho69";
 
 const disadvantages = [...baseDisadvantages];
 const skills = advantages.filter(a => a.categoria === "Racial" || a.custo === 1);
@@ -78,6 +78,32 @@ function iniciar(host) {
   }
 
   let race;
+  const lunarFields=new WeakMap();
+  function syncMoon() {
+    const canto=race.habilidade;
+    const active=canto?.id==="canto-lunar";
+    const phase=active && find(canto.parametros || [],"origemLunar")?.valor;
+    const origin=origensLunares[phase];
+    const info=active && lunarFields.get(canto);
+    if (info) info.textContent=origin
+      ? "Afinidade com "+origin.nome+". Recarga de 5 turnos. "+origin.efeito
+      : "Escolha a origem de nascimento. Ela determina o canto e a afinidade dos Lunari. Recarga de 5 turnos.";
+    const link=find(race.vantagens,"ligacao-elemental");
+    const field=lunarFields.get(link);
+    if (!field) return;
+    const param=find(link.parametros,"elemento");
+    if (!param.opcoes?.includes("arcana")) return;
+    if (active) {
+      param.valor=origin?.elemento || "";
+      field.replaceChildren(new Option(origin?.nome || "Escolha a origem em Canto Lunar",param.valor));
+      field.disabled=true;
+    } else if (field.disabled) {
+      field.disabled=false;
+      field.replaceChildren(new Option("Selecione…",""));
+      for (const v of param.opcoes) field.add(new Option(v,v));
+      field.value=param.valor;
+    }
+  }
   function update() {
     // Recalcula os bloqueios nas duas direções, inclusive ao trocar de modelo.
     const choices = [...root.querySelectorAll("#skill > div > select, #vantagens > div > select")];
@@ -87,6 +113,7 @@ function iniciar(host) {
           other !== select && other.value === option.value);
       }
     }
+    syncMoon();
     const { ganhos, descontos, total } = custo(race);
     get("output").textContent = "Custo · " + ganhos + " − " + descontos + " = " + total + " pt";
     msg.textContent = "";
@@ -120,7 +147,7 @@ function iniciar(host) {
           const section = document.createElement("optgroup");
           section.label = racial ? "Habilidades raciais" : "Vantagens padrão de 1 ponto";
           for (const item of sorted(list.filter(a => (a.categoria === "Racial") === racial))) {
-            section.append(new Option(item.nome,item.id));
+            section.append(new Option(item.numero ? item.nome : item.nome+" (local)",item.id));
           }
           select.append(section);
         }
@@ -135,7 +162,7 @@ function iniciar(host) {
         const item = find(list, select.value);
         info.textContent = item?.descricao || "";
         for (const effect of item?.efeitos || []) {
-          if (!effect.afetados?.length) continue;
+          if (!effect.afetados?.length && !effect.habilidadeId) continue;
           const line = document.createElement("span");
           line.style.display = "block";
           line.textContent = resumoEfeito(effect);
@@ -159,13 +186,22 @@ function iniciar(host) {
           } else field.pattern = ".*\\S.*";
           field.required = p.obrigatorio;
           field.value = param.valor || "";
-          field.oninput = () => { param.valor = field.value.trim(); };
+          if (item.id==="ligacao-elemental") lunarFields.set(ref,field);
+          if (item.id==="canto-lunar") lunarFields.set(ref,info);
+          field.oninput = () => {
+            param.valor = field.value.trim();
+            if (item.id==="canto-lunar") syncMoon();
+          };
           label.append(field);
           row.append(label);
         }
       }
+      select.addEventListener("refresh-trait",details);
       select.onchange = () => {
         refs[i] = select.value ? {id:select.value} : null;
+        if (select.value==="ligacao-elemental" && (race.id==="lunari" || race.origem==="lunari")) {
+          refs[i].parametros=[{id:"elemento",opcoes:Object.values(origensLunares).map(o=>o.elemento)}];
+        }
         details();
         sync();
       };
@@ -189,15 +225,29 @@ function iniciar(host) {
     buildGroup("#skill", skills, [race.habilidade], 1, true);
   }
   const catalogs = {vantagens:benefits, desvantagens:disadvantages, skill:skills};
-  const openCreator = iniciarTracos(catalogs, (type,item) => {
+  const openCreator = iniciarTracos(catalogs, (type,item,action) => {
     const group = get("#" + type);
     const slots = [...group.querySelectorAll("div > select")];
     for (const select of slots) {
-      const suffix = type === "skill" ? "" : " · " + item.custo + " pt";
+      const suffix = type === "skill" ? " (local)" : " · " + item.custo + " pt";
+      if (action==="edit" || action==="delete") {
+        const option=[...select.options].find(o=>o.value===item.id);
+        if (!option) continue;
+        const selected=select.value===item.id;
+        if (action==="delete") {
+          option.remove();
+          if (selected) { select.value=""; select.onchange(); }
+        } else {
+          option.textContent=item.nome+suffix;
+          if (selected) select.dispatchEvent(new Event("refresh-trait"));
+        }
+        continue;
+      }
       const option = new Option(item.nome + suffix, item.id);
       if (type === "skill") select.querySelector("optgroup").append(option);
       else select.add(option);
     }
+    if (action==="edit" || action==="delete") { update(); return; }
     const target = type === "skill" ? slots[0] : slots.find(s => !s.value);
     if (target) {
       target.value = item.id;
@@ -259,6 +309,7 @@ function iniciar(host) {
     event.preventDefault();
     const copy = structuredClone(race);
     delete copy.numero;
+    if (race.id==="lunari") copy.origem="lunari";
     copy.id = crypto.randomUUID();
     copy.nome = get("#name").value.trim();
     copy.especializacao = bonus.value || null;

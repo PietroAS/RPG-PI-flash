@@ -770,6 +770,36 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 
 ---
 
+#### 🌙 Lunari (Povo da Lua)
+
+Nas cidades dos Lunari, os templos também são observatórios. Ao nascer uma criança, a família registra a fase da Lua e ensina a ela, mais tarde, o canto daquela noite. As marcas na pele lembram constelações e brilham quando o canto começa.
+
+**Custo de 2 pontos** · +1 em Percepção.
+
+**Vantagens raciais**
+
+- Olhos Noturnos (1 ponto)
+- Visão Aguçada (1 ponto)
+- Ligação Elemental (2 pontos) concede +2 em testes de magia da afinidade de nascimento. As opções da tabela abaixo substituem as habituais para os Lunari.
+
+**Desvantagem racial**
+
+- Fotossensibilidade (2 pontos) impõe −2 em testes de percepção visual, ataques e esquivas sob luz solar direta. Aplique a penalidade uma única vez por rolagem.
+
+**Habilidade única — Canto Lunar**
+
+Escolha uma origem ao criar o personagem. A origem é permanente e independe da fase atual da Lua. O canto não soma pontos ao custo da raça. Pode ser usado uma vez a cada 5 turnos. Se for usado no turno 1, estará disponível novamente no turno 6.
+
+| Origem | Afinidade | Efeito do canto |
+| --- | --- | --- |
+| Lua Cheia | Luz | Por 3 turnos, ilumina a zona do cantor, elimina as penalidades da escuridão natural e revela pessoas e objetos escondidos nessa zona. |
+| Lua Nova | Sombra | Por 3 turnos, abafa os sons do próprio cantor e concede +2 em testes de furtividade que dependam de silêncio. |
+| Lua Crescente | Natureza | O cantor ou um aliado na mesma zona recupera 1 PV em uma parte do corpo à escolha, até o máximo daquela parte. |
+| Lua Minguante | Morte | Um inimigo na mesma zona sofre −1 no próximo teste de ataque que fizer em até 3 turnos. |
+| Eclipse | Arcana | A próxima magia que o cantor conjurar em até 3 turnos custa 1 mana a menos, com custo mínimo de 1 mana. |
+
+---
+
 ### 🌟 Vantagens (1–2 Pontos)
 
 | Nº  | Nome                | Custo | Descrição                                                                             |
@@ -805,7 +835,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 29  | Sentido Místico     |  -1   | Percebe presenças mágicas e energias ocultas próximas.                                |
 | 30  | Espírito de Equipe  |  -1   | Aliados próximos recebem +1 em rolagens quando trabalham junto com você.              |
 | 71 | Metamagia | -2 | Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
-| 70 | Especialista em Feitiço | -1 | Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
+| 79 | Especialista em Feitiço | -1 | Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
 
 ### 💎 Vantagens Maiores (3–5 Pontos)
 
@@ -842,7 +872,7 @@ Aqui ficam algumas sugestões de raças para um RPG, que servem também como ref
 | 59  | Passo Dimensional            |  -4   | Pode se teleportar a até 10 metros como ação bônus, 1x por combate.                                        |
 | 60  | Olhar Intimidador            |  -3   | Inimigos devem passar em teste de coragem (Espírito) ao enfrentá-lo pela primeira vez.                     |
 | 61  | Voar                         |  -3   | Ganha a capacidade de voar, a movimentação é triplicada                                                    |
-| 69 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
+| 78 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
 | 72 | Domínio Elemental | -5 | Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos. |
 | 73 | Magia de Sangue | -4 | Cada PV próprio sacrificado fornece 2 de mana. Escolha a região, ignore armadura e reduções de dano e faça o salvamento normal se ela chegar a zero. O sangue de um oponente fornece 1 de mana por PV que ele perdeu. É possível combinar sangue e mana na conjuração. |
 | 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
@@ -865,6 +895,8 @@ Exclusivas das raças; as habilidades únicas de referência são concedidas sem
 | 66 | Pequeno e Esperto | -1 | Ataques pesados contra você têm -1 de dano. |
 | 67 | Improviso Goblin | -1 | Armas improvisadas causam +0.5 de dano. |
 | 68 | Redemoinho | -1 | 1x por combate, pode se mover 2 zonas ignorando obstáculos e inimigos. |
+| 69 | Mudar de Tamanho | -1 | Uma vez por turno, sem consumir PA, pode alternar entre os tamanhos Minúsculo e Médio. Enquanto estiver no tamanho Médio, recebe +1 em Vitalidade e suspende os efeitos de Corpo Enfraquecido e Reflexos Rápidos. Ao voltar ao tamanho Minúsculo, esses efeitos terminam. Ao crescer, multiplique os PV atuais de cada parte do corpo por 2 e some 1. Ao encolher, divida os PV atuais por 2 e arredonde para o inteiro inferior. Partes com 0 PV ou menos mantêm seus PV atuais nas duas transformações. |
+| 70 | Canto Lunar | -1 | Uma vez a cada 5 turnos, aplica o efeito da origem escolhida na tabela dos Lunari. |
 
 ---
 
@@ -946,6 +978,7 @@ Exclusivas das raças; entram no cálculo do custo racial.
 | -- | ---- | ------ | --------- |
 | 61 | Raça Sem Magia | +2 | Precisa pagar 2 pontos para poder ser de uma classe mágica ou aprender magias. |
 | 62 | Perneta | +1 | Tem apenas uma perna. |
+| 63 | Fotossensibilidade | +2 | −2 em percepção visual, ataques e esquivas sob luz solar direta, uma vez por rolagem. |
 
 ---
 
