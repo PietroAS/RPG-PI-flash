@@ -1,9 +1,10 @@
-import { itens, conjuntos, precoItem, moedas, pagamentoInicial } from "./data/itens.js?v=precos1";
+import { itens, conjuntos, precoItem, moedas, pagamentoInicial } from "./data/itens.js?v=qualidade1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key = "pi-flash.conjuntos.v1";
 const fmt = n => n.toLocaleString("pt-BR",{maximumFractionDigits:6});
-const simple = i => i.tipo !== "armadura" || i.classe === "simples";
+const permitido = i => !["avancada","pesada","complexa"].includes(i.classe)
+  && !(i.magico && ["arma","armadura"].includes(i.tipo));
 
 export function calcularConjunto(items, desconto) {
   const subtotal = +items.reduce((s,i)=>s+i.custo,0).toFixed(8);
@@ -12,7 +13,7 @@ export function calcularConjunto(items, desconto) {
   const partes = items.flatMap(i=>i.partes || []);
   let erro = "";
   if (!items.length) erro = "Adicione pelo menos um equipamento.";
-  else if (!items.every(simple)) erro = "Conjuntos iniciais aceitam apenas armaduras simples.";
+  else if (!items.every(permitido)) erro = "Conjuntos iniciais aceitam itens até a qualidade Boa. Armas e armaduras mágicas são avulsas.";
   else if (![1,2].includes(desconto) || custo<0) erro = "O desconto não pode ultrapassar o subtotal.";
   else if (new Set(partes).size !== partes.length) erro = "Há duas armaduras para a mesma parte do corpo.";
   return { subtotal, custo, espacos, adicional:Math.max(0,+(custo-2).toFixed(8)), erro };
@@ -58,7 +59,7 @@ function iniciar(host) {
     <label>Equipamento<select id="item"></select></label>
     <small id="info"></small>
     <div class="row"><button id="add">+ Adicionar equipamento</button></div>
-    <small>Conjuntos iniciais aceitam apenas armaduras simples. Os itens locais são copiados para o conjunto.</small>
+    <small>Conjuntos iniciais aceitam itens até a qualidade Boa. Armas e armaduras mágicas são avulsas. Os itens locais são copiados para o conjunto.</small>
   </div>
   <div id="list"></div>
   <label>Desconto do conjunto<select id="discount"><option value="1">1 ponto</option><option value="2">2 pontos</option></select></label>
@@ -85,7 +86,7 @@ function iniciar(host) {
     for(const [label,items,local] of [["Catálogo oficial",itens,false],["Meus equipamentos",locals,true]]){
       const group=document.createElement("optgroup");
       group.label=label;
-      for(const i of items.filter(simple)){
+      for(const i of items.filter(permitido)){
         const id=local?"local:"+i.id:i.id;
         catalog.push({...i,id});
         group.append(new Option(i.nome+" · "+fmt(i.custo)+" pt · "+moedas(precoItem(i)),id));
