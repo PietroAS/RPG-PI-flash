@@ -1,6 +1,6 @@
 import { races } from "./data/races.js";
 import { advantages } from "./data/advantages.js";
-import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=suspensao1";
+import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=momentos1";
 import { disadvantages as baseDisadvantages } from "./data/disadvantages.js";
 
 const disadvantages = [...baseDisadvantages];
@@ -295,6 +295,7 @@ function iniciar(host) {
 
 const host = document.getElementById("editorRacas");
 if (host) iniciar(host);
+
 
 
 
