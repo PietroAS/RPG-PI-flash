@@ -1,3 +1,4 @@
+import { initGrimoire } from './grimoire.js';
 import { spells } from './data/spells.js';
 import { state } from './state.js';
 import { getAtributo as attr, atualMana, totalMana, totalPA, atualPA } from './calculations.js';
@@ -82,8 +83,8 @@ ${number('interval','Intervalo de Rápida (turnos)',1)}
 <small>O primeiro ponto de dano é gratuito. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita. Colossal permite área quilométrica de 10 km², duração permanente ou +500 de dano por aquisição. Defina com o mestre a mana de efeitos sem preço tabelado. Registre efeitos colossais na descrição.</small></section>
 <details><summary id="neg">Descontos</summary><p>Cada restrição real conta uma vez. Não acumule condições incompatíveis. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita.</p>
 <div class="grid">${discounts.map(penalty).join('')}</div></details>
-<div class="row"><button type="button" id="favorite">Salvar favorito</button><button type="button" id="memory">Memorizar</button></div>
-<small>Favoritos não ocupam memória. Memorizar ou salvar atualiza a seleção atual. Use Duplicar para criar outra versão.</small>
+<div class="row"><button type="button" id="favorite">Salvar no Grimório</button><button type="button" id="memory">Memorizar</button></div>
+<small>Salvar mantém a memorização atual. Gerencie favoritos no Grimório. Use Duplicar para criar outra versão.</small>
 <details open><summary>Composição do custo</summary><p id="costs"></p></details>
 <small>Resolva na mesa dano, defesa, crítico, efeitos, condições, componentes e limites por descanso. A recarga automática usa o nome do feitiço. Avançar o turno recupera PA e regenera mana. Ajuste exceções nos controles da ficha.</small>
 </form>
@@ -96,6 +97,11 @@ const config=[...$('settings').querySelectorAll('input,select')];
 const read=e=>e.type==='checkbox'?e.checked:e.type==='number'||e.id==='control'?Number(e.value):e.value;
 const write=(e,v)=>{if(e.type==='checkbox') e.checked=!!v;else e.value=typeof v==='boolean'?Number(v):v??''};
 const draft=()=>Object.fromEntries(fields.map(e=>[e.id,read(e)]));
+const official=spells.map(spell=>{
+  const data={...draft(),damage:false,...spell};
+  elements.forEach((name,i)=>{data['el'+i]=spell.elements.includes(name)});
+  return {id:'official:'+spell.id,data,memory:false};
+});
 const arc=()=>state.arc;
 const list=()=>arc().list||[];
 const selected=()=>list().find(x=>x.id===$('load').value);
@@ -135,7 +141,7 @@ function refresh(){
   $('cast').textContent=q?'Em conjuração':c.full?'Iniciar':'Conjurar';
 }
 function rebuild(id=''){
-  $('load').replaceChildren(new Option('Nova magia',''),...list().map(x=>new Option((x.memory?'Memória · ':'Favorito · ')+x.data.name,x.id)));
+  $('load').replaceChildren(new Option('Nova magia',''),...list().map(x=>new Option((x.memory?'Memória · ':'Grimório · ')+x.data.name,x.id)));
   const models=document.createElement('optgroup');
   models.label='Modelos de magia';
   for(const spell of spells) models.append(new Option(spell.name,'model:'+spell.id));
@@ -154,7 +160,7 @@ function load(){
     elements.forEach((name,i)=>{data['el'+i]=template.elements.includes(name)});
     fields.forEach(e=>write(e,data[e.id]));
   }
-  $('remove').disabled=!x;
+  $('remove').disabled=!x||x.id.startsWith('official:');
   note(template?'Modelo editável. Salvar cria uma cópia na ficha.':'');refresh();
 }
 function sync(){
@@ -164,13 +170,15 @@ function sync(){
 function save(memory){
   const m=draft(),x=selected(),c=calcularMagia(m,arc());
   m.name=m.name.trim();
+  if(x?.id.startsWith('official:'))return note('Use Duplicar para personalizar esta magia oficial.');
+  if(x?.memory)memory=true;
   if(!form.reportValidity()||c.error) return note(c.error||'Confira os números.');
   if(!m.name) return note('Informe o nome da magia.');
   if(memory&&!x?.memory&&used()>=limit())return note('Memória cheia. Confira Mente e Inteligência.');
-  if(list().some(y=>y!==x&&y.data.name.toLowerCase()===m.name.toLowerCase()))return note('Esse nome já existe.');
+  if(list().some(y=>y!==x&&!y.id.startsWith('official:')&&y.data.name.toLowerCase()===m.name.toLowerCase()))return note('Esse nome já existe.');
   const item={id:x?.id||crypto.randomUUID(),memory,data:{...m,mode:memory?'known':m.mode==='book'?'book':'free'}};
   arc().list=[...list().filter(y=>y!==x),item];
-  atualizarTudo();rebuild(item.id);note(memory?'Magia memorizada.':'Favorito salvo.');
+  atualizarTudo();rebuild(item.id);note(memory?'Magia memorizada.':'Salva no Grimório.');
 }
 function spend(n){state.gasto.mana=Number(state.gasto.mana||0)+n}
 function log(t){arc().history=t;atualizarTudo();note(t)}
@@ -251,6 +259,7 @@ $('memory').onclick=()=>save(true);
 $('remove').onclick=()=>{
   const x=selected();
   if(x&&confirm('Excluir '+x.data.name+'?')){
+    arc().pins=arc().pins?.filter(id=>id!==x.id);
     arc().list=list().filter(y=>y!==x);atualizarTudo();rebuild();
   }
 };
@@ -267,3 +276,28 @@ document.querySelectorAll('[data-arc]').forEach(e=>e.onclick=()=>{dialog.showMod
 document.addEventListener('arc-update',refresh);
 document.addEventListener('arc-reload',sync);
 document.addEventListener('DOMContentLoaded',sync);
+
+initGrimoire({
+  official,elements,list,used,limit,
+  commit(){
+    const id=$('load').value;
+    atualizarTudo();
+    const values=draft();
+    rebuild(id);
+    if(!id||$('load').value===id){
+      fields.forEach(e=>write(e,values[e.id]));
+      if(selected()?.memory)$('mode').value='known';
+      else if(['known','adjust'].includes($('mode').value))$('mode').value='free';
+      refresh();
+    }
+  },
+  edit(x,source){
+    rebuild(source?'model:'+x.data.id:x.id);
+    if(source){
+      $('name').value+=' (cópia)';
+      note('Ao salvar, o original permanece no Grimório.');
+    }
+    dialog.showModal();
+    dialog.scrollTop=0;
+  }
+});
