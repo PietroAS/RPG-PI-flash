@@ -172,7 +172,7 @@ ${styles}${freeStyles}
 <button type="button" id="resetTurns">Resetar turnos</button>
 </main></aside>
 <dialog>
-<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><div class="row"><button id="options" aria-expanded="false" aria-controls="tools">Detalhes e Atributos</button><button id="close">Fechar</button></div></div><div id="bars"></div></header>
+<header><div class="row spread"><h2>✦ Magia Livre</h2><div class="row"><button id="options" aria-expanded="false" aria-controls="tools">Detalhes e Atributos</button><button id="close">Fechar</button></div></div><div id="bars"></div></header>
 <main>
 <div id="tools" hidden>
 <div id="manaDetails" class="grid"><div>Mana atual<b id="currentMana"></b></div><div>Mana máxima<b id="maxMana"></b></div></div>
