@@ -3173,4 +3173,134 @@ export const advantages = [
       "maximo": 10
     }
   },
+  {
+    "numero": 73,
+    "id": "magia-de-sangue",
+    "nome": "Magia de Sangue",
+    "custo": 4,
+    "categoria": "Magia",
+    "descricao": "Cada PV próprio sacrificado fornece 2 de mana. Escolha a região, ignore armadura e reduções de dano e faça o salvamento normal se ela chegar a zero. O sangue de um oponente fornece 1 de mana por PV que ele perdeu. É possível combinar sangue e mana na conjuração.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 74,
+    "id": "grimorio",
+    "nome": "Grimório",
+    "custo": 3,
+    "categoria": "Magia",
+    "descricao": "Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 75,
+    "id": "mana-selvagem",
+    "nome": "Mana Selvagem",
+    "custo": 3,
+    "categoria": "Magia",
+    "descricao": "Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 76,
+    "id": "canalizacao-coletiva",
+    "nome": "Canalização Coletiva",
+    "custo": 3,
+    "categoria": "Magia",
+    "descricao": "Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 77,
+    "id": "frenesi",
+    "nome": "Frenesi",
+    "custo": 4,
+    "categoria": "Combate",
+    "descricao": "O primeiro acerto inicia a sequência sem bônus. Após o segundo, o terceiro e o quarto acertos consecutivos, o bônus de dano físico passa a +1, +2 e +3, respectivamente, a partir do ataque seguinte. A defesa cai pelo mesmo valor. O limite é +3 de dano e −3 de defesa. Errar um ataque ou passar um turno inteiro sem atacar encerra o Frenesi.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "combate"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
 ];
