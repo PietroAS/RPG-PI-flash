@@ -46,7 +46,7 @@ button:disabled{opacity:.55;cursor:default}#notice{color:#ffe7a9}progress{width:
 <small>Área de teste independente. Ajuste sua ficha antes de conjurar. Os dados ficam neste navegador.</small>
 <details id="settings"><summary>Ficha mágica · especialização e vantagens</summary>
 ${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilidade:'Agilidade',destreza:'Destreza',resistencias:'Resistências',vitalidade:'Vitalidade',sabedoria:'Sabedoria',inteligencia:'Inteligência',carisma:'Carisma',percepcao:'Percepção'})}
-<div class="row">${check('expand','Mana Expandida')}${check('regen','Regeneração de Energia')}${check('reduce','Canalizador')}</div>
+<div class="row">${check('expand','Mana Expandida')}${check('regen','Regeneração de Energia')}${check('reduce','Magia Eficiente −1')}${check('zeroCost','Conjuração Gratuita · mínimo 0')}</div>
 <p>Domínio Elemental · 5 pontos por elemento</p><div class="row">${elements.map((x,i)=>check('dom'+i,x)).join('')}</div>
 <small>Marque apenas vantagens adquiridas. O controle de pontos e os requisitos de classe ficam com a mesa.</small>
 </details>
@@ -78,8 +78,8 @@ ${number('huge','Colossal · +1.000/efeito')}
 </div><small id="time"></small>
 <div class="row">${check('power','Poderosa +3')}${check('fast','Rápida +2')}${check('channel','Canalizar +2')}${check('select','Seletiva +2')}${check('affinity','Afinidade avançada ×2')}</div>
 ${number('interval','Intervalo de Rápida (turnos)',1)}
-<small>O primeiro ponto de dano é gratuito. A magia custa no mínimo 1 mana. Colossal permite área quilométrica de 10 km², duração permanente ou +500 de dano por aquisição. Defina com o mestre a mana de efeitos sem preço tabelado. Registre efeitos colossais na descrição.</small></section>
-<details><summary id="neg">Descontos</summary><p>Cada restrição real conta uma vez. Não acumule condições incompatíveis. Custo mínimo de 1 mana.</p>
+<small>O primeiro ponto de dano é gratuito. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita. Colossal permite área quilométrica de 10 km², duração permanente ou +500 de dano por aquisição. Defina com o mestre a mana de efeitos sem preço tabelado. Registre efeitos colossais na descrição.</small></section>
+<details><summary id="neg">Descontos</summary><p>Cada restrição real conta uma vez. Não acumule condições incompatíveis. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita.</p>
 <div class="grid">${discounts.map(penalty).join('')}</div></details>
 <div class="row"><button type="button" id="favorite">Salvar favorito</button><button type="button" id="memory">Memorizar</button></div>
 <small>Favoritos não ocupam memória. Memorizar ou salvar atualiza a seleção atual. Use Duplicar para criar outra versão.</small>
@@ -112,15 +112,15 @@ function refresh(){
   $('charge').hidden=!q;
   if(q){
     $('progress').textContent=q.name+' · '+q.paid+'/'+q.cost+' mana · '+q.elapsed+' turno(s) de '+q.turns+' mínimos · '+(q.fixed?'Imóvel':'Movimento −1 zona');
-    $('meter').max=q.cost;
-    $('meter').value=q.paid;
+    $('meter').max=q.cost||q.turns;
+    $('meter').value=q.cost?q.paid:q.elapsed;
   }
   const m=draft(),c=calcularMagia(m,a);
   $('interval').parentElement.hidden=!m.fast; $('interval').disabled=!m.fast;
   $('powerLevel').parentElement.hidden=!m.damage; $('powerLevel').disabled=!m.damage;
   $('time').textContent=m.duration?m.duration+' turno(s) ou '+5*m.duration+' min fora de combate':'Efeito instantâneo';
   $('neg').textContent='Modificadores negativos · '+discounts.filter((_,i)=>m['n'+i]).length+' de 25';
-  $('costs').textContent=Object.entries(c.costs).filter(([,v])=>v).map(([k,v])=>k+' '+(v>0?'+':'')+v).join(' · ')||'Custo mínimo';
+  $('costs').textContent=Object.entries(c.costs).filter(([,v])=>v).map(([k,v])=>k+' '+(v>0?'+':'')+v).join(' · ')||'Sem adicionais';
   const wait=m.channel&&c.mana>atualMana()?(regen()?1+Math.ceil((c.mana-Math.max(0,atualMana()))/regen()):Infinity):1;
   $('total').textContent=c.error||[c.mana+' mana',c.full?'Todos os PA':c.pa+' PA',m.damage?'Dano '+c.damage+' · Crítico '+2*c.damage:'',c.full?(isFinite(wait)?Math.max(wait,c.turns)+' turno(s)':'Sem regeneração'):''].filter(Boolean).join(' · ');
   $('costs').textContent += [
@@ -193,7 +193,7 @@ function cast(){
     if(!x?.memory||used()>limit())return note('Selecione um feitiço memorizado dentro do limite da ficha.');
     const changed=fields.some(e=>{
       const k=e.id;
-      if(['mode','name','affinity'].includes(k)||m[k]===x.data[k])return false;
+      if(['mode','name','affinity'].includes(k)||m[k]===x.data[k]||([15,23].some(i=>k==="n"+i)&&Number(x.data[k])===m[k]))return false;
       return m.mode==='known'||typeof m[k]!=='number'||!x.data[k]||k.startsWith('n')||k==='huge';
     });
     if(changed)return note('Configuração alterada. Use Ajuste para valores existentes ou improvise com Magia Livre.');
