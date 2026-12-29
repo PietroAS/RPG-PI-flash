@@ -139,7 +139,7 @@ export function calcularMagia(m,config={}){
     Rápida:m.fast?2:0, Alvos:m.targets, Área:3*m.area, Alcance:m.range,
     Tipos:Math.max(0,[hit,m.heal,m.utility,m.control].filter(Boolean).length-1),
     Canalizar:m.channel?2:0, Seletiva:m.select?2:0, Colossal:1000*m.huge,
-    Canalizador:config.reduce?-1:0
+    'Magia Eficiente':config.reduce?-1:0
   };
   discounts.forEach(([name,price],i)=>{
     const value=m['n'+i]||0;
@@ -147,7 +147,7 @@ export function calcularMagia(m,config={}){
     else if(i===22) costs[name]=0;
     else if(value) costs[name]=-value*(price.includes('/')||/^−\d$/.test(price)?Number(price[1]):1);
   });
-  const mana=Math.max(1,Object.values(costs).reduce((sum,x)=>sum+x,0));
+  const mana=Math.max(config.zeroCost?0:1,Object.values(costs).reduce((sum,x)=>sum+x,0));
   const damage=hit?m.powerLevel*(m.power?2:1)*(m.fast?.5:1)*(m.affinity?2:1):0;
   const full=turns>1||m.channel;
   const pa=full?'Todos':m.fast?0:m.mode==='free'||m.mode==='book'?2:1;

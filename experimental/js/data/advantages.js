@@ -1884,11 +1884,11 @@ export const advantages = [
   {
     numero: 42,
     id: "canalizador",
-    nome: "Canalizador",
+    nome: "Magia Eficiente",
     custo: 3,
     categoria: "Magia",
 
-    descricao: "Reduz o custo de mana/energia de magias em 1 (mínimo 1).",
+    descricao: "Reduz o custo de cada magia em 1 de mana, respeitando o mínimo aplicável.",
 
     parametros: [],
 
@@ -3467,5 +3467,16 @@ export const advantages = [
       "permitido": false,
       "maximo": 1
     }
+  },
+  {
+    numero: 80,
+    id: "conjuracao-gratuita",
+    nome: "Conjuração Gratuita",
+    custo: 3,
+    categoria: "Magia",
+    descricao: "Permite custo final de 0 mana se a soma dos custos e descontos for zero ou negativa. Não concede desconto adicional nem gera mana. PA, recargas e demais requisitos continuam valendo.",
+    parametros: [],
+    efeitos: [{ tipo: "Especial", alvo: "Self", valor: null, afetados: ["mana"], contexto: ["magia"], condicoes: [], automatizavel: false }],
+    repeticoes: { permitido: false, maximo: 1 },
   },
 ];
