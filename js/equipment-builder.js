@@ -1,4 +1,4 @@
-import { itens, conjuntos } from "./data/itens.js";
+import { itens, conjuntos, precoBase, precoItem, moedas } from "./data/itens.js?v=precos1";
 import { editorEfeitos, lerEfeitos } from "./trait-builder.js?v=equip1";
 import { baixar, slug, trecho, modulo } from "./trait-export.js?v=tamanho69";
 
@@ -116,6 +116,8 @@ function iniciar(host){
       <label>Descrição e regras especiais<textarea id="descricao" rows="2" placeholder="Como se usa? Há algum requisito ou restrição?"></textarea></label>
       <div id="effects"></div>
       <button type="button" id="addEffect">+ Adicionar efeito na ficha</button>
+      <label>Preço personalizado (Cu)<input id="precoCu" type="number" min="0" step="1" placeholder="Automático"><small>Deixe vazio para usar 250 Cu por ponto.</small></label>
+      <div id="precos" aria-live="polite"></div>
       <small>O custo considera o item básico. Combine efeitos adicionais com o mestre. Os itens ficam neste navegador e os efeitos ainda são aplicados manualmente.</small>
       <footer>
         <output></output>
@@ -138,6 +140,7 @@ function iniciar(host){
     if(tipo==="escudo") m.tamanho=value("tamanho");
     if(tipo==="mochila") m.capacidade=+value("capacidade");
     if(tipo==="consumivel") m.usos=+value("usos");
+    if(value("precoCu")!=="") m.precoCu=field("precoCu").valueAsNumber;
     const base=calcularItem(m);
     if(base.custo===undefined) m.manual=field("manual").valueAsNumber;
     if(base.espacos===undefined) m.espacos=field("slots").valueAsNumber;
@@ -171,6 +174,7 @@ function iniciar(host){
     if(t==="mochila") stats="Até "+m.capacidade+" itens pequenos ou "+Math.floor(m.capacidade/2)+" médios.";
     if(t==="consumivel") stats=fmt(m.usos)+" uso(s) por unidade";
     field("stats").textContent=stats;field("notes").textContent=notes;
+    field("precos").textContent="Preço base · "+moedas(precoBase(m.custo))+" | Preço final · "+(field("precoCu").validity.valid?moedas(precoItem(m)):"Informe um valor inteiro em Cu.");
     q("output").textContent="Custo · "+fmt(m.custo)+" pt · Espaços · "+fmt(slots.valueAsNumber);
   }
   function open(item,duplicate=false){
@@ -181,7 +185,7 @@ function iniciar(host){
     saved.value=current;
     field("slots").disabled=false;
     if(item){
-      for(const id of ["nome","material","descricao","tipo","categoria","maos","alcance","manual","tamanho","capacidade","usos"])
+      for(const id of ["precoCu","nome","material","descricao","tipo","categoria","maos","alcance","manual","tamanho","capacidade","usos"])
         if(item[id]!=null) field(id).value=item[id];
       if(duplicate) field("nome").value+=" (cópia)";
       if(item.classe) field(item.tipo==="arma"?"weaponClass":"armorClass").value=item.classe;
@@ -198,7 +202,7 @@ function iniciar(host){
   }
   const ok=()=>!dirty || confirm("Descartar as alterações ainda não salvas?");
   const modelo=field("modelo");
-  for(const item of itens) modelo.add(new Option(item.nome+" · "+fmt(item.custo)+" pt",item.id));
+  for(const item of itens) modelo.add(new Option(item.nome+" · "+fmt(item.custo)+" pt · "+moedas(precoItem(item)),item.id));
   field("usar").onclick=()=>{
     if(!ok())return;
     const item=itens.find(x=>x.id===modelo.value);
@@ -214,7 +218,7 @@ function iniciar(host){
     for(const id of conjunto.itens){
       const item=itens.find(x=>x.id===id) || conjunto.itensLocais?.find(x=>x.id===id);
       const line=document.createElement("div");
-      line.textContent=item.nome+" · "+fmt(item.custo)+" pt";
+      line.textContent=item.nome+" · "+fmt(item.custo)+" pt · "+moedas(precoItem(item));
       panel.append(line);
     }
     const info=document.createElement("small");
