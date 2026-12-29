@@ -113,6 +113,7 @@ export function atualizarTudo() {
   }
 
   salvarLocal();
+  document.dispatchEvent(new Event("arc-update"));
 }
 
 // ==================================================
@@ -164,6 +165,7 @@ export function bindInputs() {
     state.dark = e.target.checked;
     document.body.classList.toggle("dark", state.dark);
     salvarLocal();
+  document.dispatchEvent(new Event("arc-update"));
   });
 
   // Resetar ficha
@@ -186,6 +188,8 @@ export function bindInputs() {
     // Zera todos os campos de texto longo
     document.querySelectorAll("textarea").forEach((el) => (el.value = ""));
 
+    state.arc = {};
+    document.dispatchEvent(new Event("arc-reload"));
     // Zera estado interno
     PARTES.forEach((p) => {
       state.extras.pv[p.id] = 0;
@@ -200,3 +204,4 @@ export function bindInputs() {
     atualizarTudo();
   });
 }
+

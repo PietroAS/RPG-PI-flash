@@ -1071,7 +1071,7 @@ export const advantages = [
     categoria: "Magia",
 
     descricao:
-      "Escolha um elemento (fogo, água, terra ou ar). Recebe +2 em magias desse tipo.",
+      "Escolha um dos dez elementos. Recebe +2 em magias desse tipo.",
 
     parametros: [
       {
@@ -1079,7 +1079,7 @@ export const advantages = [
         nome: "Elemento",
         tipo: "selecao",
         obrigatorio: true,
-        opcoes: ["fogo", "agua", "terra", "ar"],
+        opcoes: ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"],
       },
     ],
 
@@ -1718,7 +1718,7 @@ export const advantages = [
         nome: "Elemento",
         tipo: "selecao",
         obrigatorio: true,
-        opcoes: ["fogo", "agua", "terra", "ar"],
+        opcoes: ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"],
       },
     ],
 
@@ -1884,11 +1884,11 @@ export const advantages = [
   {
     numero: 42,
     id: "canalizador",
-    nome: "Canalizador",
+    nome: "Magia Eficiente",
     custo: 3,
     categoria: "Magia",
 
-    descricao: "Reduz o custo de mana/energia de magias em 1 (mínimo 1).",
+    descricao: "Reduz o custo de cada magia em 1 de mana, respeitando o mínimo aplicável.",
 
     parametros: [],
 
@@ -2472,7 +2472,7 @@ export const advantages = [
     numero: 54,
     id: "afinidade-elemental-avancada",
     nome: "Afinidade Elemental Avançada",
-    custo: 4,
+    custo: 5,
     categoria: "Magia",
 
     descricao:
@@ -2484,7 +2484,7 @@ export const advantages = [
         nome: "Elemento",
         tipo: "selecao",
         obrigatorio: true,
-        opcoes: ["fogo", "agua", "terra", "ar"],
+        opcoes: ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"],
       },
     ],
 
@@ -2629,35 +2629,21 @@ export const advantages = [
     custo: 3,
     categoria: "Magia",
 
-    descricao: "Recupera +2 de mana a cada turno.",
+    descricao: "Recupera 2 × Espírito de mana por rodada no total.",
 
     parametros: [],
 
     efeitos: [
       {
-        tipo: "Buff",
+        tipo: "Especial",
         alvo: "Self",
-
-        valor: {
-          operador: "+",
-          quantidade: 2,
-        },
-
+        valor: null,
         afetados: ["mana"],
-
         contexto: ["recuperacao"],
-
-        condicoes: [
-          {
-            condicao: "periodicidade",
-            valor: "turno",
-          },
-        ],
-
-        automatizavel: true,
+        condicoes: [],
+        automatizavel: false,
       },
     ],
-
     repeticoes: {
       permitido: false,
       maximo: 1,
@@ -3237,5 +3223,260 @@ export const advantages = [
     efeitos: [{tipo:"Especial", alvo:"Self", momento:"ao_ativar", valor:null,
       afetados:[], contexto:[], condicoes:[], automatizavel:false}],
     repeticoes: {permitido:false, maximo:1},
+  },
+  {
+    "numero": 71,
+    "id": "metamagia",
+    "nome": "Metamagia",
+    "custo": 2,
+    "categoria": "Magia",
+    "descricao": "Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 72,
+    "id": "dominio-elemental",
+    "nome": "Domínio Elemental",
+    "custo": 5,
+    "categoria": "Magia",
+    "descricao": "Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos.",
+    "parametros": [
+      {
+        "id": "elemento",
+        "nome": "Elemento",
+        "tipo": "selecao",
+        "obrigatorio": true,
+        "opcoes": ["terra", "fogo", "agua", "ar", "raio", "vida", "arcana", "luz", "sombra", "morte"]
+      }
+    ],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": true,
+      "maximo": 10
+    }
+  },
+  {
+    "numero": 73,
+    "id": "magia-de-sangue",
+    "nome": "Magia de Sangue",
+    "custo": 4,
+    "categoria": "Magia",
+    "descricao": "Cada PV próprio sacrificado fornece 2 de mana. Escolha a região, ignore armadura e reduções de dano e faça o salvamento normal se ela chegar a zero. O sangue de um oponente fornece 1 de mana por PV que ele perdeu. É possível combinar sangue e mana na conjuração.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 74,
+    "id": "grimorio",
+    "nome": "Grimório",
+    "custo": 3,
+    "categoria": "Magia",
+    "descricao": "Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 75,
+    "id": "mana-selvagem",
+    "nome": "Mana Selvagem",
+    "custo": 3,
+    "categoria": "Magia",
+    "descricao": "Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 76,
+    "id": "canalizacao-coletiva",
+    "nome": "Canalização Coletiva",
+    "custo": 3,
+    "categoria": "Magia",
+    "descricao": "Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    "numero": 77,
+    "id": "frenesi",
+    "nome": "Frenesi",
+    "custo": 4,
+    "categoria": "Combate",
+    "descricao": "O primeiro acerto inicia a sequência sem bônus. Após o segundo, o terceiro e o quarto acertos consecutivos, o bônus de dano físico passa a +1, +2 e +3, respectivamente, a partir do ataque seguinte. A defesa cai pelo mesmo valor. O limite é +3 de dano e −3 de defesa. Errar um ataque ou passar um turno inteiro sem atacar encerra o Frenesi.",
+    "parametros": [],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "combate"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    numero: 78,
+    id: "mana-expandida",
+    nome: "Mana Expandida",
+    custo: 3,
+    categoria: "Magia",
+    descricao: "Mana máxima = 5 × Espírito + Especialização + 1.",
+    parametros: [],
+    efeitos: [
+      {
+        tipo: "Especial",
+        alvo: "Self",
+        valor: null,
+        afetados: ["mana"],
+        contexto: ["mana_maxima"],
+        condicoes: [],
+        automatizavel: false,
+      },
+    ],
+    repeticoes: { permitido: false, maximo: 1 },
+  },
+  {
+    "numero": 79,
+    "id": "especialista-em-feitico",
+    "nome": "Especialista em Feitiço",
+    "custo": 1,
+    "categoria": "Magia",
+    "descricao": "Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.",
+    "parametros": [
+      {
+        "id": "feitico",
+        "nome": "Feitiço conhecido",
+        "tipo": "texto",
+        "obrigatorio": true
+      }
+    ],
+    "efeitos": [
+      {
+        "tipo": "Especial",
+        "alvo": "Self",
+        "valor": null,
+        "afetados": [],
+        "contexto": [
+          "magia"
+        ],
+        "condicoes": [],
+        "automatizavel": false
+      }
+    ],
+    "repeticoes": {
+      "permitido": false,
+      "maximo": 1
+    }
+  },
+  {
+    numero: 80,
+    id: "conjuracao-gratuita",
+    nome: "Conjuração Gratuita",
+    custo: 3,
+    categoria: "Magia",
+    descricao: "Permite custo final de 0 mana se a soma dos custos e descontos for zero ou negativa. Não concede desconto adicional nem gera mana. PA, recargas e demais requisitos continuam valendo.",
+    parametros: [],
+    efeitos: [{ tipo: "Especial", alvo: "Self", valor: null, afetados: ["mana"], contexto: ["magia"], condicoes: [], automatizavel: false }],
+    repeticoes: { permitido: false, maximo: 1 },
   },
 ];

@@ -747,3 +747,4 @@ export function iniciarTracos(catalogs, onSave) {
     panel.scrollIntoView({block:"start"});
   };
 }
+

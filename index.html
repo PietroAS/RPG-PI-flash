@@ -11,12 +11,12 @@
   <!-- Marked deve vir antes do seu script; ok manter assim -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script type="module" src="js/app.js"></script>
-</head>
+<style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}</style></head>
 
 <body>
     <header class="topbar">
         <h1>Ficha de Personagem — RPG PI FLASH</h1>
-        <div class="topbar-actions">
+        <div class="topbar-actions"><button class="btn" data-arc>✦ Magia Livre</button>
             <label class="toggle">
                 <input type="checkbox" id="toggleDark" />
                 <span>🌙 Dark</span>
@@ -230,7 +230,7 @@
 
     <!-- Magias -->
     <section class="ficha">
-        <h2>Magias Conhecidas</h2>
+        <h2>Magias Conhecidas</h2><button class="btn" id="openGrimoire">Abrir Grimório</button><p id="arcSummary"></p><small>As magias memorizadas aparecem abaixo, junto às suas anotações.</small>
         <textarea id="magias" placeholder="Liste as magias conhecidas..."></textarea>
     </section>
 

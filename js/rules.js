@@ -48,7 +48,7 @@ export function iniciarRegras() {
 }
 
 async function carregarRegras(container) {
-  const CACHE_KEY = "regras_md_cache_v1";
+  const CACHE_KEY = "regras_md_cache_v2";
   const REGRAS_URLS = [
     // 1) URL relativa (recomendado: coloque REGRAS.md na raiz do site)
     "REGRAS.md",

@@ -14,6 +14,7 @@ export const PARTES = [
 
 // Estado da ficha (extras, gasto e dark mode)
 export const state = {
+  arc: {},
   extras: { pv: {}, ar: {}, mana: 0, pa: 0 },
   gasto: { pv: {}, ar: {}, mana: 0, pa: 0 },
   dark: false,
@@ -26,3 +27,4 @@ PARTES.forEach((p) => {
   state.gasto.pv[p.id] = 0;
   state.gasto.ar[p.id] = 0;
 });
+

@@ -24,6 +24,7 @@ export function salvarLocal() {
       value: el.value,
     })),
 
+    arc: state.arc,
     extras: state.extras,
     gasto: state.gasto,
     dark: state.dark,
@@ -56,6 +57,7 @@ export function restaurarLocal() {
       }
     });
 
+    state.arc = saved.arc || {};
     state.extras = saved.extras || state.extras;
 
     state.gasto = saved.gasto || state.gasto;
@@ -71,3 +73,4 @@ export function restaurarLocal() {
     document.body.classList.toggle("dark", state.dark);
   } catch {}
 }
+

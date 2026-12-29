@@ -211,9 +211,11 @@ Caso falhe no primeiro teste, o personagem entra em coma e o jogador precisa faz
 
 A mana total é igual a:
 
-> **Mana = Espírito × 2 + 1**
+> **Mana = Espírito × 2 + Especialização + 1**
 
-Recupera um valor igual ao **Espírito** a cada rodada.
+Jogador e mestre escolhem uma especialização coerente com a origem da magia. Some apenas o valor dela (zero se não houver investimento). Mana Expandida substitui o fator 2 por 5.
+
+Recupera um valor igual ao **Espírito** a cada rodada, até a reserva máxima. Com Regeneração de Energia, recupera **2 × Espírito** no total por rodada.
 
 ---
 
@@ -333,20 +335,119 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 - Base: **Mente + Especialização x ATR do defensor**.
 - Cada ponto em **Mente** → +1 magia conhecida.
 - Cada ponto em **Inteligência** → +2 magias conhecidas.
-- Conjurar custa **1 PA + custo de mana**.
+- Uma conjuração comum custa **1 PA + custo de mana**. Ao canalizar ou conjurar por vários turnos, o personagem compromete **todos os PA de cada turno**, incluindo o de liberação, salvo vantagem específica.
+- **Movimento.** Durante a canalização, o personagem pode se deslocar como parte da conjuração, com redução de uma zona de movimento. O deslocamento padrão passa de Médio para Curto (até 3 m).
+- **Concentração.** Ao sofrer dano de um ataque durante a conjuração prolongada, teste Mente + Inteligência ou Espírito + Sabedoria. Para manter a concentração, o resultado deve superar o total da rolagem de ataque. Empate ou resultado inferior interrompe a conjuração.
 
-**Custos adicionais de modificadores:**
+#### Magia Livre e memorização
 
-- +1 dano → (+1)
-- Poderosa (dano ×2, 1 rodada inteira) → (+2)
-- Rápida (½ dano, sem custo de PA, a cada X turnos) → (+2)
-- Alvo adicional → (+1 cada)
-- Área → (+3 por zona)
-- Alcance extra (por zona) → (+1 cada)
-- Tipo (dano, cura, controle, utilidade) → (+0 por 1, +1 para extra)
+Jogadores e mestre personalizam as escolas. Os dez elementos são Terra, Fogo, Água, Ar, Raio, Vida (Natureza), Magia Arcana, Luz, Sombra e Morte.
+
+Especialista em Feitiço (1 ponto) — Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.
+
+Metamagia (2 pontos) — Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra.
+
+Domínio Elemental (5 pontos) — Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos.
+
+É possível combinar elementos dominados. Improvisar não ocupa espaço de conhecimento. Memorizar uma criação ocupa um dos espaços de Mente + 2 × Inteligência e permite conjurá-la por 1 PA básico. Salvar um favorito não concede memorização.
+
+Exemplo — com Domínio de Fogo, a Bola de Fogo memorizada custa 1 PA básico. Para alterar sua potência, improvise por 2 PA ou use Especialista nesse feitiço ou Metamagia por 1 PA. Os modificadores de tempo e ações continuam valendo.
+
+#### Modificadores positivos
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Potência | Fibonacci | Aplica-se a efeitos que exigem custo crescente, como o dano fixo da tabela abaixo. |
+| Controle | +1 a +5 | O efeito determina o grau. A duração é cobrada separadamente. |
+| Duração | +2 por unidade | Cada unidade acrescenta 1 turno em combate ou 5 minutos fora de combate. |
+| Poderosa | +3 | Dobra o dano e exige dois turnos completos. |
+| Rápida | +2 | Causa metade do dano sem gastar PA. Intervalo entre usos a definir. |
+| Alvo adicional | +1/alvo | Acrescenta alvos individuais. |
+| Área | +3/zona | Define as zonas afetadas. |
+| Alcance extra | +1/zona | Amplia a distância de conjuração. |
+| Tipo adicional | +1/tipo | O primeiro tipo é gratuito. Combine dano, cura, controle ou utilidade. |
+| Canalizar | +2 | Permite acumular na magia mais mana que a reserva pessoal. Transfira toda a mana disponível a cada turno até completar o custo. A reserva regenera normalmente. |
+| Seletiva | +2 | Escolha quem é afetado dentro da área. Por padrão, magias ofensivas em área também atingem aliados. |
+| Colossal | +1.000 por efeito | Cada aquisição acrescenta um novo efeito colossal à mesma magia, sem exigir vantagem específica. Exemplos incluem 500 de dano extra, área quilométrica de 10 km² ou duração permanente. |
+
+Uma magia de área quilométrica de 10 km² e duração permanente soma 2.000 de mana aos demais custos. Com 500 de dano extra, o adicional sobe para 3.000.
+
+##### Graus de Controle
+
+| Grau | Mana | Exemplos |
+| --- | --- | --- |
+| Leve | +1 | Distração, desequilíbrio ou impedir uma reação específica. |
+| Moderado | +2 | Lentidão, medo leve ou desarmamento. |
+| Forte | +3 | Imobilização, silêncio ou cegueira. |
+| Severo | +4 | Atordoamento, sono ou paralisia. |
+| Absoluto | +5 | Dominação mental, possessão ou controle completo das ações. |
+
+##### Potência de dano
+
+Toda magia de dano começa com 1 de dano base sem custo de Potência. A partir de 2 de dano, o custo segue Fibonacci. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita.
+
+| Potência (dano) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mana | 0 | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 |
 
 Críticos funcionam como no físico: **dano dobrado, ignora metade da armadura**.  
 Ataques mágicos seguem as mesmas regras de ataque e defesa que ataques físicos, a menos que a magia descreva outra forma de resolução.
+
+#### Modificadores negativos
+
+O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita. Cada limitação só concede desconto uma vez. Modificadores contraditórios são incompatíveis. Só aplique descontos por restrições reais para a magia.
+
+Em Preparação, conte cada etapa distinta que exige tempo antes do combate. Desenhar um símbolo, encantá-lo e executar os gestos preparatórios são três elementos (−3 de mana). Se os mesmos gestos já renderam esse desconto, não conte também Gestual por eles.
+
+##### Conjuração
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Canalização Forçada | −2/turno | Exige turnos adicionais de conjuração. |
+| Preparação | −1/elemento | Exige etapas distintas antes do combate. |
+| Imobilidade | −1 | Impede o movimento durante a conjuração. |
+| Cântico | −1 | Exige pronunciar palavras audíveis. |
+| Gestual | −1/mão | Exige uma ou duas mãos livres, até −2. |
+| Concentração Frágil | −2 | Qualquer dano interrompe automaticamente a conjuração. |
+| Exaustão | −2 a −4 | No próximo turno, perca 1 PA (−2), 2 PA (−3) ou o turno inteiro (−4). Escolha uma opção. |
+
+##### Componentes e recursos
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Catalisador | −1 | Exige um objeto específico. |
+| Componente Material | Variável | Consome material comum (−1), incomum (−2), raro (−3) ou um equipamento, com desconto conforme seu valor. |
+| Sacrifício Vital | −2/PV | Consome pontos de vida do conjurador. |
+
+##### Restrições de utilização
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Recarga | −1/turno | Impede reutilizar a magia durante o período indicado. |
+| Limite de Utilizações | −1 a −4 | Por descanso, permite 1 uso (−4), 2 (−3), 3 (−2) ou 4 (−1). |
+| Condicional | −1 a −3 | Restringe uso ou alcance por horário, ambiente, clima ou outra condição. O mestre avalia a dificuldade na campanha como leve (−1), moderada (−2) ou severa (−3). |
+| Restrição de Alvo | −1 a −3 | Limita os alvos a uma categoria (−1), espécie (−2) ou indivíduo específico (−3). |
+
+##### Efeitos colaterais
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Autolesiva | −4 | O conjurador recebe metade do dano causado. |
+| Vulnerabilidade | −(1 + X) | Impõe desvantagem à defesa do conjurador por X turnos após a conjuração. |
+| Instabilidade | −2 | Defina o risco ao criar a magia. Pode haver falha adicional, alvo, área ou potência aleatórios, ou outro efeito inesperado. |
+| Recuo | −1 | Desloca o conjurador 1 zona na direção oposta. |
+| Esgotamento Mágico | −2/turno | Impede a regeneração de mana. |
+| Silenciamento | −2/turno | Impede novas conjurações. |
+
+##### Limitações do efeito
+
+| Modificador | Mana | Efeito |
+| --- | --- | --- |
+| Efeito Retardado | −1/turno | O efeito ocorre após determinado número de turnos. |
+| Previsível | −1 ou −2 | Revela antecipadamente a trajetória (−1) ou a área atingida (−2). Os descontos não se somam. |
+| Sustentação | 0 | Exige pagamento periódico de mana para manter a magia. |
+| Dissipação Fácil | −X | Aplica −2 × X ao teste para resistir à anulação da magia. |
+| Efeito Interrompível | −2 | Interromper a concentração do conjurador pode encerrar o efeito. |
 
 ---
 
@@ -728,11 +829,13 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 23  | Aura de Confiança   |  -1   | Pessoas tendem a acreditar e seguir suas palavras.                                    |
 | 24  | Resistência Mágica  |  -2   | Reduz em 2 o dano mágico recebido.                                                    |
 | 25  | Espírito Calmo      |  -1   | Não pode ser afetado por magias de pânico ou confusão.                                |
-| 26  | Ligação Elemental   |  -2   | Escolha um elemento (fogo, água, terra, ar). Recebe +2 em magias desse tipo.          |
+| 26  | Ligação Elemental   |  -2   | Escolha um dos dez elementos. Recebe +2 em magias desse tipo.          |
 | 27  | Treinamento Militar |  -2   | +2 em testes de estratégia, armas e disciplina.                                       |
 | 28  | Sorte em Combate    |  -2   | Uma vez por combate, pode ignorar um ataque que teria acertado.                       |
 | 29  | Sentido Místico     |  -1   | Percebe presenças mágicas e energias ocultas próximas.                                |
 | 30  | Espírito de Equipe  |  -1   | Aliados próximos recebem +1 em rolagens quando trabalham junto com você.              |
+| 71 | Metamagia | -2 | Ajuste os valores numéricos de qualquer feitiço conhecido sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
+| 79 | Especialista em Feitiço | -1 | Escolha um feitiço conhecido. Aumente ou reduza seus valores numéricos sem adicionar efeitos ou propriedades. Recalcule a mana sem cobrar PA extra. |
 
 ### 💎 Vantagens Maiores (3–5 Pontos)
 
@@ -749,7 +852,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 39  | Sorte Extraordinária         |  -3   | Uma vez por sessão, pode transformar uma falha ou falha crítica em sucesso crítico.                        |
 | 40  | Espírito Indomável           |  -4   | Não pode ser dominado mentalmente ou possuído. Imune a controle mental.                                    |
 | 41  | Percepção Total              |  -3   | Pode perceber presenças invisíveis e ocultas ao redor (curta distância).                                   |
-| 42  | Canalizador                  |  -3   | Reduz o custo de mana/energia de magias em 1 (mínimo 1).                                                   |
+| 42  | Magia Eficiente              |  -3   | Reduz o custo de cada magia em 1 de mana, respeitando o mínimo aplicável.                                                   |
 | 43  | Magia Rápida                 |  -4   | Pode lançar uma magia simples como ação bônus, além da principal.                                          |
 | 44  | Defletir                     |  -5   | Pode redirecionar um ataque que receberia para outro alvo, uma vez por turno.                              |
 | 45  | Arma Viva                    |  -3   | Sua arma tem vínculo mágico e nunca pode ser perdida; retorna ao dono em 1 turno.                          |
@@ -761,14 +864,22 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 51  | Espírito Protetor            |  -3   | Uma entidade invisível o guarda; uma vez por sessão, bloqueia um ataque fatal.                             |
 | 52  | Imunidade Natural            |  -3   | Imune a doenças e venenos naturais.                                                                        |
 | 53  | Corpo Etéreo                 |  -4   | Pode se tornar intangível por 1 turno, evitando qualquer ataque físico. 3 vezes por dia.                   |
-| 54  | Afinidade Elemental Avançada |  -4   | Dobra o efeito de magias de seu elemento (ex: fogo causa o dobro de dano).                                 |
+| 54  | Afinidade Elemental Avançada |  -5   | Dobra o efeito de magias de seu elemento (ex: fogo causa o dobro de dano).                                 |
 | 55  | Vontade dos Deuses           |  -4   | Uma vez por campanha, pode pedir uma intervenção divina — o Mestre decide o efeito.                        |
 | 56  | Dom Empático                 |  -3   | Pode sentir emoções e intenções de outros seres próximos. +2 em interações sociais.                        |
-| 57  | Regeneração de Energia       |  -3   | Recupera +2 pontos de mana a cada turno.                                                                   |
+| 57  | Regeneração de Energia       |  -3   | Recupera 2 × Espírito de mana por rodada.                                                                   |
 | 58  | Mestre das Sombras           |  -4   | Pode se fundir a sombras por até 3 turnos, tornando-se invisível em áreas escuras.                         |
 | 59  | Passo Dimensional            |  -4   | Pode se teleportar a até 10 metros como ação bônus, 1x por combate.                                        |
 | 60  | Olhar Intimidador            |  -3   | Inimigos devem passar em teste de coragem (Espírito) ao enfrentá-lo pela primeira vez.                     |
 | 61  | Voar                         |  -3   | Ganha a capacidade de voar, a movimentação é triplicada                                                    |
+| 78 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
+| 80 | Conjuração Gratuita | -3 | Permite custo final de 0 mana se a soma dos custos e descontos for zero ou negativa. Não concede desconto adicional nem gera mana. PA, recargas e demais requisitos continuam valendo. |
+| 72 | Domínio Elemental | -5 | Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos. |
+| 73 | Magia de Sangue | -4 | Cada PV próprio sacrificado fornece 2 de mana. Escolha a região, ignore armadura e reduções de dano e faça o salvamento normal se ela chegar a zero. O sangue de um oponente fornece 1 de mana por PV que ele perdeu. É possível combinar sangue e mana na conjuração. |
+| 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
+| 75 | Mana Selvagem | -3 | Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5. |
+| 76 | Canalização Coletiva | -3 | Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina. |
+| 77 | Frenesi | -4 | O primeiro acerto inicia a sequência sem bônus. Após o segundo, o terceiro e o quarto acertos consecutivos, o bônus de dano físico passa a +1, +2 e +3, respectivamente, a partir do ataque seguinte. A defesa cai pelo mesmo valor. O limite é +3 de dano e −3 de defesa. Errar um ataque ou passar um turno inteiro sem atacar encerra o Frenesi. |
 
 ---
 
