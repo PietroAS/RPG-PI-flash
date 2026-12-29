@@ -1,4 +1,4 @@
-import { itens, conjuntos, precoBase, precoItem, moedas } from "./data/itens.js?v=precos1";
+import { itens, conjuntos, precoBase, precoItem, moedas } from "./data/itens.js?v=qualidade1";
 import { editorEfeitos, lerEfeitos } from "./trait-builder.js?v=equip1";
 import { baixar, slug, trecho, modulo } from "./trait-export.js?v=tamanho69";
 
@@ -11,16 +11,18 @@ const fmt=v=>Number.isFinite(v)?v.toLocaleString("pt-BR"):"a definir";
 export function calcularItem(m) {
   const r={custo:m.manual,espacos:m.espacos};
   if(m.tipo==="arma"){
-    const dano=m.classe==="avancada"?2:1;
+    const dano=m.classe==="avancada"?3:m.classe==="boa"?2:1;
     r.ataques={penetrante:dano/2,normal:dano,pesado:dano*2};
     if(m.magico || m.classe==="avancada") r.custo=3;
+    else if(m.classe==="boa") r.custo=2;
     else if(m.classe==="simples") r.custo=1;
   }
   if(m.tipo==="armadura"){
     const n=m.partes.length;
-    r.armadura={improvisada:0.5,simples:1,pesada:2}[m.classe];
+    r.armadura={improvisada:0.5,simples:1,boa:2,pesada:3}[m.classe];
     if(m.duravel) r.durabilidade=30*r.armadura;
     if(m.magico || m.classe==="pesada") r.custo=3*n;
+    else if(m.classe==="boa") r.custo=1.5*n;
     else if(m.classe==="simples") r.custo=0.5*n;
     if(m.classe==="pesada"){
       r.pecasPesadas=n;
@@ -90,13 +92,13 @@ function iniciar(host){
       </div>
       <label><input id="magico" type="checkbox"> Equipamento mágico</label>
       <section id="weapon" class="grid">
-        <label>Construção da arma<select id="weaponClass">${opcoes({simples:"Simples",improvisada:"Improvisada",avancada:"Avançada ou complexa"})}</select></label>
+        <label>Construção da arma<select id="weaponClass">${opcoes({simples:"Simples",improvisada:"Improvisada",boa:"Mediana ou boa",avancada:"Avançada ou complexa"})}</select></label>
         <label>Categoria<select id="categoria">${opcoes({leve:"Leve",media:"Média",pesada:"Pesada"})}</select></label>
         <label>Empunhadura<select id="maos"><option value="1">Uma mão</option><option value="2">Duas mãos</option></select></label>
         <label>Alcance<select id="alcance">${opcoes({curta:"Curta · 0 a 3 m",media:"Média · 4 a 10 m",longa:"Longa · 11 a 25 m",muito_longa:"Muito longa · 26 m ou mais"})}</select></label>
       </section>
       <section id="armor" hidden>
-        <label>Proteção<select id="armorClass">${opcoes({simples:"Simples ou normal",improvisada:"Improvisada",pesada:"Pesada ou complexa"})}</select></label>
+        <label>Proteção<select id="armorClass">${opcoes({simples:"Simples ou rústica",improvisada:"Improvisada",boa:"Mediana ou boa",pesada:"Pesada ou complexa"})}</select></label>
         <fieldset><legend>Partes protegidas</legend><div class="checks">
           ${Object.entries(partes).map(([id,n])=>`<label><input class="part" type="checkbox" value="${id}"> ${n}</label>`).join("")}
         </div></fieldset>
@@ -130,7 +132,8 @@ function iniciar(host){
   const effects=editorEfeitos(root,{value:"equipamento"});
   const say=t=>field("msg").textContent=t;
   let lista=[],current="",dirty=false;
-  const read=()=>JSON.parse(localStorage.getItem(chave)||"[]");
+  const read=()=>JSON.parse(localStorage.getItem(chave)||"[]").map(i=>
+    ["arma","armadura"].includes(i.tipo) ? {...i,...calcularItem(i)} : i);
   const data=()=>{
     const value=id=>field(id).value.trim(),checked=id=>field(id).checked;
     const tipo=value("tipo");
@@ -168,7 +171,7 @@ function iniciar(host){
     }
     if(t==="armadura"){
       stats=m.partes.length?fmt(m.armadura)+" AR por parte · "+m.partes.map(x=>partes[x]).join(", "):"Escolha ao menos uma parte protegida.";
-      notes=(m.duravel?"Durabilidade por peça · "+m.durabilidade+". ":"")+(heavy?"Para o custo, a peça pesada conta como avançada. ":"")+(m.manual===undefined?fmt(m.magico||heavy?3:0.5)+" ponto(s) por parte.":"Custo total definido pela mesa.");
+      notes=(m.duravel?"Durabilidade por peça · "+m.durabilidade+". ":"")+(heavy?"Para o custo, a peça pesada conta como avançada. ":"")+(m.manual===undefined?fmt(m.magico||heavy?3:m.classe==="boa"?1.5:0.5)+" ponto(s) por parte.":"Custo total definido pela mesa.");
     }
     if(m.defesa){stats="Defesa +"+m.defesa;notes=m.tamanho==="grande"?"Impede a esquiva.":"Escolha entre defender com o escudo ou esquivar.";}
     if(t==="mochila") stats="Até "+m.capacidade+" itens pequenos ou "+Math.floor(m.capacidade/2)+" médios.";
