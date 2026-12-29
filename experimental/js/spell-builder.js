@@ -7,7 +7,22 @@ import { atualizarTudo } from './ui.js';
 import { discounts, calcularMagia } from './magic-cost.js';
 
 const host=document.createElement('div');
-document.body.append(host);
+const turnsButton=document.createElement('button');
+turnsButton.type='button';
+turnsButton.className='btn';
+turnsButton.textContent='Turnos';
+turnsButton.setAttribute('aria-expanded','false');
+document.querySelector('[data-arc]').after(turnsButton);
+document.querySelector('.topbar').after(host);
+const layout=document.createElement('style');
+layout.textContent=`@media screen and (min-width:1024px){
+  body.turns-open{margin-right:var(--turns-width);max-width:calc(100% - var(--turns-width));box-sizing:border-box}
+  body.turns-open .barra-status{width:calc(100% - var(--turns-width));box-sizing:border-box}
+}
+body{--turns-width:310px}
+@media print{.turns-host{display:none}}`;
+host.className='turns-host';
+document.head.append(layout);
 const root=host.attachShadow({mode:'open'});
 const $=id=>root.getElementById(id);
 const elements=['Terra','Fogo','Água','Ar','Raio','Vida','Arcana','Luz','Sombra','Morte'];
@@ -129,21 +144,42 @@ const freeStyles=`<style>
 </style>`;
 root.innerHTML=`
 ${styles}${freeStyles}
+<style>
+#turns{background:var(--cor-ficha);color:var(--cor-texto);font:15px/1.45 system-ui;border:1px solid var(--cor-borda);border-radius:12px;overflow:auto;overflow-wrap:anywhere;margin:0 0 16px}
+#turns header{padding:12px;background:#242347}
+#turns main{padding:14px}
+#turns .grid{grid-template-columns:1fr 1fr;margin:12px 0}
+#turns .grid label{min-width:0}
+#turns .row{gap:8px}
+#turn{font-size:1.2em}
+#history,#progress{margin:12px 0 0}
+#resources,#manaDetails{background:#dceeff;color:#163858;border-radius:8px;padding:10px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+#manaDetails b{display:block}
+#addSpell{background:#22674f;color:white;font-weight:bold}
+@media(min-width:1024px){
+ #turns{position:fixed;inset:0 0 0 auto;width:var(--turns-width);margin:0;border-radius:0;z-index:1001}
+}
+</style>
+<aside id="turns" aria-label="Simulador de turnos" hidden>
+<header class="row spread"><h2>Simulador de turnos</h2><button id="hideTurns" aria-label="Fechar turnos">×</button></header>
+<main><div id="resources"></div>
+<div class="row spread"><b id="turn"></b><button class="primary" id="next">Próximo turno</button></div>
+<div id="charge" hidden><p id="progress"></p><progress id="meter"></progress>
+<small>Após sofrer dano, supere o ataque com Mente + Inteligência ou Espírito + Sabedoria. Empate interrompe.</small><div class="grid">${number('attack','Ataque recebido')}${number('test','Total de INT ou SAB')}</div>
+<div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
+<small role="status" id="history"></small>
+</main></aside>
 <dialog>
-<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><div class="row"><button id="options" aria-expanded="false" aria-controls="tools">Ficha e turnos</button><button id="close">Fechar</button></div></div><div id="bars"></div></header>
+<header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><div class="row"><button id="options" aria-expanded="false" aria-controls="tools">Detalhes e Atributos</button><button id="close">Fechar</button></div></div><div id="bars"></div></header>
 <main>
 <div id="tools" hidden>
+<div id="manaDetails" class="grid"><div>Mana atual<b id="currentMana"></b></div><div>Mana máxima<b id="maxMana"></b></div></div>
 <details id="settings"><summary>Ficha mágica · especialização e vantagens</summary>
 ${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilidade:'Agilidade',destreza:'Destreza',resistencias:'Resistências',vitalidade:'Vitalidade',sabedoria:'Sabedoria',inteligencia:'Inteligência',carisma:'Carisma',percepcao:'Percepção'})}
 <div class="row">${check('expand','Mana Expandida')}${check('regen','Regeneração de Energia')}${check('reduce','Magia Eficiente −1')}${check('zeroCost','Conjuração Gratuita · mínimo 0')}</div>
 <p>Domínio Elemental · 5 pontos por elemento</p><div class="row">${elements.map((x,i)=>check('dom'+i,x)).join('')}</div>
 <small>Marque apenas vantagens adquiridas. O controle de pontos e os requisitos de classe ficam com a mesa.</small>
 </details>
-<section><div class="row spread"><b id="turn"></b><button id="next">Próximo turno</button></div>
-<div id="charge" hidden><p id="progress"></p><progress id="meter"></progress>
-<small>Após sofrer dano, supere o ataque com Mente + Inteligência ou Espírito + Sabedoria. Empate interrompe.</small><div class="grid">${number('attack','Ataque recebido')}${number('test','Total de INT ou SAB')}</div>
-<div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
-<small id="history"></small></section>
 <div class="row"><select id="load" aria-label="Minhas magias e modelos"></select><button id="new">Nova magia</button></div>
 </div>
 <form>
@@ -158,7 +194,8 @@ ${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilid
 </div>
 <div id="descriptionBox"></div>
 <div id="overview" class="row spread"><b>Resumo da magia</b>
-  <button type="button" id="transfer">Usar no construtor</button>
+  <div class="row"><button type="button" id="transfer">Usar no construtor</button>
+  <button type="button" id="addSpell">Adicionar ao Grimório</button></div>
 </div>
 <p id="costs"></p>
 </form>
@@ -264,11 +301,14 @@ function refresh(){
   const bars=`Mana ${atualMana()}/${totalMana()} · +${regen()}/rodada · PA ${atualPA()}/${totalPA()} · Memória ${used()}/${limit()}`;
   document.getElementById('arcSummary').textContent=bars;
   $('bars').textContent=bars;
+  $('currentMana').textContent=atualMana();
+  $('maxMana').textContent=totalMana();
+  $('resources').textContent='Mana '+atualMana()+'/'+totalMana()+' · PA '+atualPA()+'/'+totalPA()+' · Regen. +'+regen();
   $('turn').textContent='Turno '+(a.turn||1);
   $('history').textContent=a.history||'';
   $('charge').hidden=!q;
   if(q){
-    $('progress').textContent=q.name+' · '+q.paid+'/'+q.cost+' mana · '+q.elapsed+' turno(s) de '+q.turns+' mínimos · '+(q.fixed?'Imóvel':'Movimento −1 zona');
+    $('progress').textContent=q.name+' · '+q.paid+'/'+q.cost+' mana · '+q.elapsed+(q.elapsed===1?' turno':' turnos')+(q.turns>1?' (mín. '+q.turns+')':'')+' · '+(q.fixed?'Imóvel':'Movimento −1 zona');
     $('meter').max=q.cost||q.turns;
     $('meter').value=q.cost?q.paid:q.elapsed;
   }
@@ -309,13 +349,16 @@ function refresh(){
   $('cast').disabled=!!q||!!c.error;
   $('cast').textContent=q?'Em conjuração':c.full?'Iniciar':'Conjurar';
 }
-function rebuild(id=''){
+function updateOptions(id){
   $('load').replaceChildren(new Option('Nova magia',''),...list().map(x=>new Option((x.memory?'Memória · ':'Grimório · ')+x.data.name,x.id)));
   const models=document.createElement('optgroup');
   models.label='Modelos de magia';
   for(const spell of spells) models.append(new Option(spell.name,'model:'+spell.id));
   $('load').append(models);
   $('load').value=id;
+}
+function rebuild(id=''){
+  updateOptions(id);
   load();
 }
 function load(){
@@ -353,7 +396,7 @@ function advanceCharge(){
     cooldown(q.key,q.delay);
     delete arc().charge;
     log(q.name+' liberada. '+q.result);
-  } else log(q.name+' em preparação. Avance o turno para continuar.');
+  } else log(q.name+' em preparação. Avance pelo painel Turnos da ficha.');
 }
 function cast(){
   const a=arc(),m=draft(),c=calcularMagia(m,a),x=selected();
@@ -361,7 +404,7 @@ function cast(){
   if(m.fast&&!m.interval)return note('Defina o intervalo de Rápida.');
   if(m.mode==='free'){
     const chosen=elements.filter((_,i)=>m['el'+i]);
-    if(!chosen.length||elements.some((_,i)=>m['el'+i]&&!a['dom'+i]))return note('Escolha um elemento e marque os domínios correspondentes em Ficha e turnos → Ficha mágica.');
+    if(!chosen.length||elements.some((_,i)=>m['el'+i]&&!a['dom'+i]))return note('Escolha um elemento e marque os domínios correspondentes em Detalhes e Atributos → Ficha mágica.');
   }
   if(['known','adjust'].includes(m.mode)){
     if(!x?.memory||used()>limit())return note('Selecione um feitiço memorizado dentro do limite da ficha.');
@@ -398,7 +441,7 @@ function stop(){
 $('check').onclick=()=>{
   if(!$('attack').reportValidity()||!$('test').reportValidity())return;
   if(arc().charge.fragile||read($('test'))<=read($('attack')))stop();
-  else note('Concentração mantida.');
+  else log('Concentração mantida.');
 };
 $('cancel').onclick=stop;
 $('next').onclick=()=>{
@@ -414,6 +457,17 @@ $('new').onclick=()=>rebuild();
 config.forEach(e=>e.onchange=()=>{arc()[e.id]=read(e);note('');atualizarTudo()});
 form.onsubmit=e=>e.preventDefault();
 form.oninput=()=>{note('');refresh()};
+function showTurns(open){
+  $('turns').hidden=!open;
+  document.body.classList.toggle('turns-open',open);
+  turnsButton.setAttribute('aria-expanded',String(open));
+  if(open){
+    refresh();
+    if(!matchMedia('(min-width:1024px)').matches)$('turns').scrollIntoView({block:'start'});
+  }else turnsButton.focus({preventScroll:true});
+}
+turnsButton.onclick=()=>showTurns($('turns').hidden);
+$('hideTurns').onclick=()=>showTurns(false);
 function toolsOpen(open){
   $('tools').hidden=$('identity').hidden=!open;
   $('options').setAttribute('aria-expanded',String(open));
@@ -435,6 +489,26 @@ const editor=initSpellEditor({
     rebuild(id);
   }
 });
+$('addSpell').onclick=()=>{
+  const m=draft();
+  const cost=calcularMagia(m,arc());
+  if(cost.error)return note(cost.error);
+  if(!form.reportValidity())return;
+  m.name=m.name.trim();
+  const duplicate=list().some(x=>!official.some(o=>o.id===x.id)&&
+    x.data.name.localeCompare(m.name,'pt-BR',{sensitivity:'accent'})===0);
+  if(!m.name||duplicate){
+    toolsOpen(true);
+    $('name').select();
+    $('name').focus();
+    return note(duplicate?'Já existe uma magia com esse nome. Escolha outro nome.':'Informe o nome e clique novamente em Adicionar ao Grimório.');
+  }
+  const id=crypto.randomUUID();
+  arc().list=[...list(),{id,memory:false,data:{...m,mode:'free'}}];
+  atualizarTudo();
+  updateOptions($('load').value);
+  note(m.name+' adicionada ao Grimório.');
+};
 $('transfer').onclick=()=>editor.open('',draft());
 initGrimoire({
   official,elements,list,used,limit,
