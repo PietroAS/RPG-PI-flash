@@ -259,7 +259,8 @@ A distância de **movimento padrão** em 1 turno é a **Média Distância**.
 
 - Golpes desarmados causam **0.5** de dano.
 - Armas simples e improvisadas causam **1**.
-- Armas avançadas e complexas causam **2**.
+- Armas medianas e boas causam **2**.
+- Armas avançadas e complexas causam **3**.
 
 ---
 
@@ -453,19 +454,21 @@ Em Preparação, conte cada etapa distinta que exige tempo antes do combate. Des
 
 ### 🛡️ Armaduras
 
-Adicionam **Pontos de Armadura** em cima da vida dos locais cobertos, aplicada contra todos os golpes recebidos.
+Os **Pontos de Armadura (AR)** protegem a vida de cada região coberta contra todos os golpes recebidos, exceto os que ignoram armadura.
 
 Sugestão de armaduras iniciais:
 
 - Armaduras improvisadas → 0.5
-- Armaduras simples e normais → 1
-- Armaduras pesadas e complexas → 2
+- Armaduras simples e rústicas → 1
+- Armaduras medianas e boas → 2
+- Armaduras pesadas e complexas → 3
 
 **(Opcional) Durabilidade** (para mais realismo): a armadura aguenta ~30x sua defesa.
 
 - Improvisada → 15
 - Simples → 30
-- Pesada → 60
+- Mediana ou boa → 60
+- Pesada ou complexa → 90
 
 ---
 
@@ -493,8 +496,10 @@ Adicionam um dado na defesa, dependendo do tamanho do escudo:
 ### 📦 Pontos por Equipamentos
 
 - Armas simples → 1
+- Armas medianas e boas → 2
 - Armas mágicas/avançadas → 3
 - Armaduras simples → 0.5 por parte
+- Armaduras medianas e boas → 1.5 por parte
 - Armaduras mágicas/avançadas → 3 por parte
 
 ---
@@ -509,8 +514,16 @@ Cada jogador recebe **2 pontos extras exclusivos** para escolher um conjunto ini
 - **Paladino (4)** → Capacete, peitoral, 2x armadura de braço, 2x armadura de pernas, arma branca, escudo.
 - **Patrulheiro (3)** → Peitoral, capacete, 2x armadura de pernas, arma de tiro longo, arma branca.
 
-- Todas as armaduras dos Conjuntos iniciais são da categoria de **armaduras simples**.
+- Todos os itens dos conjuntos iniciais podem chegar à qualidade **Boa**. Armas e armaduras mágicas, avançadas ou complexas e armaduras pesadas podem ser compradas avulsas.
 - Os Conjuntos devem oferecer **1 ou 2 pontos de desconto** para seus itens.
+
+#### Compra de equipamentos na criação
+
+- **1 ponto de equipamento equivale a 250 Cu (2 Ag e 50 Cu)** para calcular o preço base. O mestre pode definir um preço comercial específico em cobre, inclusive para itens avançados fora das faixas comuns abaixo.
+- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. Pode também comprar peças avulsas, inclusive de placas, respeitando os espaços disponíveis.
+- O valor comercial do conjunto é a soma dos preços individuais. Somente na criação, aplique o desconto do conjunto e depois desconte os pontos usados. Pague em moedas a fração restante do subtotal em pontos, arredondada ao cobre mais próximo. Itens de custo zero em pontos com preço definido são pagos integralmente em moedas.
+- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para comprar um peitoral de placas avulso.
+- Pontos não usados não viram moedas. Moedas não compram pontos, atributos, vantagens ou habilidades.
 
 ---
 
@@ -526,14 +539,6 @@ Cada jogador recebe **2 pontos extras exclusivos** para escolher um conjunto ini
 Se os jogadores não escolherem nenhuma vantagem ou desvantagem que altere seu status social, todos os jogadores começam com **10 Ag**.
 
 Os valores e Economia aqui são apenas sugestões, e podem ser alterados para caberem em qualquer tipo de campanha.
-
-#### Compra de equipamentos na criação
-
-- **1 ponto de equipamento equivale a 250 Cu (2 Ag e 50 Cu)** para calcular o preço base. O mestre pode definir um preço comercial específico em cobre, inclusive para itens avançados fora das faixas comuns abaixo.
-- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. Pode também comprar peças avulsas, inclusive de placas, respeitando os espaços disponíveis.
-- O valor comercial do conjunto é a soma dos preços individuais. Somente na criação, aplique o desconto do conjunto e depois desconte os pontos usados. Pague em moedas a fração restante do subtotal em pontos, arredondada ao cobre mais próximo. Itens de custo zero em pontos com preço definido são pagos integralmente em moedas.
-- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para comprar um peitoral de placas avulso.
-- Pontos não usados não viram moedas. Moedas não compram pontos, atributos, vantagens ou habilidades.
 
 **Moedas:**
 
