@@ -153,6 +153,7 @@ ${styles}${freeStyles}
 #turns .row{gap:8px}
 #turn{font-size:1.2em}
 #history,#progress{margin:12px 0 0}
+#resetTurns{margin-top:16px;width:100%}
 #resources,#manaDetails{background:#dceeff;color:#163858;border-radius:8px;padding:10px;margin-bottom:12px;font-variant-numeric:tabular-nums}
 #manaDetails b{display:block}
 #addSpell{background:#22674f;color:white;font-weight:bold}
@@ -168,6 +169,7 @@ ${styles}${freeStyles}
 <small>Após sofrer dano, supere o ataque com Mente + Inteligência ou Espírito + Sabedoria. Empate interrompe.</small><div class="grid">${number('attack','Ataque recebido')}${number('test','Total de INT ou SAB')}</div>
 <div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
 <small role="status" id="history"></small>
+<button type="button" id="resetTurns">Resetar turnos</button>
 </main></aside>
 <dialog>
 <header><div class="row spread"><h2>✦ Magia Livre · Experimental</h2><div class="row"><button id="options" aria-expanded="false" aria-controls="tools">Detalhes e Atributos</button><button id="close">Fechar</button></div></div><div id="bars"></div></header>
@@ -444,6 +446,16 @@ $('check').onclick=()=>{
   else log('Concentração mantida.');
 };
 $('cancel').onclick=stop;
+$('resetTurns').onclick=()=>{
+  const a=arc();
+  const warning=a.charge?' A conjuração em andamento será interrompida.':'';
+  if(!confirm('Voltar ao turno 1 e limpar as recargas das magias?'+warning+' Mana e PA permanecem como estão.'))return;
+  a.turn=1;
+  delete a.ready;
+  delete a.charge;
+  $('attack').value=$('test').value='';
+  log('Turno 1 · Contagem reiniciada.');
+};
 $('next').onclick=()=>{
   const a=arc();
   a.turn=(a.turn||1)+1;
