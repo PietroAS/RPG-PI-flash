@@ -384,7 +384,7 @@ Uma magia de área quilométrica de 10 km² e duração permanente soma 2.000 de
 
 ##### Potência de dano
 
-Toda magia de dano começa com 1 de dano base sem custo de Potência. A partir de 2 de dano, o custo segue Fibonacci. O custo final da magia continua sendo de pelo menos 1 mana.
+Toda magia de dano começa com 1 de dano base sem custo de Potência. A partir de 2 de dano, o custo segue Fibonacci. O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita.
 
 | Potência (dano) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -395,7 +395,7 @@ Ataques mágicos seguem as mesmas regras de ataque e defesa que ataques físicos
 
 #### Modificadores negativos
 
-O custo final mínimo é 1 de mana. Cada limitação só concede desconto uma vez. Modificadores contraditórios são incompatíveis. Só aplique descontos por restrições reais para a magia.
+O custo mínimo é 1 de mana ou 0 com Conjuração Gratuita. Cada limitação só concede desconto uma vez. Modificadores contraditórios são incompatíveis. Só aplique descontos por restrições reais para a magia.
 
 Em Preparação, conte cada etapa distinta que exige tempo antes do combate. Desenhar um símbolo, encantá-lo e executar os gestos preparatórios são três elementos (−3 de mana). Se os mesmos gestos já renderam esse desconto, não conte também Gestual por eles.
 
@@ -852,7 +852,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 39  | Sorte Extraordinária         |  -3   | Uma vez por sessão, pode transformar uma falha ou falha crítica em sucesso crítico.                        |
 | 40  | Espírito Indomável           |  -4   | Não pode ser dominado mentalmente ou possuído. Imune a controle mental.                                    |
 | 41  | Percepção Total              |  -3   | Pode perceber presenças invisíveis e ocultas ao redor (curta distância).                                   |
-| 42  | Canalizador                  |  -3   | Reduz o custo de mana/energia de magias em 1 (mínimo 1).                                                   |
+| 42  | Magia Eficiente              |  -3   | Reduz o custo de cada magia em 1 de mana, respeitando o mínimo aplicável.                                                   |
 | 43  | Magia Rápida                 |  -4   | Pode lançar uma magia simples como ação bônus, além da principal.                                          |
 | 44  | Defletir                     |  -5   | Pode redirecionar um ataque que receberia para outro alvo, uma vez por turno.                              |
 | 45  | Arma Viva                    |  -3   | Sua arma tem vínculo mágico e nunca pode ser perdida; retorna ao dono em 1 turno.                          |
@@ -873,6 +873,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 60  | Olhar Intimidador            |  -3   | Inimigos devem passar em teste de coragem (Espírito) ao enfrentá-lo pela primeira vez.                     |
 | 61  | Voar                         |  -3   | Ganha a capacidade de voar, a movimentação é triplicada                                                    |
 | 78 | Mana Expandida | -3 | Mana máxima = 5 × Espírito + Especialização + 1. |
+| 80 | Conjuração Gratuita | -3 | Permite custo final de 0 mana se a soma dos custos e descontos for zero ou negativa. Não concede desconto adicional nem gera mana. PA, recargas e demais requisitos continuam valendo. |
 | 72 | Domínio Elemental | -5 | Improvisar com o elemento escolhido custa 2 PA básicos, sem exigir feitiços prévios. Cada novo elemento custa 5 pontos. |
 | 73 | Magia de Sangue | -4 | Cada PV próprio sacrificado fornece 2 de mana. Escolha a região, ignore armadura e reduções de dano e faça o salvamento normal se ela chegar a zero. O sangue de um oponente fornece 1 de mana por PV que ele perdeu. É possível combinar sangue e mana na conjuração. |
 | 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
