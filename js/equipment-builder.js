@@ -212,7 +212,7 @@ function iniciar(host){
     title.textContent="Conjunto "+conjunto.nome+" · "+fmt(conjunto.custo)+" pt";
     panel.append(title);
     for(const id of conjunto.itens){
-      const item=itens.find(x=>x.id===id);
+      const item=itens.find(x=>x.id===id) || conjunto.itensLocais?.find(x=>x.id===id);
       const line=document.createElement("div");
       line.textContent=item.nome+" · "+fmt(item.custo)+" pt";
       panel.append(line);
@@ -247,6 +247,7 @@ function iniciar(host){
         if(previous)list[list.indexOf(previous)]=item;else list.push(item);
       }
       localStorage.setItem(chave,JSON.stringify(list));
+      window.dispatchEvent(new Event("equipamentos-alterados"));
       lista=list;open(item);say(remove?"Equipamento excluído.":"Equipamento salvo neste navegador.");
     }catch{say("Falha ao acessar o catálogo local. Confira o armazenamento do navegador.");}
   }
