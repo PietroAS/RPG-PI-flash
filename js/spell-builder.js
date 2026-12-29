@@ -1,3 +1,4 @@
+import { spells } from './data/spells.js';
 import { state } from './state.js';
 import { getAtributo as attr, atualMana, totalMana, totalPA, atualPA } from './calculations.js';
 import { atualizarTudo } from './ui.js';
@@ -55,7 +56,7 @@ ${select('spec','Especialização para mana',{'':'Nenhuma',forca:'Força',agilid
 <small>Após sofrer dano, supere o ataque com Mente + Inteligência ou Espírito + Sabedoria. Empate interrompe.</small><div class="grid">${number('attack','Ataque recebido')}${number('test','Total de INT ou SAB')}</div>
 <div class="row"><button id="check">Testar concentração</button><button id="cancel">Interromper</button></div></div>
 <small id="history"></small></section>
-<div class="row"><select id="load" aria-label="Minhas magias"></select><button id="new">Nova magia</button><button id="copy">Duplicar</button><button id="remove">Excluir</button></div>
+<div class="row"><select id="load" aria-label="Minhas magias e modelos"></select><button id="new">Nova magia</button><button id="copy">Duplicar</button><button id="remove">Excluir</button></div>
 <form>
 <section><div class="grid"><label>Nome<input id="name" maxlength="80" placeholder="Ex. Lança de Ar"></label>
 <label>Escola opcional<input id="school" maxlength="80"></label>
@@ -135,6 +136,10 @@ function refresh(){
 }
 function rebuild(id=''){
   $('load').replaceChildren(new Option('Nova magia',''),...list().map(x=>new Option((x.memory?'Memória · ':'Favorito · ')+x.data.name,x.id)));
+  const models=document.createElement('optgroup');
+  models.label='Modelos de magia';
+  for(const spell of spells) models.append(new Option(spell.name,'model:'+spell.id));
+  $('load').append(models);
   $('load').value=id;
   load();
 }
@@ -143,8 +148,14 @@ function load(){
   $('damage').checked=true;
   const x=selected();
   if(x) fields.forEach(e=>write(e,x.data[e.id]));
+  const template=spells.find(spell=>'model:'+spell.id===$('load').value);
+  if(template && !x){
+    const data={...draft(),damage:false,...template};
+    elements.forEach((name,i)=>{data['el'+i]=template.elements.includes(name)});
+    fields.forEach(e=>write(e,data[e.id]));
+  }
   $('remove').disabled=!x;
-  note('');refresh();
+  note(template?'Modelo editável. Salvar cria uma cópia na ficha.':'');refresh();
 }
 function sync(){
   config.forEach(e=>write(e,arc()[e.id]));
