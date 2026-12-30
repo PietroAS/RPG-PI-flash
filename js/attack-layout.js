@@ -1,5 +1,5 @@
-import { grupos } from "./data/ataques-especiais.js?v=lista1";
-import { especiais, combate, selecionar } from "./free-combat.js?v=mesa3";
+import { grupos } from "./data/ataques-especiais.js?v=mirado1";
+import { especiais, combate, selecionar } from "./free-combat.js?v=mirado1";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;
@@ -137,7 +137,7 @@ button:hover{border-color:var(--cobre)!important}
       const input=el(k), check=input.type==="checkbox", label=input.closest("label");
       const btn=document.createElement("button");
       btn.type="button";btn.className="pick";
-      const custo=({curto:"0 / −1",raridade:"−1 a −4",dano:"+1 / nível",alvos:"+1 / alvo",extras:"+1 / efeito",cansativo:"−1 / ação"})[k]||((c>0?"+":"")+c);
+      const custo=({mirado:"+2 a +4",curto:"0 / −1",raridade:"−1 a −4",dano:"+1 / nível",alvos:"+1 / alvo",extras:"+1 / efeito",cansativo:"−1 / ação"})[k]||((c>0?"+":"")+c);
       btn.innerHTML='<span>'+n+'</span><b class="'+(c>0?"mais":"menos")+'">'+custo+' PA</b>';
       d.append(btn);
       const card=document.createElement("article");
@@ -197,7 +197,7 @@ button:hover{border-color:var(--cobre)!important}
     el("valor").textContent=m.lento?"Turno inteiro":r.custo+" PA";
     el("dmg").textContent="Dano "+(r.golpes>1?r.golpes+" × ":"")+r.porGolpe.toLocaleString("pt-BR");
     el("alc").textContent="Alvos "+r.alvos+" · "+({curta:"Curta",media:"Média",longa:"Longa",muito_longa:"Muito longa"}[r.alcance]||"—");
-    el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=registros.get(k).n;return span;}));
+    el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=k==="mirado"&&r.mirado?r.mirado.nome+" · +"+r.mirado.dado+" no acerto":registros.get(k).n;return span;}));
     if(!keys().length){el("error").textContent="";el("save").disabled=true;}
     else if(!livre)el("save").disabled=false;
     if(livre&&el("necessarios").textContent==="Revise a combinação.")el("necessarios").textContent="";

@@ -1,8 +1,8 @@
 export const ataquesEspeciais = [
-  {id:"estocada-precisa", nome:"Estocada precisa", arma:"espada", modo:"penetrante", modificadores:{mirado:true}, descricao:"Procure uma brecha na defesa e ignore a armadura."},
+  {id:"estocada-precisa", nome:"Estocada precisa", arma:"espada", modo:"penetrante", modificadores:{mirado:2}, descricao:"Procure uma brecha na defesa e ignore a armadura."},
   {id:"laminas-gemeas", nome:"Lâminas gêmeas", arma:"adaga", modo:"normal", modificadores:{adicional:true,dificil:true}, descricao:"Faça dois golpes com a mesma adaga."},
   {id:"varredura", nome:"Varredura", arma:"machado", modo:"pesado", modificadores:{area:true,vulneravel:true}, descricao:"Ataque todos ao redor e fique exposto a contra-ataques."},
-  {id:"flecha-de-desarme", nome:"Flecha de desarme", arma:"arco-longo", modo:"normal", modificadores:{desarmar:true,mirado:true}, descricao:"Mire na arma empunhada pelo alvo."},
+  {id:"flecha-de-desarme", nome:"Flecha de desarme", arma:"arco-longo", modo:"normal", modificadores:{desarmar:true,mirado:2}, descricao:"Mire na arma empunhada pelo alvo."},
   {id:"desarme-rapido", nome:"Desarme rápido", arma:"espada", modo:"normal", modificadores:{rapido:true,desarmar:true}, descricao:"Sacrifique metade do dano para desarmar com menos PA."},
   {id:"rajada", nome:"Rajada", arma:"arco-curto", modo:"normal", modificadores:{multiplos:true}, descricao:"Dispare três vezes com metade do dano por disparo."},
   {"id":"agulha-de-aco","nome":"Agulha de aço","arma":"espada-boa","modo":"normal","modificadores":{"perfurante":true},"descricao":"Ignore 1 ponto de armadura com uma estocada."},
@@ -57,7 +57,7 @@ export const grupos = {
     ["crescente","Crescente",2,"Cada acerto consecutivo com a técnica soma 0,5 de dano, até +2."]
   ],
   "Precisão e técnica": [
-    ["mirado","Mirado",1,"Some 1d6 ao acerto."],
+    ["mirado","Mirado",2,"Some o dado ao acerto. Todos os níveis ocupam uma única vaga. Incompatível com Difícil."],
     ["preciso","Preciso",1,"Reduza em 2 a penalidade de ataques guiados."],
     ["cirurgico","Cirúrgico",3,"Escolha a parte atingida sem penalidade de região."],
     ["finta","Finta",2,"O alvo defende com desvantagem contra este golpe."],
@@ -137,12 +137,21 @@ export const grupos = {
 };
 export const opcoes = Object.values(grupos).flat();
 export const raridades = ["","Comum","Incomum","Raro","Muito raro"];
+export const niveisMirado=[
+  {nivel:1,nome:"Mirado I",dado:"1d4",pa:2},
+  {nivel:2,nome:"Mirado II",dado:"1d6",pa:3},
+  {nivel:3,nome:"Mirado III",dado:"1d8",pa:4}
+];
+// Antes dos níveis, mirado:true concedia 1d6.
+export const obterMirado=valor=>niveisMirado.find(x=>x.nivel===(valor===true?2:valor));
 const zonas=["curta","media","longa","muito_longa"];
 export function calcularGolpe(arma,modo,m){
   const base=modo==="pesado"?2:1;
   const {extras=[],dano=0,alvos=0,cansativo=0,raridade=0}=m;
   const zona=zonas.indexOf(arma.alcance);
   const erros=[];
+  const mirado=obterMirado(m.mirado);
+  if(m.mirado&&!mirado)erros.push("Escolha um nível de Mirado entre I e III.");
   if(![dano,alvos,cansativo,raridade].every(n=>Number.isSafeInteger(n)&&n>=0)||raridade>4)erros.push("Confira os valores numéricos.");
   const area=m.area||m.linha||m.cone;
   function limite(campos,erro){
@@ -155,6 +164,7 @@ export function calcularGolpe(arma,modo,m){
   limite("rapido lento","Golpe Rápido é incompatível com Lento.");
   limite("recargaCurta recargaLonga","Escolha apenas uma recarga.");
   limite("preparacao carregado","Escolha uma única preparação.");
+  limite("mirado dificil","Mirado e Difícil são incompatíveis. Desative um deles em Detalhes.");
   limite("preciso cirurgico","Cirúrgico já elimina a penalidade de região.");
   limite("investida investidaObrigatoria","A mesma investida não pode conceder desconto.");
   limite("empurrao puxao","Escolha Empurrão ou Puxão.");
@@ -169,7 +179,7 @@ export function calcularGolpe(arma,modo,m){
   const inicial=arma.ataques[modo];
   if(m.fraco&&inicial<=0.5)erros.push("Fraco não reduz o dano mínimo.");
   const ativos=opcoes.filter(([k])=>m[k]);
-  const positivos=dano+alvos+extras.length+ativos.reduce((s,[,,n])=>s+Math.max(0,n),0);
+  const positivos=dano+alvos+extras.length+ativos.reduce((s,[k,,n])=>s+(k==="mirado"?(mirado?.pa??0):Math.max(0,n)),0);
   if(!positivos)erros.push("Escolha pelo menos uma melhoria.");
   const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[,,n])=>s+Math.max(0,-n),0);
   const custo=Math.max(1,base+positivos-reducoes);
@@ -177,5 +187,5 @@ export function calcularGolpe(arma,modo,m){
   if((m.rapido||m.multiplos)&&inteiro<1)erros.push("É necessário pelo menos 1 de dano antes de dividir.");
   const porGolpe=m.rapido||m.multiplos?inteiro/2:inteiro;
   const quantidade=ativos.length+extras.length+[dano,alvos,cansativo,raridade,m.curto].filter(Boolean).length;
-  return {base,positivos,reducoes,custo,quantidade,porGolpe,golpes:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
+  return {mirado,base,positivos,reducoes,custo,quantidade,porGolpe,golpes:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
 }

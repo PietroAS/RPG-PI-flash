@@ -307,9 +307,13 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 
 #### Precisão e técnica
 
+**Mirado** ocupa uma única vaga de aprendizado. Antes de rolar o ataque, escolha um dos três níveis. O bônus vale apenas para o acerto. Nenhum nível pode ser usado junto com **Difícil** no mesmo golpe.
+
 | Modificador | PA | Efeito |
 |---|---|---|
-| Mirado | +1 | Some 1d6 ao acerto. |
+| Mirado I | +2 | Some 1d4 ao acerto. |
+| Mirado II | +3 | Some 1d6 ao acerto. |
+| Mirado III | +4 | Some 1d8 ao acerto. |
 | Preciso | +1 | Reduza em 2 a penalidade de ataques guiados. |
 | Cirúrgico | +3 | Escolha a parte atingida sem penalidade de região. |
 | Finta | +2 | O alvo defende com desvantagem contra este golpe. |

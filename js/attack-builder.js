@@ -1,9 +1,9 @@
-import { organizar, combina } from "./attack-layout.js?v=mesa3";
-import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=mesa3";
+import { organizar, combina } from "./attack-layout.js?v=mirado1";
+import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=mirado1";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe } from "./data/ataques-especiais.js?v=lista1";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=mirado1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key="pi-flash.ataques.v1";
@@ -11,6 +11,7 @@ const base=[{id:"desarmado",nome:"Desarmado",alcance:"curta",ataques:{normal:0.5
 const fmt=n=>n.toLocaleString("pt-BR");
 const sinal=n=>(n>0?"+":"")+n;
 const linhas=lista=>lista.map(([id,nome,n,ajuda])=>
+  id==="mirado" ? `<label>Nível de Mirado<select id="mirado">${niveisMirado.map(x=>`<option value="${x.nivel}">${x.nome} · +${x.dado} no acerto · +${x.pa} PA</option>`).join("")}</select></label>` :
   `<label class="check"><input type="checkbox" id="${id}"><span>${nome} (${sinal(n)} PA)<small>${ajuda}</small></span></label>`).join("");
 const checks=positivo=>Object.entries(grupos).filter(([,v])=>(v[0][2]>0)===positivo)
   .map(([grupo,v])=>`<details class="grupo"><summary>${grupo} <span></span></summary><div class="grid">${linhas(v)}</div></details>`).join("");
@@ -93,7 +94,16 @@ function iniciar(host,livre=false){
       <div id="msg" role="status"></div>
     </form>`;
   const el=id=>root.getElementById(id), form=root.querySelector("form");
-  const read=k=>livre && k===key ? structuredClone(combate().golpes) : JSON.parse(localStorage.getItem(k)||"[]");
+  const read=k=>{
+    const dados=livre && k===key ? structuredClone(combate().golpes) : JSON.parse(localStorage.getItem(k)||"[]");
+    if(k===key)for(const x of dados){
+      if(x.modificadores?.mirado!==true)continue;
+      x.modificadores.mirado=2;
+      const arma=x.armaLocal||base.find(i=>i.id===x.arma);
+      if(arma)x.pa=calcularGolpe(arma,x.modo,x.modificadores).custo;
+    }
+    return dados;
+  };
   let lista=[], armas=[], atual=null, dirty=false;
   const say=t=>el("msg").textContent=t;
   const selected=()=>lista.find(x=>x.id===el("mine").value);
@@ -117,6 +127,7 @@ function iniciar(host,livre=false){
     const m={};
     for(const k of nums)if(+el(k).value)m[k]=+el(k).value;
     for(const [k] of opcoes)if(el(k).checked)m[k]=true;
+    if(el("mirado").value)m.mirado=Number(el("mirado").value);
     if(el("curto").value)m.curto=el("curto").value;
     const extras=el("extras").value.split("\n").map(x=>x.trim()).filter(Boolean);
     if(extras.length)m.extras=extras;
@@ -145,7 +156,7 @@ function iniciar(host,livre=false){
     el("math").textContent=r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
     el("cost").textContent=(m.lento?"Turno inteiro":r.custo+" PA")+" · "+usados(m).length+" modificadores · 0 mana";
     el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
-    el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
+    el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
     if(livre)mostrar();
     if(modoLivre?.render(m,r))r.erros.push("Selecione os modificadores necessários.");
@@ -162,7 +173,8 @@ function iniciar(host,livre=false){
     el("descricao").value=x?.descricao||"";
     el("modo").value=x?.modo||"normal";
     for(const k of nums)el(k).value=m[k]||0;
-    for(const [k] of opcoes)el(k).checked=!!m[k];
+    for(const [k] of opcoes)if(k!=="mirado")el(k).checked=!!m[k];
+    el("mirado").value=obterMirado(m.mirado)?.nivel??1;
     el("curto").value=m.curto||"";
     el("extras").value=(m.extras||[]).join("\n");
     el("save").textContent=atual?"Salvar alterações":"Salvar golpe";
@@ -207,7 +219,7 @@ function iniciar(host,livre=false){
     const a=x.armaLocal||base.find(i=>i.id===x.arma);
     if(!a){btn.hidden=true;el("about").textContent="Arma indisponível.";return;}
     const r=calcularGolpe(a,x.modo,x.modificadores);
-    el("about").textContent=a.nome+" · "+x.modo+" · "+r.custo+" PA · Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe)+" · "+usados(x.modificadores).map(t=>t[1]).join(", ")+". "+x.descricao;
+    el("about").textContent=a.nome+" · "+x.modo+" · "+r.custo+" PA · Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe)+" · "+usados(x.modificadores).map(t=>t[0]==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":t[1]).join(", ")+". "+x.descricao;
     if(btn.hidden)return;
     const falta=!disponivel(x,combate().aprendidos);
     btn.disabled=falta||atualPA()<r.custo||!!r.erros.length;
@@ -257,7 +269,7 @@ function iniciar(host,livre=false){
         let id=old?.id||slug(nome);
         for(let n=2;!old && others.some(i=>i.id===id);n++)id=slug(nome)+"-"+n;
         const a=weapon();
-        x={id,nome,versao:3,descricao:el("descricao").value.trim(),vantagemId:"golpe-especial",requisitos:usados(mods()).map(([k])=>k),pa:r.custo,mana:0,arma:a.id,...(a.id.startsWith("local:")?{armaLocal:a}:{}),modo:el("modo").value,modificadores:mods()};
+        x={id,nome,versao:4,descricao:el("descricao").value.trim(),vantagemId:"golpe-especial",requisitos:usados(mods()).map(([k])=>k),pa:r.custo,mana:0,arma:a.id,...(a.id.startsWith("local:")?{armaLocal:a}:{}),modo:el("modo").value,modificadores:mods()};
         if(old)list[list.findIndex(i=>i.id===id)]=x;
         else list.push(x);
       }
