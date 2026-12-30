@@ -1,9 +1,9 @@
-import { organizar, combina } from "./attack-layout.js?v=lento2";
-import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento2";
+import { organizar, combina } from "./attack-layout.js?v=lento3";
+import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento3";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=lento2";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=lento3";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key="pi-flash.ataques.v1";
@@ -154,7 +154,7 @@ function iniciar(host,livre=false){
     el("weapon").textContent="Dano inicial de "+fmt(a.ataques[modo])+". O dano indicado é por acerto. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
     el("math").textContent=r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
-    el("cost").textContent=(r.custo+" PA"+(m.lento?" · turno inteiro":""))+" · "+usados(m).length+" modificadores · 0 mana";
+    el("cost").textContent=(r.custo+" PA"+(m.lento?" · todos os PA restantes":""))+" · "+usados(m).length+" modificadores · 0 mana";
     el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
@@ -248,7 +248,7 @@ function iniciar(host,livre=false){
   };
   function library(id){
     const select=el("mine");
-    select.replaceChildren(...lista.map(x=>new Option(x.nome+" · "+(x.pa+" PA"+(x.modificadores.lento?" · turno inteiro":"")),x.id)));
+    select.replaceChildren(...lista.map(x=>new Option(x.nome+" · "+(x.pa+" PA"+(x.modificadores.lento?" · todos os PA restantes":"")),x.id)));
     if(!lista.length)select.add(new Option("Nenhum ataque salvo",""));
     if(id)select.value=id;
     select.onchange();

@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { atualizarTudo } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=lento2";
+import { opcoes } from "./data/ataques-especiais.js?v=lento3";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -16,14 +16,20 @@ export const usados=m=>catalogo.filter(([k])=>k==="extras"?m.extras?.length:m[k]
 export const combate=()=>state.arc.combate??={pontos:0,aprendidos:[],golpes:[]};
 
 export const disponivel=(x,ids)=>usados(x.modificadores).every(([k])=>ids.includes(k));
-// Lento exige o turno completo, sem substituir o custo mínimo do golpe.
+// A ficha registra o gasto de PA, mas não o tipo da ação anterior.
+function precisaConfirmarMovimento(m){
+  return m.lento&&!m.estacionario&&totalPA()-atualPA()===1;
+}
 export function custoExecucao(r,m){
-  return m.lento?Math.max(r.custo,totalPA(),atualPA()):r.custo;
+  if(!m.lento)return r.custo;
+  const exigido=precisaConfirmarMovimento(m)?atualPA():Math.max(totalPA(),atualPA());
+  return Math.max(r.custo,exigido);
 }
 export function gastar(r,m){
   const pa=custoExecucao(r,m);
   if(r.erros.length)return false;
   if(!Number.isFinite(pa)||pa<=0||atualPA()<pa)return false;
+  if(precisaConfirmarMovimento(m)&&!confirm("O único PA gasto neste turno foi usado para se mover? O golpe Lento vai consumir todo o saldo ("+pa+" PA)."))return false;
   state.gasto.pa=Number(state.gasto.pa||0)+pa;
   atualizarTudo();
   return pa;
@@ -61,7 +67,7 @@ export function preparar(root,atualizar){
     const missing=active.filter(([k])=>!learned.includes(k));
     el("saldoPA").textContent="PA "+atualPA()+" / "+totalPA();
     const custo=custoExecucao(r,m);
-    const motivo=atualPA()<r.custo?"PA insuficientes. O golpe exige "+r.custo+" PA.":m.lento&&atualPA()<totalPA()?"Lento exige o turno inteiro disponível.":"";
+    const motivo=atualPA()<r.custo?"PA insuficientes. O golpe exige "+r.custo+" PA.":m.lento&&atualPA()<custo?(m.estacionario?"Estacionário exige que você permaneça parado. Use Lento no início do turno.":"Antes de Lento, só é permitido um movimento de 1 PA."):"";
     const erro=missing.length?"Selecione na lista — "+missing.map(x=>x[1]).join(", ")+".":r.erros.length?"Revise a combinação.":motivo;
     el("necessarios").textContent=erro;
     el("usarPA").textContent="Usar golpe · "+custo+" PA";

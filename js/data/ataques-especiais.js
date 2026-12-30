@@ -132,7 +132,7 @@ export const grupos = {
     ["rapido","Golpe Rápido",-1,"Faça um só ataque com metade do dano final."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
-    ["lento","Lento",-3,"Exige o turno inteiro disponível. Após o desconto, é preciso ter PA suficientes para o golpe. Ao usá-lo, gaste todos os PA do turno."]
+    ["lento","Lento",-3,"Antes do golpe, você pode gastar 1 PA para se mover, salvo com Estacionário. Nenhuma outra ação é permitida. Você precisa cobrir o custo final e gasta todos os PA restantes."]
   ]
 };
 export const opcoes = Object.values(grupos).flat();
