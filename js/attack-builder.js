@@ -1,7 +1,8 @@
-import { preparar, combate, usados } from "./free-combat.js";
+import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=lista1";
+import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe } from "./data/ataques-especiais.js?v=2";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe } from "./data/ataques-especiais.js?v=lista1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key="pi-flash.ataques.v1";
@@ -39,9 +40,10 @@ function iniciar(host,livre=false){
       pre{white-space:pre-wrap;max-height:15rem;overflow:auto;overflow-wrap:anywhere}
       [hidden]{display:none!important}
     </style>
-    <details><summary>Consultar golpes oficiais e usar como modelo</summary>
+    <details ${livre?"open":""}><summary>Golpes oficiais <span id="numOficiais"></span></summary>
       <label>Golpe especial<select id="model"></select></label><p id="about"></p>
-      <button id="use">Usar como modelo</button>
+      <button id="direto" hidden></button> <button id="use">Usar como modelo</button>
+      <small id="retorno" role="status"></small>
     </details>
     <details><summary>${livre?"Meus golpes":"Minhas criações"}</summary>
       <label>Ataques salvos<select id="mine"></select></label>
@@ -142,6 +144,7 @@ function iniciar(host,livre=false){
     el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
+    if(livre)mostrar();
     if(modoLivre?.render(m,r))r.erros.push("Aprenda os modificadores necessários.");
     return r;
   }
@@ -169,10 +172,43 @@ function iniciar(host,livre=false){
   }
   form.oninput=()=>{dirty=true;say("");preview();};
   const model=()=>modelos[el("model").selectedIndex];
-  for(const x of ataquesEspeciais)el("model").add(new Option(x.nome,x.id));
-  el("model").onchange=()=>{
-    const x=model(),a=base.find(i=>i.id===x.arma),r=calcularGolpe(a,x.modo,x.modificadores);
-    el("about").textContent=a.nome+" · "+r.custo+" PA · "+x.descricao;
+  let locais=[];
+  function filtrar(ids){
+    const prev=model(), select=el("model");
+    const oficiais=ataquesEspeciais.filter(x=>!livre||disponivel(x,ids));
+    el("numOficiais").textContent=livre?"· "+oficiais.length+" de "+ataquesEspeciais.length:"";
+    modelos=[...oficiais,...locais.filter(x=>disponivel(x,ids))];
+    select.replaceChildren(...modelos.map(x=>new Option(x.nome+(locais.includes(x)?" (construtor)":""),x.id)));
+    if(prev&&modelos.includes(prev))select.selectedIndex=modelos.indexOf(prev);
+    select.disabled=!modelos.length;
+    if(!modelos.length)select.add(new Option("Nenhum golpe disponível",""));
+    select.onchange();
+  }
+  function mostrar(){
+    const x=model(),btn=el("direto");
+    el("use").hidden=!x;
+    btn.hidden=!livre||!x||locais.includes(x);
+    if(!x){
+      el("about").textContent="Escolha um modificador positivo em Aprender modificadores. Experimente Mirado para liberar Estocada precisa.";
+      return;
+    }
+    const a=x.armaLocal||base.find(i=>i.id===x.arma);
+    if(!a){btn.hidden=true;el("about").textContent="Arma indisponível.";return;}
+    const r=calcularGolpe(a,x.modo,x.modificadores);
+    el("about").textContent=a.nome+" · "+x.modo+" · "+r.custo+" PA · Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe)+" · "+usados(x.modificadores).map(t=>t[1]).join(", ")+". "+x.descricao;
+    if(btn.hidden)return;
+    const falta=!disponivel(x,combate().aprendidos);
+    btn.disabled=falta||atualPA()<r.custo||!!r.erros.length;
+    btn.textContent=falta?"Confirme o aprendizado":atualPA()<r.custo?"PA insuficientes · "+r.custo+" PA":"Usar golpe · "+r.custo+" PA";
+  }
+  el("model").onchange=()=>{el("retorno").textContent="";mostrar();};
+  el("direto").onclick=()=>{
+    const x=model();
+    if(!x||!ataquesEspeciais.includes(x)||!disponivel(x,combate().aprendidos))return;
+    const r=calcularGolpe(base.find(i=>i.id===x.arma),x.modo,x.modificadores);
+    if(r.erros.length||!gastar(r.custo))return;
+    preview();mostrar();
+    el("retorno").textContent=x.nome+" · "+r.custo+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
   };
   el("use").onclick=()=>open(model(),true);
   el("edit").onclick=()=>open(selected());
@@ -230,15 +266,12 @@ function iniciar(host,livre=false){
   };
   const update=()=>{refresh();preview();};
   if(livre){
-    modoLivre=preparar(root,update);
+    modoLivre=preparar(root,update,filtrar);
     const dialog=host.closest("dialog");
     document.getElementById("abrirCombate").onclick=()=>{
       lista=read(key);library(el("mine").value);
-      let locais=[];
+      locais=[];
       try{locais=JSON.parse(localStorage.getItem(key)||"[]");}catch{}
-      modelos=[...ataquesEspeciais,...locais];
-      el("model").replaceChildren(...modelos.map(x=>new Option(x.nome+(locais.includes(x)?" (construtor)":""),x.id)));
-      el("model").onchange();
       modoLivre.sync();update();dialog.showModal();
     };
     document.addEventListener("arc-reload",()=>{
@@ -248,7 +281,7 @@ function iniciar(host,livre=false){
   window.addEventListener("equipamentos-alterados",update);
   window.addEventListener("storage",update);
   try{lista=read(key);}catch{say("Não foi possível ler os ataques locais.");}
-  library();el("model").onchange();update();
+  library();filtrar([]);update();
 }
 const host=document.getElementById("editorAtaques");
 if(host)iniciar(host);

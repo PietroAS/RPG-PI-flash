@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { atualizarTudo } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
-import { opcoes, grupos } from "./data/ataques-especiais.js?v=2";
+import { opcoes, grupos } from "./data/ataques-especiais.js?v=lista1";
 
 const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -15,7 +15,14 @@ const catalogo=[...opcoes,...especiais];
 export const usados=m=>catalogo.filter(([k])=>k==="extras"?m.extras?.length:m[k]);
 export const combate=()=>state.arc.combate??={pontos:0,aprendidos:[],golpes:[]};
 
-export function preparar(root,atualizar){
+export const disponivel=(x,ids)=>usados(x.modificadores).every(([k])=>ids.includes(k));
+export function gastar(pa){
+  if(!Number.isFinite(pa)||pa<=0||atualPA()<pa)return false;
+  state.gasto.pa=Number(state.gasto.pa||0)+pa;
+  atualizarTudo();
+  return true;
+}
+export function preparar(root,atualizar,filtrar){
   const el=id=>root.getElementById(id);
   const painel=document.createElement("section");
   painel.innerHTML=`
@@ -76,7 +83,7 @@ export function preparar(root,atualizar){
     el("confirmar").disabled=!valid||total>2*n;
     el("feedback").textContent=valid&&total>2*n?"Desmarque modificadores ou aumente o investimento.":"";
   }
-  painel.oninput=count;
+  painel.oninput=()=>{count();filtrar(picks());};
   function sync(){
     const c=combate();
     el("pontos").value=c.pontos;
@@ -84,7 +91,7 @@ export function preparar(root,atualizar){
     el("resumo").textContent=c.aprendidos.length+" de "+2*c.pontos+" · "+c.pontos+" pt";
     el("conhecidos").textContent=catalogo.filter(([k])=>c.aprendidos.includes(k)).map(x=>x[1]).join(" · ")||"Escolha seus modificadores acima para improvisar um golpe.";
     el("ensino").open=!c.aprendidos.length;
-    count();
+    count();filtrar(picks());
   }
   el("confirmar").onclick=()=>{
     count();if(el("confirmar").disabled)return;
@@ -112,8 +119,8 @@ export function preparar(root,atualizar){
     el("save").disabled=!!missing.length;
     el("usarPA").onclick=()=>{
       if(erro||!form.querySelector("#dano").checkValidity()||!el("alvos").checkValidity()||!el("cansativo").checkValidity()||atualPA()<custo)return;
-      state.gasto.pa=Number(state.gasto.pa||0)+custo;
-      atualizarTudo();atualizar();el("msg").textContent="Golpe usado. Restam "+atualPA()+" PA.";
+      if(!gastar(custo))return;
+      atualizar();el("msg").textContent="Golpe usado. Restam "+atualPA()+" PA.";
     };
     return missing.length;
   }
