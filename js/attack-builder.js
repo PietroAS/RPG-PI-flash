@@ -1,5 +1,5 @@
-import { organizar, combina } from "./attack-layout.js";
-import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=mesa2";
+import { organizar, combina } from "./attack-layout.js?v=mesa3";
+import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=mesa3";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
@@ -15,7 +15,7 @@ const linhas=lista=>lista.map(([id,nome,n,ajuda])=>
 const checks=positivo=>Object.entries(grupos).filter(([,v])=>(v[0][2]>0)===positivo)
   .map(([grupo,v])=>`<details class="grupo"><summary>${grupo} <span></span></summary><div class="grid">${linhas(v)}</div></details>`).join("");
 function iniciar(host,livre=false){
-  let layout, idsVisiveis=[], modoLivre, modelos=ataquesEspeciais;
+  let layout, modoLivre, modelos=ataquesEspeciais;
   const root=host.attachShadow({mode:"open"});
   root.innerHTML=`
     <style>
@@ -148,7 +148,7 @@ function iniciar(host,livre=false){
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
     if(livre)mostrar();
-    if(modoLivre?.render(m,r))r.erros.push("Aprenda os modificadores necessários.");
+    if(modoLivre?.render(m,r))r.erros.push("Selecione os modificadores necessários.");
     layout?.render(r,m);
     return r;
   }
@@ -182,14 +182,14 @@ function iniciar(host,livre=false){
   };
   const model=()=>modelos[el("model").selectedIndex];
   let locais=[];
-  function filtrar(ids){
-    idsVisiveis=ids;
+  function filtrar(){
+    const ids=livre?combate().aprendidos:[];
     const prev=model(), select=el("model");
     const match=x=>combina(layout?.keys()||[],usados(x.modificadores).map(t=>t[0]),el("filtro").value);
     const oficiais=ataquesEspeciais.filter(x=>(!livre||disponivel(x,ids))&&match(x));
     el("numOficiais").textContent=livre?"· "+oficiais.length+" de "+ataquesEspeciais.length:"";
     modelos=[...oficiais,...locais.filter(x=>disponivel(x,ids)&&match(x))];
-    el("quantos").textContent=oficiais.length+" de "+ataquesEspeciais.length+" golpes oficiais"+(livre?" · Conforme o aprendizado":"");
+    el("quantos").textContent=oficiais.length+" de "+ataquesEspeciais.length+" golpes oficiais"+(livre?" · Conforme a lista":"");
     select.replaceChildren(...modelos.map(x=>new Option(x.nome+(locais.includes(x)?" (construtor)":""),x.id)));
     if(prev&&modelos.includes(prev))select.selectedIndex=modelos.indexOf(prev);
     select.disabled=!modelos.length;
@@ -211,7 +211,7 @@ function iniciar(host,livre=false){
     if(btn.hidden)return;
     const falta=!disponivel(x,combate().aprendidos);
     btn.disabled=falta||atualPA()<r.custo||!!r.erros.length;
-    btn.textContent=falta?"Confirme o aprendizado":atualPA()<r.custo?"PA insuficientes · "+r.custo+" PA":"Usar golpe · "+r.custo+" PA";
+    btn.textContent=falta?"Selecione os modificadores":atualPA()<r.custo?"PA insuficientes · "+r.custo+" PA":"Usar golpe · "+r.custo+" PA";
   }
   el("model").onchange=()=>{el("retorno").textContent="";mostrar();};
   el("direto").onclick=()=>{
@@ -278,23 +278,25 @@ function iniciar(host,livre=false){
   };
   const update=()=>{refresh();preview();};
   if(livre){
-    modoLivre=preparar(root,update,filtrar);
+    modoLivre=preparar(root,update);
     const dialog=host.closest("dialog");
+    let primeiraAbertura=true;
     document.getElementById("abrirCombate").onclick=()=>{
+      if(primeiraAbertura){layout.reset({});primeiraAbertura=false;}
       lista=read(key);library(el("mine").value);
       locais=[];
       try{locais=JSON.parse(localStorage.getItem(key)||"[]");}catch{}
-      modoLivre.sync();update();dialog.showModal();
+      update();dialog.showModal();
     };
     document.addEventListener("arc-reload",()=>{
-      dirty=false;lista=read(key);library();open(null);modoLivre.sync();
+      dirty=false;lista=read(key);library();open(null);
     });
   }else host.closest("details").addEventListener("toggle",update);
   window.addEventListener("equipamentos-alterados",update);
   window.addEventListener("storage",update);
   try{lista=read(key);}catch{say("Não foi possível ler os ataques locais.");}
-  layout=organizar(root,livre,()=>{dirty=true;say("");preview();},()=>filtrar(idsVisiveis));
-  library();filtrar([]);update();
+  layout=organizar(root,livre,()=>{dirty=true;say("");preview();},filtrar);
+  library();layout.reset({});update();
 }
 const host=document.getElementById("editorAtaques");
 if(host)iniciar(host);

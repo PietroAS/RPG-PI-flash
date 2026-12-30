@@ -1,5 +1,5 @@
 import { grupos } from "./data/ataques-especiais.js?v=lista1";
-import { especiais, combate } from "./free-combat.js?v=mesa2";
+import { especiais, combate, selecionar } from "./free-combat.js?v=mesa3";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;
@@ -46,7 +46,7 @@ button:hover{border-color:var(--cobre)!important}
 #mesa #save,#mesa #usarPA,#mesa #direto{background:#873e20;color:#fff}
 #mesa #usarPA,#mesa #direto{background:#205f51}
 #mesa #error{color:var(--cobre);display:block}
-#mesa .setup{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.5rem}
+#mesa .setup{display:grid;grid-template-columns:minmax(0,1.35fr) auto minmax(0,1fr);gap:.6rem;margin:.5rem 0}
 #mesa #nomes{display:flex;flex-wrap:wrap;gap:4px}
 #mesa #nomes span{font-size:.85rem;border-radius:6px;border:1px solid var(--linha);padding:2px 7px}
 #mesa #resultados{padding-top:.6rem}
@@ -57,10 +57,12 @@ button:hover{border-color:var(--cobre)!important}
 #mesa #msg{font-weight:bold}
 #mesa #math,#mesa #necessarios{font-size:.83rem}
 #mesa #busca{margin-bottom:6px}
-#conhecidos{display:none}
-#aprenda small{display:none}
-#aprenda label{font-size:.9rem}
+#mesa #investimento{font-size:.9rem;color:var(--musgo);margin-bottom:.5rem}
+#mesa .setup label{margin:0;font-size:.9rem}
+#mesa #dmg{white-space:nowrap;align-self:end;padding:.5rem}
 @media(max-width:680px){
+#mesa .setup{grid-template-columns:minmax(0,1fr) auto}
+#mesa .setup label:last-child{grid-column:1/-1}
 #mesa .dupla{grid-template-columns:1fr;gap:8px}
 #mesa .painel{height:auto;max-height:42dvh;overscroll-behavior:auto;padding:10px}
 #mesa .painel:first-child{max-height:32dvh}
@@ -69,9 +71,9 @@ button:hover{border-color:var(--cobre)!important}
 #mesa .stats{gap:4px;font-size:.87rem}
 }
 </style>
-<div class="setup"></div>
 <div class="dupla">
   <section class="painel"><h3>Lista de Modificadores</h3>
+    <strong id="investimento" aria-live="polite"></strong>
     <input id="busca" type="search" placeholder="Buscar modificador" aria-label="Buscar modificador">
     <div id="grupos"></div><small id="vazio" class="aviso"></small>
   </section>
@@ -91,7 +93,8 @@ button:hover{border-color:var(--cobre)!important}
   </section>
 </div>
 <footer>
-  <div class="stats"><strong>Resumo</strong><b class="mais" id="valor"></b><b class="menos" id="dmg"></b><b id="alc"></b></div>
+  <div class="stats"><strong>Resumo</strong><b class="mais" id="valor"></b><b id="alc"></b></div>
+  <div class="setup"><b class="menos" id="dmg"></b></div>
   <div id="nomes"></div><div id="avisos"></div>
   <details id="anotacao"><summary>Descrição e regras do golpe</summary></details>
   <div class="row" id="acoes"></div>
@@ -104,7 +107,9 @@ button:hover{border-color:var(--cobre)!important}
     get("resultados").append(id==="model"?node.parentElement:node);
   }
   model.hidden=true;
-  for(const id of ["arma","modo"])painel.querySelector(".setup").append(el(id).parentElement);
+  const setup=painel.querySelector(".setup");
+  setup.prepend(el("arma").parentElement);
+  setup.append(el("modo").parentElement);
   const actions=get("acoes");
   el("nome").setAttribute("aria-label","Nome do golpe");
   el("nome").placeholder="Nome para salvar";
@@ -144,15 +149,25 @@ button:hover{border-color:var(--cobre)!important}
       cards.append(card);
       const row={k,n,btn,card,enabled,input,check,chosen:false};
       registros.set(k,row);
-      function toggle(on){
-        row.chosen=on;enabled.checked=true;
+      function configurar(on){
+        row.chosen=on;
         if(check)input.checked=on;
         else input.value=on?({curto:"desconto",extras:""}[k]??1):({curto:"",extras:""}[k]??0);
+      }
+      function toggle(on){
+        if(livre)selecionar(k,on);
+        if(!row.chosen||!on)configurar(on);
+        enabled.checked=true;
         if(on){cards.insertBefore(card,cards.firstChild);aba(false);}
         alterar();
         if(on&&!check)input.focus({preventScroll:true});
       }
-      btn.onclick=()=>toggle(!row.chosen);
+      row.configurar=configurar;
+      btn.onclick=()=>toggle(livre?!combate().aprendidos.includes(k):!row.chosen);
+      if(livre){
+        enabled.setAttribute("aria-label","Usar "+n+" neste golpe");
+        card.querySelector("button").title="Remover da lista de modificadores da ficha";
+      }
       card.querySelector("button").onclick=()=>toggle(false);
     }
   }
@@ -162,9 +177,12 @@ button:hover{border-color:var(--cobre)!important}
   const keys=()=>[...registros.values()].filter(x=>x.chosen&&x.enabled.checked).map(x=>x.k);
   function render(r,m){
     const filtro=normal(el("busca").value.trim()), c=livre?combate():null;
+    const ids=livre?c.aprendidos:[...registros.values()].filter(x=>x.chosen).map(x=>x.k);
+    const n=ids.length, pontos=Math.ceil(n/2);
+    el("investimento").textContent=n+(n===1?" selecionado":" selecionados")+" · "+pontos+(pontos===1?" ponto":" pontos");
     for(const x of registros.values()){
-      x.btn.hidden=(livre&&!c.aprendidos.includes(x.k)&&!x.chosen)||!normal(x.n).includes(filtro);
-      x.btn.setAttribute("aria-pressed",x.chosen);
+      x.btn.hidden=!normal(x.n).includes(filtro);
+      x.btn.setAttribute("aria-pressed",ids.includes(x.k));
       x.card.hidden=!x.chosen;
       for(const field of x.card.querySelectorAll("input,select,textarea"))if(field!==x.enabled)field.disabled=!x.enabled.checked||!x.chosen;
     }
@@ -174,7 +192,7 @@ button:hover{border-color:var(--cobre)!important}
       d.querySelector("span").textContent=n?"· "+n:"";
       if(filtro&&!d.hidden)d.open=true;
     }
-    el("vazio").textContent=blocos.every(d=>d.hidden)?(livre&&!c.aprendidos.length?"Abra Aprender modificadores e confirme suas escolhas.":"Nenhum resultado."):"";
+    el("vazio").textContent=blocos.every(d=>d.hidden)?"Nenhum resultado.":"";
     el("dica").hidden=[...registros.values()].some(x=>x.chosen);
     el("valor").textContent=m.lento?"Turno inteiro":r.custo+" PA";
     el("dmg").textContent="Dano "+(r.golpes>1?r.golpes+" × ":"")+r.porGolpe.toLocaleString("pt-BR");
@@ -189,7 +207,12 @@ button:hover{border-color:var(--cobre)!important}
   el("busca").oninput=()=>{if(!el("busca").value)blocos.forEach(d=>d.open=false);};
   el("busca").onkeydown=e=>{if(e.key==="Enter")e.preventDefault();};
   return {keys,render,reset(m){
-    for(const x of registros.values()){x.chosen=!!m[x.k];x.enabled.checked=true;}
+    const ids=livre?combate().aprendidos:[];
+    for(const x of registros.values()){
+      x.chosen=!!m[x.k];
+      x.enabled.checked=x.chosen;
+      if(!x.chosen&&ids.includes(x.k))x.configurar(true);
+    }
     aba(false);el("anotacao").open=false;
   },limpar(m){
     for(const x of registros.values())if(!x.chosen||!x.enabled.checked)delete m[x.k];
