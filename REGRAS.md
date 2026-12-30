@@ -416,7 +416,7 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 | Golpe Rápido | -1 | Faça um só ataque com metade do dano final. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
-| Lento | -2 | Exige o turno inteiro disponível. Se o custo final superar os PA disponíveis, o golpe não pode ser usado. Gaste todos os PA ao atacar. |
+| Lento | -3 | Exige o turno inteiro disponível. Se o custo final superar os PA disponíveis, o golpe não pode ser usado. Gaste todos os PA ao atacar. |
 | Curto | 0 ou −1 | Reduza o alcance em uma zona. Combine o desconto com o mestre. |
 
 Os jogadores e o mestre podem criar outros modificadores, se acharem válido.

@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { atualizarTudo } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=lento1";
+import { opcoes } from "./data/ataques-especiais.js?v=lento2";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],

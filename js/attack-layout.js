@@ -1,5 +1,5 @@
-import { grupos } from "./data/ataques-especiais.js?v=lento1";
-import { especiais, combate, selecionar } from "./free-combat.js?v=lento1";
+import { grupos } from "./data/ataques-especiais.js?v=lento2";
+import { especiais, combate, selecionar } from "./free-combat.js?v=lento2";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;

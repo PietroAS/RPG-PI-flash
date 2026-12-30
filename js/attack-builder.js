@@ -1,9 +1,9 @@
-import { organizar, combina } from "./attack-layout.js?v=lento1";
-import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento1";
+import { organizar, combina } from "./attack-layout.js?v=lento2";
+import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento2";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=lento1";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=lento2";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key="pi-flash.ataques.v1";
@@ -97,8 +97,8 @@ function iniciar(host,livre=false){
   const read=k=>{
     const dados=livre && k===key ? structuredClone(combate().golpes) : JSON.parse(localStorage.getItem(k)||"[]");
     if(k===key)for(const x of dados){
-      if(x.modificadores?.mirado!==true)continue;
-      x.modificadores.mirado=2;
+      if(x.modificadores?.mirado!==true&&!x.modificadores?.lento)continue;
+      if(x.modificadores.mirado===true)x.modificadores.mirado=2;
       const arma=x.armaLocal||base.find(i=>i.id===x.arma);
       if(arma)x.pa=calcularGolpe(arma,x.modo,x.modificadores).custo;
     }
