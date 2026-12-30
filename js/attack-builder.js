@@ -1,13 +1,15 @@
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, calcularGolpe } from "./data/ataques-especiais.js";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe } from "./data/ataques-especiais.js?v=2";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key="pi-flash.ataques.v1";
 const base=[{id:"desarmado",nome:"Desarmado",alcance:"curta",ataques:{normal:0.5,penetrante:0.5,pesado:1}},...itens.filter(i=>i.tipo==="arma")];
 const fmt=n=>n.toLocaleString("pt-BR");
 const sinal=n=>(n>0?"+":"")+n;
-const checks=positivo=>opcoes.filter(([,,n])=>(n>0)===positivo).map(([id,nome,n,ajuda])=>
+const linhas=lista=>lista.map(([id,nome,n,ajuda])=>
   `<label class="check"><input type="checkbox" id="${id}"><span>${nome} (${sinal(n)} PA)<small>${ajuda}</small></span></label>`).join("");
+const checks=positivo=>Object.entries(grupos).filter(([,v])=>(v[0][2]>0)===positivo)
+  .map(([grupo,v])=>`<details class="grupo"><summary>${grupo} <span></span></summary><div class="grid">${linhas(v)}</div></details>`).join("");
 function iniciar(host){
   const root=host.attachShadow({mode:"open"});
   root.innerHTML=`
@@ -15,6 +17,8 @@ function iniciar(host){
       :host{display:block;max-width:920px;margin:1rem auto;line-height:1.45}
       *{box-sizing:border-box;min-width:0}
       summary,button{cursor:pointer}
+      .grupo{grid-column:1/-1;margin:.12rem 0}
+      [hidden]{display:none!important}
       summary,label,strong{font-weight:bold}
       label,small{display:block;margin:.35rem 0}
       small{font-weight:normal}
@@ -54,18 +58,27 @@ function iniciar(host){
       </div>
       <small id="weapon"></small>
       <fieldset><legend>Melhorias</legend><div class="grid">
-        <label>Dano extra (+1 PA por ponto)<input id="dano" type="number" min="0" value="0"></label>
+        <label>Potência (+1 PA por ponto)<input id="dano" type="number" min="0" value="0"></label>
         <label>Alvos adicionais (+1 PA por alvo)<input id="alvos" type="number" min="0" value="0"></label>
         ${checks(true)}
       </div>
-      <label>Efeitos extras (+1 PA por efeito)<textarea id="extras" rows="2" placeholder="Desarmar o alvo"></textarea></label>
+      <label id="specRow" hidden>Especialização afetada<select id="especializacao">
+        <option value="">Escolha uma especialização</option>
+        ${["Força","Agilidade","Destreza","Resistências","Vitalidade","Sabedoria","Inteligência","Carisma","Percepção"].map(n=>'<option value="'+slug(n)+'">'+n+'</option>').join("")}
+      </select></label>
+      <label>Efeitos extras (+1 PA por efeito)<textarea id="extras" rows="2" placeholder="Efeito combinado com o mestre"></textarea></label>
       <small>Escreva um efeito por linha. Combine os detalhes com o mestre.</small></fieldset>
       <details id="limits"><summary>Limitações e descontos <span id="discount"></span></summary>
         <div class="grid">${checks(false)}
+          <label id="envRow" hidden>Condição do terreno<input id="ambiente" placeholder="Ex. Solo encharcado"></label>
+          <label>Requer item extra<select id="raridade"><option value="0">Não exige item</option>
+          ${raridades.slice(1).map((n,i)=>'<option value="'+(i+1)+'">'+n+' (−'+(i+1)+' PA)</option>').join("")}</select></label>
+          <label id="itemRow" hidden>Item necessário<input id="itemExtra" placeholder="Ex. Poção, pedra ou granada"></label>
           <label>Curto<select id="curto"><option value="">Manter alcance</option><option value="sem">Uma zona a menos (0 PA)</option><option value="desconto">Uma zona a menos (−1 PA)</option></select><small>Combine o desconto com o mestre.</small></label>
           <label>Cansativo<input type="number" min="0" value="0" id="cansativo"><small>Quantos PA você perde no próximo turno? Cada PA perdido reduz o custo em 1.</small></label>
         </div>
       </details>
+      <p id="legacy" hidden></p>
       <section class="box" aria-live="polite">
         <strong id="cost"></strong><small id="math"></small><p id="damage"></p><div id="rules"></div><strong id="error"></strong>
       </section>
@@ -101,17 +114,30 @@ function iniciar(host){
     if(el("curto").value)m.curto=el("curto").value;
     const extras=el("extras").value.split("\n").map(x=>x.trim()).filter(Boolean);
     if(extras.length)m.extras=extras;
+    if(m.terreno)m.ambiente=el("ambiente").value.trim();
+    if(m.debilitar)m.especializacao=el("especializacao").value;
+    if(+el("raridade").value){
+      m.raridade=+el("raridade").value;
+      m.itemExtra=el("itemExtra").value.trim();
+    }
     return m;
   }
   function preview(){
     const a=weapon(), modo=el("modo").value, m=mods();
     const r=calcularGolpe(a,modo,m);
-    el("weapon").textContent="Dano inicial de "+fmt(a.ataques[modo])+". Efeitos especiais da arma são aplicados à parte.";
+    el("envRow").hidden=!m.terreno;
+    el("itemRow").hidden=!m.raridade;
+    el("specRow").hidden=!m.debilitar;
+    for(const group of root.querySelectorAll(".grupo")){
+      const count=group.querySelectorAll("input:checked").length;
+      group.querySelector("summary span").textContent=count?"("+count+")":"";
+    }
+    el("weapon").textContent="Dano inicial de "+fmt(a.ataques[modo])+". O dano indicado é por acerto. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
     el("math").textContent=r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
     el("cost").textContent=(m.lento?"Turno inteiro":r.custo+" PA")+" · "+r.custo+" pt para aprender · 0 mana";
-    el("damage").textContent=r.erros.length?"":(m.rapido?"Até 2 golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
-    el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",...(m.extras||[])].filter(Boolean).join(" ");
+    el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
+    el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
     return r;
   }
@@ -129,6 +155,11 @@ function iniciar(host){
     el("curto").value=m.curto||"";
     el("extras").value=(m.extras||[]).join("\n");
     el("save").textContent=atual?"Salvar alterações":"Salvar ataque";
+    for(const k of ["ambiente","especializacao","itemExtra","raridade"])el(k).value=m[k]||(k==="raridade"?"0":"");
+    for(const g of root.querySelectorAll(".grupo"))g.open=!!g.querySelector("input:checked");
+    const aviso=el("legacy");
+    aviso.hidden=!(x?.pa && !x.versao && (m.rapido||m.area||m.suicida));
+    aviso.textContent="Golpe antigo. Golpe Rápido agora dá um ataque pela metade (−1 PA), Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
     el("limits").open=preview().reducoes>0||!!m.curto;
     say("");el("nome").focus();
   }
@@ -174,7 +205,7 @@ function iniciar(host){
         let id=old?.id||slug(nome);
         for(let n=2;!old && others.some(i=>i.id===id);n++)id=slug(nome)+"-"+n;
         const a=weapon();
-        x={id,nome,descricao:el("descricao").value.trim(),vantagemId:"golpe-especial",custo:r.custo,pa:r.custo,mana:0,arma:a.id,...(a.id.startsWith("local:")?{armaLocal:a}:{}),modo:el("modo").value,modificadores:mods()};
+        x={id,nome,versao:2,descricao:el("descricao").value.trim(),vantagemId:"golpe-especial",custo:r.custo,pa:r.custo,mana:0,arma:a.id,...(a.id.startsWith("local:")?{armaLocal:a}:{}),modo:el("modo").value,modificadores:mods()};
         if(old)list[list.findIndex(i=>i.id===id)]=x;
         else list.push(x);
       }

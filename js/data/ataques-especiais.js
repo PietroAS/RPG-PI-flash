@@ -1,39 +1,141 @@
 export const ataquesEspeciais = [
   {id:"estocada-precisa", nome:"Estocada precisa", arma:"espada", modo:"penetrante", modificadores:{mirado:true}, descricao:"Procure uma brecha na defesa e ignore a armadura."},
-  {id:"laminas-gemeas", nome:"Lâminas gêmeas", arma:"adaga", modo:"normal", modificadores:{rapido:true,dano:1,dificil:true}, descricao:"Faça dois golpes rápidos com a mesma adaga."},
-  {id:"varredura", nome:"Varredura", arma:"machado", modo:"pesado", modificadores:{area:true,vulneravel:true}, descricao:"Ataque todos na zona e fique exposto a contra-ataques."},
-  {id:"flecha-de-desarme", nome:"Flecha de desarme", arma:"arco-longo", modo:"normal", modificadores:{extras:["Desarmar o alvo atingido"],mirado:true}, descricao:"Mire na arma empunhada pelo alvo."}
+  {id:"laminas-gemeas", nome:"Lâminas gêmeas", arma:"adaga", modo:"normal", modificadores:{adicional:true,dificil:true}, descricao:"Faça dois golpes com a mesma adaga."},
+  {id:"varredura", nome:"Varredura", arma:"machado", modo:"pesado", modificadores:{area:true,vulneravel:true}, descricao:"Ataque todos ao redor e fique exposto a contra-ataques."},
+  {id:"flecha-de-desarme", nome:"Flecha de desarme", arma:"arco-longo", modo:"normal", modificadores:{desarmar:true,mirado:true}, descricao:"Mire na arma empunhada pelo alvo."},
+  {id:"desarme-rapido", nome:"Desarme rápido", arma:"espada", modo:"normal", modificadores:{rapido:true,desarmar:true}, descricao:"Sacrifique metade do dano para desarmar com menos PA."},
+  {id:"rajada", nome:"Rajada", arma:"arco-curto", modo:"normal", modificadores:{multiplos:true}, descricao:"Dispare três vezes com metade do dano por disparo."}
 ];
 
-export const opcoes = [
-  ["rapido","Golpe rápido",1,"Até dois golpes pela metade do dano cada."],
-  ["mirado","Mirado",1,"Some 1d6 ao teste de acerto."],
-  ["area","Ataque em área",1,"Atinge todos na zona de ataque."],
-  ["estendido","Alcance estendido",1,"Aumenta o alcance em uma zona."],
-  ["fraco","Fraco",-1,"Reduz o dano em 1."],
-  ["dificil","Difícil",-1,"Subtraia 1 do teste de acerto."],
-  ["lento","Lento",-2,"Consome todas as ações do turno."],
-  ["vulneravel","Vulnerável",-1,"Deixa você exposto a contra-ataques."],
-  ["dolorido","Dolorido",-1,"Se errar, sofra metade do dano."],
-  ["suicida","Suicida",-2,"Você recebe o mesmo dano que o alvo."]
-];
+export const grupos = {
+  "Dano e ofensividade": [
+    ["perfurante","Perfurante",1,"Ignore 1 AR."],
+    ["destruidor","Destruidor",1,"Dobre o dano à durabilidade da armadura."],
+    ["sangramento","Sangramento",1,"Cause 0,5 de dano por turno durante 2 turnos."],
+    ["execucao","Execução",2,"Dobre o dano se a parte atingida estiver abaixo de 25% dos PV máximos."],
+    ["impacto","Impacto",2,"Transfira metade do dano absorvido pela armadura para os PV."],
+    ["crescente","Crescente",2,"Cada acerto consecutivo com a técnica soma 0,5 de dano, até +2."]
+  ],
+  "Precisão e técnica": [
+    ["mirado","Mirado",1,"Some 1d6 ao acerto."],
+    ["preciso","Preciso",1,"Reduza em 2 a penalidade de ataques guiados."],
+    ["cirurgico","Cirúrgico",3,"Escolha a parte atingida sem penalidade de região."],
+    ["finta","Finta",2,"O alvo defende com desvantagem contra este golpe."],
+    ["indefensavel","Indefensável",1,"O alvo não pode usar escudo contra o golpe."],
+    ["inesquivavel","Inesquivável",2,"O alvo não pode esquivar deste golpe."],
+    ["ricochete","Ricochete",1,"Após o primeiro acerto, atinja um segundo alvo com metade do dano."]
+  ],
+  "Movimento e posicionamento": [
+    ["investida","Investida",1,"Avance uma zona em direção ao alvo antes de atacar."],
+    ["recuo","Recuo",1,"Afaste-se uma zona após atacar."],
+    ["empurrao","Empurrão",1,"Empurre o alvo uma zona ao acertar."],
+    ["puxao","Puxão",1,"Aproxime o alvo uma zona."],
+    ["transposicao","Transposição",1,"Troque de posição com o alvo atingido."],
+    ["acrobatico","Acrobático",1,"Atravesse a posição do inimigo e termine atrás dele."],
+    ["estendido","Alcance estendido",1,"Aumente o alcance em uma zona."]
+  ],
+  "Controle": [
+    ["derrubar","Derrubar",1,"Deixe o adversário caído."],
+    ["desarmar","Desarmar",2,"O alvo solta um equipamento empunhado."],
+    ["imobilizar","Imobilizar",2,"Impeça o deslocamento por 1 turno."],
+    ["atordoar","Atordoar",2,"O alvo perde 1 PA no próximo turno."],
+    ["interromper","Interromper",1,"Interrompa uma ação em andamento, inclusive canalização."],
+    ["desorientar","Desorientar",1,"O alvo sofre −2 no próximo teste de ataque."],
+    ["debilitar","Debilitar",2,"Reduza uma especialização do alvo em 1 por um turno."]
+  ],
+  "Defesa e reação": [
+    ["defensivo","Defensivo",1,"Receba +1 na defesa até seu próximo turno."],
+    ["contra","Contra-ataque",1,"Reaja após uma defesa bem-sucedida."],
+    ["retaliacao","Retaliação",1,"Reaja após sofrer dano."],
+    ["interceptacao","Interceptação",1,"Reaja ao ataque de um inimigo contra um aliado próximo."],
+    ["aparar","Aparar",1,"Bloqueie um ataque com sua arma durante a técnica."],
+    ["guarda","Guarda",1,"Conceda +1 de defesa a um aliado próximo até seu próximo turno."]
+  ],
+  "Múltiplos ataques e área": [
+    ["multiplos","Golpes Múltiplos",1,"Realize três ataques com metade do dano cada."],
+    ["adicional","Golpe adicional",2,"Realize um ataque adicional com dano integral."],
+    ["area","Varredura",2,"Atinge todos ao redor do atacante, inclusive aliados."],
+    ["linha","Linha",2,"Atinge todos em linha reta dentro do alcance."],
+    ["cone","Cone",2,"Atinge todos em uma área frontal."],
+    ["seletivo","Seletivo",1,"Exclua aliados do ataque em área."]
+  ],
+  "Preparação e recuperação": [
+    ["preparacao","Preparação",-1,"Gaste uma ação anterior preparando o golpe."],
+    ["carregado","Carregado",-2,"Dedique um turno anterior inteiro à preparação."],
+    ["recargaCurta","Recarga curta",-1,"Aguarde 1 turno completo antes de repetir a técnica."],
+    ["recargaLonga","Recarga longa",-2,"Aguarde 3 turnos completos antes de repetir a técnica."],
+    ["exaustivo","Exaustivo",-2,"Você não pode atacar no próximo turno."]
+  ],
+  "Condições de utilização": [
+    ["emboscada","Emboscada",-2,"O alvo precisa desconhecer sua presença."],
+    ["costas","Pelas costas",-1,"Ataque por trás do alvo."],
+    ["finalizador","Finalizador",-1,"A parte visada precisa estar abaixo de 50% dos PV."],
+    ["sequencial","Sequencial",-1,"Acerte outro ataque antes deste no mesmo turno."],
+    ["desesperado","Desesperado",-2,"Só use quando estiver gravemente ferido."],
+    ["estacionario","Estacionário",-1,"Não se mova durante o turno."],
+    ["investidaObrigatoria","Investida obrigatória",-1,"Avance pelo menos uma zona antes de atacar."],
+    ["terreno","Terreno específico",-1,"Exija uma condição ambiental relevante."],
+    ["armaEspecifica","Arma específica",-1,"Restrinja a técnica a um tipo específico de arma."]
+  ],
+  "Riscos e sacrifícios": [
+    ["vulneravel","Vulnerável",-1,"Fique exposto a contra-ataques."],
+    ["guardaAberta","Guarda aberta",-1,"Defenda com desvantagem até seu próximo turno."],
+    ["desequilibrio","Desequilíbrio",-1,"Caia se errar."],
+    ["comprometido","Comprometido",-1,"Não esquive até seu próximo turno."],
+    ["autolesao","Autolesão",-1,"Sacrifique 1 PV para executar a técnica."],
+    ["dolorido","Dolorido",-1,"Se errar, sofra metade do dano."],
+    ["suicida","Suicida",-4,"Receba o mesmo dano causado ao alvo."],
+    ["soltar","Desarmamento próprio",-1,"Solte a arma usada depois do ataque."],
+    ["destrutivo","Destrutivo",-1,"Danifique sua arma ao atacar."]
+  ],
+  "Velocidade e outras limitações": [
+    ["rapido","Golpe Rápido",-1,"Faça um só ataque com metade do dano final."],
+    ["fraco","Fraco",-1,"Reduza o dano em 1."],
+    ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
+    ["lento","Lento",-2,"Consuma todas as ações do turno."]
+  ]
+};
+export const opcoes = Object.values(grupos).flat();
+export const raridades = ["","Comum","Incomum","Raro","Muito raro"];
 const zonas=["curta","media","longa","muito_longa"];
 export function calcularGolpe(arma,modo,m){
   const base=modo==="pesado"?2:1;
-  const extras=m.extras||[], dano=m.dano||0, alvos=m.alvos||0, cansativo=m.cansativo||0;
+  const {extras=[],dano=0,alvos=0,cansativo=0,raridade=0}=m;
   const zona=zonas.indexOf(arma.alcance);
   const erros=[];
-  if(![dano,alvos,cansativo].every(n=>Number.isSafeInteger(n)&&n>=0))erros.push("Use quantidades inteiras e positivas ou zero.");
-  if(m.area && alvos)erros.push("Escolha área ou alvos adicionais.");
-  if(m.estendido && m.curto)erros.push("Escolha apenas uma alteração de alcance.");
-  if(m.estendido && zona===3 || m.curto && zona===0)erros.push("A arma já está no limite desse alcance.");
-  if(dano && m.fraco)erros.push("Retire Fraco ou Dano extra para evitar compensação.");
-  if(m.fraco && arma.ataques[modo]<=0.5)erros.push("Fraco não reduz um golpe que já causa o dano mínimo.");
-  const positivos=dano+alvos+extras.length+opcoes.filter(([k,,n])=>m[k]&&n>0).length;
-  if(!positivos)erros.push("Escolha pelo menos uma melhoria para o golpe.");
-  const reducoes=cansativo+(m.curto==="desconto"?1:0)+opcoes.reduce((s,[k,,n])=>s+(m[k]&&n<0?-n:0),0);
+  if(![dano,alvos,cansativo,raridade].every(n=>Number.isSafeInteger(n)&&n>=0)||raridade>4)erros.push("Confira os valores numéricos.");
+  const area=m.area||m.linha||m.cone;
+  function limite(campos,erro){
+    if(campos.split(" ").filter(k=>m[k]).length>1)erros.push(erro);
+  }
+  limite("area linha cone alvos","Escolha uma única forma de atingir vários alvos.");
+  limite("estendido curto","Escolha apenas uma alteração de alcance.");
+  limite("dano fraco","Escolha Potência ou Fraco.");
+  limite("rapido multiplos adicional","Escolha Golpe Rápido, Golpes Múltiplos ou Golpe adicional.");
+  limite("rapido lento","Golpe Rápido é incompatível com Lento.");
+  limite("recargaCurta recargaLonga","Escolha apenas uma recarga.");
+  limite("preparacao carregado","Escolha uma única preparação.");
+  limite("preciso cirurgico","Cirúrgico já elimina a penalidade de região.");
+  limite("investida investidaObrigatoria","A mesma investida não pode conceder desconto.");
+  limite("empurrao puxao","Escolha Empurrão ou Puxão.");
+  if(m.estacionario&&(m.investida||m.investidaObrigatoria||m.acrobatico||m.recuo||m.transposicao))erros.push("Estacionário impede o deslocamento.");
+  if(m.seletivo&&!area)erros.push("Seletivo requer Varredura, Linha ou Cone.");
+  if(m.estendido&&zona===3||m.curto&&zona===0)erros.push("A arma já está no limite desse alcance.");
+  if(m.perfurante&&modo==="penetrante")erros.push("O golpe penetrante já ignora a armadura.");
+  if(arma.id==="desarmado"&&(m.armaEspecifica||m.soltar||m.destrutivo||m.aparar))erros.push("Essa combinação exige uma arma.");
+  if(raridade&&!m.itemExtra?.trim())erros.push("Informe o item extra exigido.");
+  if(m.terreno&&!m.ambiente?.trim())erros.push("Descreva o terreno exigido.");
+  if(m.debilitar&&!m.especializacao)erros.push("Selecione a especialização afetada.");
+  const inicial=arma.ataques[modo];
+  if(m.fraco&&inicial<=0.5)erros.push("Fraco não reduz o dano mínimo.");
+  const ativos=opcoes.filter(([k])=>m[k]);
+  const positivos=dano+alvos+extras.length+ativos.reduce((s,[,,n])=>s+Math.max(0,n),0);
+  if(!positivos)erros.push("Escolha pelo menos uma melhoria.");
+  const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[,,n])=>s+Math.max(0,-n),0);
   const custo=Math.max(1,base+positivos-reducoes);
-  const porGolpe=Math.max(0.5,(arma.ataques[modo]+dano-(m.fraco?1:0))/(m.rapido?2:1));
-  if(m.rapido && porGolpe*2>arma.ataques[modo]+dano-(m.fraco?1:0))erros.push("Golpe rápido exige dano suficiente para dividir em dois golpes de pelo menos 0,5.");
-  return {base,positivos,reducoes,custo,porGolpe,golpes:m.rapido?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:m.area?"todos":alvos+1,erros};
+  const inteiro=Math.max(0.5,inicial+dano-(m.fraco?1:0));
+  if((m.rapido||m.multiplos)&&inteiro<1)erros.push("É necessário pelo menos 1 de dano antes de dividir.");
+  const porGolpe=m.rapido||m.multiplos?inteiro/2:inteiro;
+  const quantidade=ativos.length+extras.length+[dano,alvos,cansativo,raridade,m.curto].filter(Boolean).length;
+  return {base,positivos,reducoes,custo,quantidade,porGolpe,golpes:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
 }

@@ -286,26 +286,131 @@ São ataques especiais com modificadores extras e custos diferenciados, para dei
 
 > Seu custo de pontos é igual ao custo de PA final.
 
-**Modificadores positivos:**
+O construtor começa com 1 PA para ataques normais e penetrantes ou 2 PA para pesados. Some as melhorias e subtraia os descontos, com mínimo de 1 PA. Lento ocupa o turno inteiro. Escolha ao menos uma melhoria. Só aplique descontos que imponham uma limitação real.
 
-- Dano extra: +1 → (+1)
-- Golpe rápido: causa metade do dano, mas pode ser usado 2 vezes → (+1)
-- Mirado: adiciona um d6 à chance de acerto → (+1)
-- Alvos múltiplos → (+1 por alvo)
-- Ataque em área: acerta todos os alvos na zona de ataque → (+1)
-- Alcance estendido: adiciona uma zona à categoria da arma → (+1)
-- Efeito extra: controle, desarme ou utilidade → (+1 para cada efeito extra)
+Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificadores fixos e antes de aplicar a armadura. Cada golpe precisa causar pelo menos 0,5 antes da proteção. Aplique a proteção separadamente por acerto, salvo quando o golpe a ignora. Escolha apenas uma opção entre Golpe Rápido, Golpes Múltiplos e Golpe adicional.
 
-**Para reduzir os custos de PA, pode-se adicionar efeitos negativos ao ataque:**
+#### Dano e ofensividade
 
-- Fraco: -1 de dano → (-1)
-- Difícil: -1 de chance de acerto → (-1)
-- Lento: demora um turno inteiro (consome todas as ações para performar) → (-2)
-- Vulnerável: deixa o usuário vulnerável a contra-ataques → (-1)
-- Curto: reduz o alcance do ataque → (-0/-1)
-- Cansativo: reduz a quantidade de ações no próximo turno → (-1 por cada)
-- Dolorido: recebe metade do dano se errar → (-1)
-- Suicida: recebe o mesmo dano que o alvo → (-2)
+| Modificador | PA | Efeito |
+|---|---|---|
+| Potência | +1 por ponto | Some dano ao ataque antes de dividir. |
+| Perfurante | +1 | Ignore 1 AR. |
+| Destruidor | +1 | Dobre o dano à durabilidade da armadura. |
+| Sangramento | +1 | Cause 0,5 de dano por turno durante 2 turnos. |
+| Execução | +2 | Dobre o dano se a parte atingida estiver abaixo de 25% dos PV máximos. |
+| Impacto | +2 | Transfira metade do dano absorvido pela armadura para os PV. |
+| Crescente | +2 | Cada acerto consecutivo com a técnica soma 0,5 de dano, até +2. |
+
+#### Precisão e técnica
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Mirado | +1 | Some 1d6 ao acerto. |
+| Preciso | +1 | Reduza em 2 a penalidade de ataques guiados. |
+| Cirúrgico | +3 | Escolha a parte atingida sem penalidade de região. |
+| Finta | +2 | O alvo defende com desvantagem contra este golpe. |
+| Indefensável | +1 | O alvo não pode usar escudo contra o golpe. |
+| Inesquivável | +2 | O alvo não pode esquivar deste golpe. |
+| Ricochete | +1 | Após o primeiro acerto, atinja um segundo alvo com metade do dano. |
+
+#### Movimento e posicionamento
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Investida | +1 | Avance uma zona em direção ao alvo antes de atacar. |
+| Recuo | +1 | Afaste-se uma zona após atacar. |
+| Empurrão | +1 | Empurre o alvo uma zona ao acertar. |
+| Puxão | +1 | Aproxime o alvo uma zona. |
+| Transposição | +1 | Troque de posição com o alvo atingido. |
+| Acrobático | +1 | Atravesse a posição do inimigo e termine atrás dele. |
+| Alcance estendido | +1 | Aumente o alcance em uma zona. |
+
+#### Controle
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Derrubar | +1 | Deixe o adversário caído. |
+| Desarmar | +2 | O alvo solta um equipamento empunhado. |
+| Imobilizar | +2 | Impeça o deslocamento por 1 turno. |
+| Atordoar | +2 | O alvo perde 1 PA no próximo turno. |
+| Interromper | +1 | Interrompa uma ação em andamento, inclusive canalização. |
+| Desorientar | +1 | O alvo sofre −2 no próximo teste de ataque. |
+| Debilitar | +2 | Reduza uma especialização do alvo em 1 por um turno. |
+| Efeito extra | +1 por efeito | Combine um efeito próprio com o mestre. |
+
+#### Defesa e reação
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Defensivo | +1 | Receba +1 na defesa até seu próximo turno. |
+| Contra-ataque | +1 | Reaja após uma defesa bem-sucedida. |
+| Retaliação | +1 | Reaja após sofrer dano. |
+| Interceptação | +1 | Reaja ao ataque de um inimigo contra um aliado próximo. |
+| Aparar | +1 | Bloqueie um ataque com sua arma durante a técnica. |
+| Guarda | +1 | Conceda +1 de defesa a um aliado próximo até seu próximo turno. |
+
+#### Múltiplos ataques e área
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Golpes Múltiplos | +1 | Realize três ataques com metade do dano cada. |
+| Golpe adicional | +2 | Realize um ataque adicional com dano integral. |
+| Varredura | +2 | Atinge todos ao redor do atacante, inclusive aliados. |
+| Linha | +2 | Atinge todos em linha reta dentro do alcance. |
+| Cone | +2 | Atinge todos em uma área frontal. |
+| Seletivo | +1 | Exclua aliados do ataque em área. |
+| Alvos múltiplos | +1 por alvo adicional | Escolha alvos adicionais. |
+
+#### Preparação e recuperação
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Preparação | -1 | Gaste uma ação anterior preparando o golpe. |
+| Carregado | -2 | Dedique um turno anterior inteiro à preparação. |
+| Recarga curta | -1 | Aguarde 1 turno completo antes de repetir a técnica. |
+| Recarga longa | -2 | Aguarde 3 turnos completos antes de repetir a técnica. |
+| Exaustivo | -2 | Você não pode atacar no próximo turno. |
+| Cansativo | −1 por PA perdido | Perca ações no próximo turno. |
+| Requer item extra | −1 a −4 | Indique o item necessário. Comum dá −1, incomum −2, raro −3 e muito raro −4. |
+
+#### Condições de utilização
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Emboscada | -2 | O alvo precisa desconhecer sua presença. |
+| Pelas costas | -1 | Ataque por trás do alvo. |
+| Finalizador | -1 | A parte visada precisa estar abaixo de 50% dos PV. |
+| Sequencial | -1 | Acerte outro ataque antes deste no mesmo turno. |
+| Desesperado | -2 | Só use quando estiver gravemente ferido. |
+| Estacionário | -1 | Não se mova durante o turno. |
+| Investida obrigatória | -1 | Avance pelo menos uma zona antes de atacar. |
+| Terreno específico | -1 | Exija uma condição ambiental relevante. |
+| Arma específica | -1 | Restrinja a técnica a um tipo específico de arma. |
+
+#### Riscos e sacrifícios
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Vulnerável | -1 | Fique exposto a contra-ataques. |
+| Guarda aberta | -1 | Defenda com desvantagem até seu próximo turno. |
+| Desequilíbrio | -1 | Caia se errar. |
+| Comprometido | -1 | Não esquive até seu próximo turno. |
+| Autolesão | -1 | Sacrifique 1 PV para executar a técnica. |
+| Dolorido | -1 | Se errar, sofra metade do dano. |
+| Suicida | -4 | Receba o mesmo dano causado ao alvo. |
+| Desarmamento próprio | -1 | Solte a arma usada depois do ataque. |
+| Destrutivo | -1 | Danifique sua arma ao atacar. |
+
+#### Velocidade e outras limitações
+
+| Modificador | PA | Efeito |
+|---|---|---|
+| Golpe Rápido | -1 | Faça um só ataque com metade do dano final. |
+| Fraco | -1 | Reduza o dano em 1. |
+| Difícil | -1 | Subtraia 1 do acerto. |
+| Lento | -2 | Consuma todas as ações do turno. |
+| Curto | 0 ou −1 | Reduza o alcance em uma zona. Combine o desconto com o mestre. |
 
 Os jogadores e o mestre podem criar outros modificadores, se acharem válido.
 
