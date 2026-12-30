@@ -1,9 +1,9 @@
-import { organizar, combina } from "./attack-layout.js?v=mirado1";
-import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=mirado1";
+import { organizar, combina } from "./attack-layout.js?v=lento1";
+import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento1";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=mirado1";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=lento1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key="pi-flash.ataques.v1";
@@ -154,7 +154,7 @@ function iniciar(host,livre=false){
     el("weapon").textContent="Dano inicial de "+fmt(a.ataques[modo])+". O dano indicado é por acerto. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
     el("math").textContent=r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
-    el("cost").textContent=(m.lento?"Turno inteiro":r.custo+" PA")+" · "+usados(m).length+" modificadores · 0 mana";
+    el("cost").textContent=(r.custo+" PA"+(m.lento?" · turno inteiro":""))+" · "+usados(m).length+" modificadores · 0 mana";
     el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
@@ -222,17 +222,19 @@ function iniciar(host,livre=false){
     el("about").textContent=a.nome+" · "+x.modo+" · "+r.custo+" PA · Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe)+" · "+usados(x.modificadores).map(t=>t[0]==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":t[1]).join(", ")+". "+x.descricao;
     if(btn.hidden)return;
     const falta=!disponivel(x,combate().aprendidos);
-    btn.disabled=falta||atualPA()<r.custo||!!r.erros.length;
-    btn.textContent=falta?"Selecione os modificadores":atualPA()<r.custo?"PA insuficientes · "+r.custo+" PA":"Usar golpe · "+r.custo+" PA";
+    const custo=custoExecucao(r,x.modificadores);
+    btn.disabled=falta||atualPA()<custo||!!r.erros.length;
+    btn.textContent=falta?"Selecione os modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":"Usar golpe · "+custo+" PA";
   }
   el("model").onchange=()=>{el("retorno").textContent="";mostrar();};
   el("direto").onclick=()=>{
     const x=model();
     if(!x||!ataquesEspeciais.includes(x)||!disponivel(x,combate().aprendidos))return;
     const r=calcularGolpe(base.find(i=>i.id===x.arma),x.modo,x.modificadores);
-    if(r.erros.length||!gastar(r.custo))return;
+    const gasto=gastar(r,x.modificadores);
+    if(!gasto){mostrar();return;}
     preview();mostrar();
-    el("retorno").textContent=x.nome+" · "+r.custo+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
+    el("retorno").textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
   };
   el("use").onclick=()=>open(model(),true);
   el("edit").onclick=()=>open(selected());
@@ -246,7 +248,7 @@ function iniciar(host,livre=false){
   };
   function library(id){
     const select=el("mine");
-    select.replaceChildren(...lista.map(x=>new Option(x.nome+" · "+(x.modificadores.lento?"turno inteiro":x.pa+" PA"),x.id)));
+    select.replaceChildren(...lista.map(x=>new Option(x.nome+" · "+(x.pa+" PA"+(x.modificadores.lento?" · turno inteiro":"")),x.id)));
     if(!lista.length)select.add(new Option("Nenhum ataque salvo",""));
     if(id)select.value=id;
     select.onchange();

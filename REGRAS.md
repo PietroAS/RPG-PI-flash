@@ -289,7 +289,7 @@ Combine os modificadores conhecidos no momento do ataque ou salve quantos golpes
 
 Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espada simples e ataque normal, pode usar Desarmar por 3 PA ou combinar os dois por 2 PA e causar 0,5 de dano antes da armadura.
 
-O construtor começa com 1 PA para ataques normais e penetrantes ou 2 PA para pesados. Some as melhorias e subtraia os descontos, com mínimo de 1 PA. Lento ocupa o turno inteiro. Escolha ao menos uma melhoria. Só aplique descontos que imponham uma limitação real.
+O construtor começa com 1 PA para ataques normais e penetrantes ou 2 PA para pesados. Some as melhorias e subtraia os descontos, com mínimo de 1 PA. Lento exige o turno inteiro disponível e PA suficientes para pagar o custo após os descontos. Ao executar o golpe, gaste todos os PA do turno. Escolha ao menos uma melhoria. Só aplique descontos que imponham uma limitação real.
 
 Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificadores fixos e antes de aplicar a armadura. Cada golpe precisa causar pelo menos 0,5 antes da proteção. Aplique a proteção separadamente por acerto, salvo quando o golpe a ignora. Escolha apenas uma opção entre Golpe Rápido, Golpes Múltiplos e Golpe adicional.
 
@@ -416,7 +416,7 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 | Golpe Rápido | -1 | Faça um só ataque com metade do dano final. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
-| Lento | -2 | Consuma todas as ações do turno. |
+| Lento | -2 | Exige o turno inteiro disponível. Se o custo final superar os PA disponíveis, o golpe não pode ser usado. Gaste todos os PA ao atacar. |
 | Curto | 0 ou −1 | Reduza o alcance em uma zona. Combine o desconto com o mestre. |
 
 Os jogadores e o mestre podem criar outros modificadores, se acharem válido.

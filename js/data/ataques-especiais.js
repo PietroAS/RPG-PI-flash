@@ -132,7 +132,7 @@ export const grupos = {
     ["rapido","Golpe Rápido",-1,"Faça um só ataque com metade do dano final."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
-    ["lento","Lento",-2,"Consuma todas as ações do turno."]
+    ["lento","Lento",-2,"Exige o turno inteiro disponível. Após o desconto, é preciso ter PA suficientes para o golpe. Ao usá-lo, gaste todos os PA do turno."]
   ]
 };
 export const opcoes = Object.values(grupos).flat();

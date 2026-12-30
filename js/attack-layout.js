@@ -1,5 +1,5 @@
-import { grupos } from "./data/ataques-especiais.js?v=mirado1";
-import { especiais, combate, selecionar } from "./free-combat.js?v=mirado1";
+import { grupos } from "./data/ataques-especiais.js?v=lento1";
+import { especiais, combate, selecionar } from "./free-combat.js?v=lento1";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;
@@ -194,7 +194,7 @@ button:hover{border-color:var(--cobre)!important}
     }
     el("vazio").textContent=blocos.every(d=>d.hidden)?"Nenhum resultado.":"";
     el("dica").hidden=[...registros.values()].some(x=>x.chosen);
-    el("valor").textContent=m.lento?"Turno inteiro":r.custo+" PA";
+    el("valor").textContent=m.lento?r.custo+" PA mín. · turno inteiro":r.custo+" PA";
     el("dmg").textContent="Dano "+(r.golpes>1?r.golpes+" × ":"")+r.porGolpe.toLocaleString("pt-BR");
     el("alc").textContent="Alvos "+r.alvos+" · "+({curta:"Curta",media:"Média",longa:"Longa",muito_longa:"Muito longa"}[r.alcance]||"—");
     el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=k==="mirado"&&r.mirado?r.mirado.nome+" · +"+r.mirado.dado+" no acerto":registros.get(k).n;return span;}));

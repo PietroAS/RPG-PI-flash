@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { atualizarTudo } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=mirado1";
+import { opcoes } from "./data/ataques-especiais.js?v=lento1";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -16,11 +16,17 @@ export const usados=m=>catalogo.filter(([k])=>k==="extras"?m.extras?.length:m[k]
 export const combate=()=>state.arc.combate??={pontos:0,aprendidos:[],golpes:[]};
 
 export const disponivel=(x,ids)=>usados(x.modificadores).every(([k])=>ids.includes(k));
-export function gastar(pa){
+// Lento exige o turno completo, sem substituir o custo mínimo do golpe.
+export function custoExecucao(r,m){
+  return m.lento?Math.max(r.custo,totalPA(),atualPA()):r.custo;
+}
+export function gastar(r,m){
+  const pa=custoExecucao(r,m);
+  if(r.erros.length)return false;
   if(!Number.isFinite(pa)||pa<=0||atualPA()<pa)return false;
   state.gasto.pa=Number(state.gasto.pa||0)+pa;
   atualizarTudo();
-  return true;
+  return pa;
 }
 export function selecionar(k,on){
   const c=combate(), ids=new Set(c.aprendidos);
@@ -54,15 +60,16 @@ export function preparar(root,atualizar){
     const learned=combate().aprendidos, active=usados(m);
     const missing=active.filter(([k])=>!learned.includes(k));
     el("saldoPA").textContent="PA "+atualPA()+" / "+totalPA();
-    const custo=m.lento?totalPA():r.custo;
-    const erro=missing.length?"Selecione na lista — "+missing.map(x=>x[1]).join(", ")+".":r.erros.length?"Revise a combinação.":custo<=0||atualPA()<custo?"PA insuficientes.":"";
+    const custo=custoExecucao(r,m);
+    const motivo=atualPA()<r.custo?"PA insuficientes. O golpe exige "+r.custo+" PA.":m.lento&&atualPA()<totalPA()?"Lento exige o turno inteiro disponível.":"";
+    const erro=missing.length?"Selecione na lista — "+missing.map(x=>x[1]).join(", ")+".":r.erros.length?"Revise a combinação.":motivo;
     el("necessarios").textContent=erro;
     el("usarPA").textContent="Usar golpe · "+custo+" PA";
     el("usarPA").disabled=!!erro;
     el("save").disabled=!!missing.length;
     el("usarPA").onclick=()=>{
-      if(erro||!form.querySelector("#dano").checkValidity()||!el("alvos").checkValidity()||!el("cansativo").checkValidity()||atualPA()<custo)return;
-      if(!gastar(custo))return;
+      if(erro||!form.querySelector("#dano").checkValidity()||!el("alvos").checkValidity()||!el("cansativo").checkValidity())return;
+      if(!gastar(r,m)){atualizar();return;}
       atualizar();el("msg").textContent="Golpe usado. Restam "+atualPA()+" PA.";
     };
     return missing.length;
