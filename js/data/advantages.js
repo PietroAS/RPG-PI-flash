@@ -2218,16 +2218,16 @@ export const advantages = [
     numero: 49,
     id: "golpe-especial",
     nome: "Golpe Especial",
-    custo: null,
+    custo: 1,
     categoria: "Combate",
 
     descricao:
-      "Conhece um golpe especial. O custo depende dos modificadores escolhidos conforme as regras de Ataques Especiais.",
+      "Aprenda dois modificadores de Combate Livre por ponto, positivos ou negativos. Combine-os em quantos golpes quiser.",
 
     parametros: [
       {
         id: "golpe",
-        nome: "Golpe especial",
+        nome: "Modificadores aprendidos",
         tipo: "texto",
         obrigatorio: true,
       },

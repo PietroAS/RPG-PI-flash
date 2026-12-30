@@ -281,10 +281,13 @@ O jogador pode tentar acertar uma parte específica. Para isso, declara onde que
 
 ### ⚔️ Ataques Especiais
 
-Podem ser pegos apenas **pagando pontos**, e são classificados como vantagens.  
-São ataques especiais com modificadores extras e custos diferenciados, para deixar atacantes físicos mais variados. Estes ataques **não têm** custo de Mana, mas adicionam custo de Pontos de Ação (PA) e podem ser combinados com ataques normais.
+#### Combate Livre
 
-> Seu custo de pontos é igual ao custo de PA final.
+Cada ponto investido na vantagem **Golpe Especial** permite aprender dois modificadores à escolha. Melhorias e limitações ocupam uma vaga cada. Uma vaga pode ficar livre para depois. O personagem só usa modificadores aprendidos, inclusive os que reduzem o custo. Cada tipo ocupa uma vaga, independentemente do nível escolhido.
+
+Combine os modificadores conhecidos no momento do ataque ou salve quantos golpes quiser. Não há limite de memorização nem custo de aquisição por combinação. Um modelo salvo não ensina seus modificadores. Golpes não gastam mana.
+
+Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espada simples e ataque normal, pode usar Desarmar por 3 PA ou combinar os dois por 2 PA e causar 0,5 de dano antes da armadura.
 
 O construtor começa com 1 PA para ataques normais e penetrantes ou 2 PA para pesados. Some as melhorias e subtraia os descontos, com mínimo de 1 PA. Lento ocupa o turno inteiro. Escolha ao menos uma melhoria. Só aplique descontos que imponham uma limitação real.
 
@@ -999,7 +1002,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 46  | Passos Silenciosos           |  -3   | Move-se sem emitir som algum; quase impossível de detectar por audição.                                    |
 | 47  | Aura Inspiradora             |  -3   | Aliados próximos recebem +2 em testes de ataque e coragem.                                                 |
 | 48  | Sangue Ancestral             |  -4   | Possui poder herdado (escolha um efeito menor mágico permanente, como “chamas nas mãos” ou “voz ecoante”). |
-| 49  | Golpe Especial               |  -X   | Conhece um golpe especial. (Ver **Ataques Especiais**).                                                    |
+| 49  | Golpe Especial | -1 | Aprenda dois modificadores de Combate Livre, positivos ou negativos. Pode ser adquirida várias vezes. |
 | 50  | Barreira Mágica              |  -4   | Ganha uma proteção invisível que absorve 5 de dano mágico por combate.                                     |
 | 51  | Espírito Protetor            |  -3   | Uma entidade invisível o guarda; uma vez por sessão, bloqueia um ataque fatal.                             |
 | 52  | Imunidade Natural            |  -3   | Imune a doenças e venenos naturais.                                                                        |

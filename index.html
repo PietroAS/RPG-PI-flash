@@ -11,12 +11,15 @@
   <!-- Marked deve vir antes do seu script; ok manter assim -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script type="module" src="js/app.js?v=construtores2"></script>
-<style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}</style></head>
+<style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}#abrirCombate{background:#79422b;color:white}
+#combateLivre{padding:0 1rem 1rem;border:1px solid var(--cor-borda);border-radius:12px;background:var(--cor-ficha);color:var(--cor-texto);width:min(1100px,96vw);max-height:92dvh;margin:auto;overflow:auto}
+#combateLivre::backdrop{background:#0009}</style></head>
 
 <body>
     <header class="topbar">
         <h1>Ficha de Personagem — RPG PI FLASH</h1>
         <div class="topbar-actions"><button class="btn" data-arc>✦ Magia Livre</button>
+            <button type="button" class="btn" id="abrirCombate" aria-haspopup="dialog">⚔ Combate Livre</button>
             <label class="toggle">
                 <input type="checkbox" id="toggleDark" />
                 <span>🌙 Dark</span>
@@ -355,6 +358,7 @@
         </div>
     </footer>
 
+    <dialog id="combateLivre" aria-label="Combate Livre"><div id="arenaLivre"></div></dialog>
     <dialog id="painelConstrutores" aria-labelledby="tituloConstrutores">
         <form method="dialog">
             <button class="btn small">✖ Fechar</button>
@@ -403,7 +407,7 @@
     <script type="module" src="js/spell-builder.js"></script>
     <script type="module" src="js/equipment-builder.js?v=qualidade1"></script>
     <script type="module" src="js/set-builder.js?v=qualidade1"></script>
-    <script type="module" src="js/attack-builder.js?v=2"></script>
+    <script type="module" src="js/attack-builder.js?v=livre1"></script>
 </body>
 
 </html>
