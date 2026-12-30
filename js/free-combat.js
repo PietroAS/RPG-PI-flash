@@ -3,7 +3,7 @@ import { atualizarTudo } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
 import { opcoes, grupos } from "./data/ataques-especiais.js?v=lista1";
 
-const especiais=[
+export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
   ["alvos","Alvos múltiplos",1,"Escolha alvos adicionais."],
   ["extras","Efeito extra",1,"Efeitos personalizados combinados com o mestre."],
@@ -90,7 +90,7 @@ export function preparar(root,atualizar,filtrar){
     for(const [k,x] of choices)x.checked=c.aprendidos.includes(k);
     el("resumo").textContent=c.aprendidos.length+" de "+2*c.pontos+" · "+c.pontos+" pt";
     el("conhecidos").textContent=catalogo.filter(([k])=>c.aprendidos.includes(k)).map(x=>x[1]).join(" · ")||"Escolha seus modificadores acima para improvisar um golpe.";
-    el("ensino").open=!c.aprendidos.length;
+    el("ensino").open=false;
     count();filtrar(picks());
   }
   el("confirmar").onclick=()=>{
@@ -103,17 +103,10 @@ export function preparar(root,atualizar,filtrar){
   function render(m,r){
     const learned=combate().aprendidos, active=usados(m);
     const missing=active.filter(([k])=>!learned.includes(k));
-    for(const [k] of catalogo){
-      const control=el(k);
-      control.closest("label").hidden=!learned.includes(k)&&!active.some(([id])=>id===k);
-    }
-    for(const g of root.querySelectorAll(".grupo"))g.hidden=!g.querySelector("label:not([hidden])");
-    el("extras").parentElement.nextElementSibling.hidden=el("extras").parentElement.hidden;
-    el("limits").hidden=!el("limits").querySelector("label:not([hidden])");
     el("saldoPA").textContent="PA "+atualPA()+" / "+totalPA();
     const custo=m.lento?totalPA():r.custo;
     const erro=missing.length?"Falta aprender "+missing.map(x=>x[1]).join(", ")+".":r.erros.length?"Revise a combinação.":custo<=0||atualPA()<custo?"PA insuficientes.":"";
-    el("necessarios").textContent=erro||"Só os PA serão descontados. Resolva acertos, condições, recargas e efeitos na mesa.";
+    el("necessarios").textContent=erro;
     el("usarPA").textContent="Usar golpe · "+custo+" PA";
     el("usarPA").disabled=!!erro;
     el("save").disabled=!!missing.length;

@@ -1,4 +1,5 @@
-import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=lista1";
+import { organizar, combina } from "./attack-layout.js";
+import { preparar, combate, usados, disponivel, gastar } from "./free-combat.js?v=mesa2";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
@@ -14,7 +15,7 @@ const linhas=lista=>lista.map(([id,nome,n,ajuda])=>
 const checks=positivo=>Object.entries(grupos).filter(([,v])=>(v[0][2]>0)===positivo)
   .map(([grupo,v])=>`<details class="grupo"><summary>${grupo} <span></span></summary><div class="grid">${linhas(v)}</div></details>`).join("");
 function iniciar(host,livre=false){
-  let modoLivre, modelos=ataquesEspeciais;
+  let layout, idsVisiveis=[], modoLivre, modelos=ataquesEspeciais;
   const root=host.attachShadow({mode:"open"});
   root.innerHTML=`
     <style>
@@ -125,11 +126,13 @@ function iniciar(host,livre=false){
       m.raridade=+el("raridade").value;
       m.itemExtra=el("itemExtra").value.trim();
     }
+    layout?.limpar(m);
     return m;
   }
   function preview(){
     const a=weapon(), modo=el("modo").value, m=mods();
     const r=calcularGolpe(a,modo,m);
+    if(layout?.keys().includes("extras")&&!m.extras)r.erros.push("Descreva o efeito extra em Detalhes.");
     el("envRow").hidden=!m.terreno;
     el("itemRow").hidden=!m.raridade;
     el("specRow").hidden=!m.debilitar;
@@ -146,6 +149,7 @@ function iniciar(host,livre=false){
     el("error").textContent=r.erros.join(" ");
     if(livre)mostrar();
     if(modoLivre?.render(m,r))r.erros.push("Aprenda os modificadores necessários.");
+    layout?.render(r,m);
     return r;
   }
   const ok=()=>!dirty||confirm("Descartar as alterações ainda não salvas?");
@@ -167,29 +171,37 @@ function iniciar(host,livre=false){
     const aviso=el("legacy");
     aviso.hidden=!(x?.pa && !x.versao && (m.rapido||m.area||m.suicida));
     aviso.textContent="Golpe antigo. Golpe Rápido agora dá um ataque pela metade (−1 PA), Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
+    layout?.reset(m);
     el("limits").open=preview().reducoes>0||!!m.curto;
-    say("");el("nome").focus();
+    say("");el("nome").focus({preventScroll:true});
   }
-  form.oninput=()=>{dirty=true;say("");preview();};
+  form.oninput=e=>{
+    if(["model","filtro"].includes(e.target.id))return;
+    if(e.target.id!=="busca")dirty=true;
+    say("");preview();
+  };
   const model=()=>modelos[el("model").selectedIndex];
   let locais=[];
   function filtrar(ids){
+    idsVisiveis=ids;
     const prev=model(), select=el("model");
-    const oficiais=ataquesEspeciais.filter(x=>!livre||disponivel(x,ids));
+    const match=x=>combina(layout?.keys()||[],usados(x.modificadores).map(t=>t[0]),el("filtro").value);
+    const oficiais=ataquesEspeciais.filter(x=>(!livre||disponivel(x,ids))&&match(x));
     el("numOficiais").textContent=livre?"· "+oficiais.length+" de "+ataquesEspeciais.length:"";
-    modelos=[...oficiais,...locais.filter(x=>disponivel(x,ids))];
+    modelos=[...oficiais,...locais.filter(x=>disponivel(x,ids)&&match(x))];
+    el("quantos").textContent=oficiais.length+" de "+ataquesEspeciais.length+" golpes oficiais"+(livre?" · Conforme o aprendizado":"");
     select.replaceChildren(...modelos.map(x=>new Option(x.nome+(locais.includes(x)?" (construtor)":""),x.id)));
     if(prev&&modelos.includes(prev))select.selectedIndex=modelos.indexOf(prev);
     select.disabled=!modelos.length;
     if(!modelos.length)select.add(new Option("Nenhum golpe disponível",""));
-    select.onchange();
+    mostrar();
   }
   function mostrar(){
     const x=model(),btn=el("direto");
     el("use").hidden=!x;
     btn.hidden=!livre||!x||locais.includes(x);
     if(!x){
-      el("about").textContent="Escolha um modificador positivo em Aprender modificadores. Experimente Mirado para liberar Estocada precisa.";
+      el("about").textContent="Nenhum golpe compatível. Ajuste o filtro ou a seleção.";
       return;
     }
     const a=x.armaLocal||base.find(i=>i.id===x.arma);
@@ -281,6 +293,7 @@ function iniciar(host,livre=false){
   window.addEventListener("equipamentos-alterados",update);
   window.addEventListener("storage",update);
   try{lista=read(key);}catch{say("Não foi possível ler os ataques locais.");}
+  layout=organizar(root,livre,()=>{dirty=true;say("");preview();},()=>filtrar(idsVisiveis));
   library();filtrar([]);update();
 }
 const host=document.getElementById("editorAtaques");
