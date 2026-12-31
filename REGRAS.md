@@ -307,7 +307,7 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 
 #### Precisão e técnica
 
-**Mirado** ocupa uma única vaga de aprendizado. Antes de rolar o ataque, escolha um dos três níveis. O bônus vale apenas para o acerto. Nenhum nível pode ser usado junto com **Difícil** no mesmo golpe.
+**Mirado** ocupa uma única vaga de aprendizado. Antes de rolar o ataque, escolha um dos três níveis. Some o bônus ao ataque tanto para acertar quanto para verificar o crítico. Ele não aumenta o dano diretamente. Nenhum nível pode ser usado junto com **Difícil** no mesmo golpe.
 
 | Modificador | PA | Efeito |
 |---|---|---|
@@ -438,6 +438,7 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 
 ### 💥 Crítico
 
+- Use o resultado final do ataque, incluindo Mirado e outros bônus de acerto. Bônus de dano não entram nessa comparação.
 - Se **Ataque > dobro da Defesa** ⇒ **Crítico**.
 - Efeito: **dano dobrado + ignora metade da armadura.**
 
@@ -626,15 +627,15 @@ Cada jogador recebe **2 pontos extras exclusivos** para escolher um conjunto ini
 - **Paladino (4)** → Capacete, peitoral, 2x armadura de braço, 2x armadura de pernas, arma branca, escudo.
 - **Patrulheiro (3)** → Peitoral, capacete, 2x armadura de pernas, arma de tiro longo, arma branca.
 
-- Todos os itens dos conjuntos iniciais podem chegar à qualidade **Boa**. Armas e armaduras mágicas, avançadas ou complexas e armaduras pesadas podem ser compradas avulsas.
+- **Na criação, a qualidade máxima é Boa**, tanto em conjuntos quanto em compras avulsas, independentemente da forma de pagamento. Armas e armaduras mágicas, equipamentos avançados ou complexos e armaduras pesadas só podem ser adquiridos após a criação.
 - Os Conjuntos devem oferecer **1 ou 2 pontos de desconto** para seus itens.
 
 #### Compra de equipamentos na criação
 
 - **1 ponto de equipamento equivale a 250 Cu (2 Ag e 50 Cu)** para calcular o preço base. O mestre pode definir um preço comercial específico em cobre, inclusive para itens avançados fora das faixas comuns abaixo.
-- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. Pode também comprar peças avulsas, inclusive de placas, respeitando os espaços disponíveis.
+- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. Compras avulsas seguem o mesmo limite de qualidade dos conjuntos e devem respeitar os espaços disponíveis.
 - O valor comercial do conjunto é a soma dos preços individuais. Somente na criação, aplique o desconto do conjunto e depois desconte os pontos usados. Pague em moedas a fração restante do subtotal em pontos, arredondada ao cobre mais próximo. Itens de custo zero em pontos com preço definido são pagos integralmente em moedas.
-- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para comprar um peitoral de placas avulso.
+- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para outras compras permitidas ou para guardar.
 - Pontos não usados não viram moedas. Moedas não compram pontos, atributos, vantagens ou habilidades.
 
 ---
