@@ -1,4 +1,4 @@
-import { organizar, combina } from "./attack-layout.js?v=lento3";
+import { organizar, combina } from "./attack-layout.js?v=salvos1";
 import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento3";
 import { atualPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
@@ -41,15 +41,38 @@ function iniciar(host,livre=false){
       #cost{display:block;font-size:1.1rem}
       pre{white-space:pre-wrap;max-height:15rem;overflow:auto;overflow-wrap:anywhere}
       [hidden]{display:none!important}
+      #salvos{overflow-wrap:anywhere}
+      #salvos .abas{display:flex;gap:.35rem;margin:.75rem 0 .5rem}
+      #salvos .abas button{flex:1}
+      #salvos button[aria-pressed=true]{background:var(--tom);color:var(--cobre);border-color:var(--cobre);font-weight:bold}
+      #listaSalvos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));max-height:32dvh;overflow:auto;gap:.35rem}
+      #listaSalvos button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:.4rem}
+      #listaSalvos b{white-space:nowrap;color:var(--musgo)}
+      #listaSalvos small{margin:0}
+      #fichaGolpe{border-top:1px solid var(--linha);margin-top:.65rem;padding-top:.65rem}
+      #fichaGolpe p{margin:.35rem 0;white-space:pre-line}
+      #fichaGolpe .row button{font-size:.92rem}
     </style>
-    <details ${livre?"open":""}><summary>Golpes oficiais <span id="numOficiais"></span></summary>
+    <details hidden><summary>Modelos</summary>
       <label>Golpe especial<select id="model"></select></label><p id="about"></p>
       <button id="direto" hidden></button> <button id="use">Usar como modelo</button>
       <small id="retorno" role="status"></small>
     </details>
-    <details><summary>${livre?"Meus golpes":"Minhas criações"}</summary>
-      <label>Ataques salvos<select id="mine"></select></label>
-      <div id="tools">
+    <details id="salvos"><summary>Golpes Salvos</summary>
+      <div class="abas">
+        <button id="oficiais" aria-pressed="true">Golpes Oficiais</button>
+        <button id="pessoais" aria-pressed="false">Meus Golpes</button>
+      </div>
+      <input id="buscarGolpe" type="search" aria-label="Buscar golpe" placeholder="Buscar por nome, arma ou modificador">
+      <small role="status" id="contagem"></small>
+      <div id="listaSalvos"></div>
+      <div id="fichaGolpe" hidden>
+        <strong id="tituloGolpe"></strong>
+        <p id="detalheGolpe"></p>
+        <div class="row"><button id="executar" hidden></button><button id="modeloSalvo">Usar como modelo</button></div>
+        <small id="resultadoSalvo" role="status"></small>
+      </div>
+      <div id="tools" hidden>
         <div class="row"><button id="edit">${livre?"Carregar golpe":"Editar"}</button><button id="dup">Duplicar</button><button id="del">Excluir</button></div>
         <div class="row"><button id="copy">Copiar código</button><button id="js">Baixar .JS</button><button id="txt">Baixar .TXT</button></div>
         <details id="source"><summary>Ver código salvo</summary><pre id="code"></pre></details>
@@ -106,7 +129,8 @@ function iniciar(host,livre=false){
   };
   let lista=[], armas=[], atual=null, dirty=false;
   const say=t=>el("msg").textContent=t;
-  const selected=()=>lista.find(x=>x.id===el("mine").value);
+  let pessoal=false, entrada=null;
+  const selected=()=>entrada?.proprio?entrada.x:null;
   const weapon=()=>armas.find(i=>i.id===el("arma").value);
   function refresh(snapshot=weapon()){
     const select=el("arma");
@@ -158,14 +182,15 @@ function iniciar(host,livre=false){
     el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
-    if(livre)mostrar();
     if(modoLivre?.render(m,r))r.erros.push("Selecione os modificadores necessários.");
     layout?.render(r,m);
+    if(el("salvos").open)detalhar();
     return r;
   }
   const ok=()=>!dirty||confirm("Descartar as alterações ainda não salvas?");
   function open(x,copy=false){
     if(!ok())return;
+    el("salvos").open=false;
     form.reset();atual=copy?null:x;dirty=copy;
     refresh(x?.armaLocal||base.find(i=>i.id===x?.arma)||base[0]);
     const m=x?.modificadores||{};
@@ -197,62 +222,127 @@ function iniciar(host,livre=false){
   function filtrar(){
     const ids=livre?combate().aprendidos:[];
     const prev=model(), select=el("model");
-    const match=x=>combina(layout?.keys()||[],usados(x.modificadores).map(t=>t[0]),el("filtro").value);
-    const oficiais=ataquesEspeciais.filter(x=>(!livre||disponivel(x,ids))&&match(x));
-    el("numOficiais").textContent=livre?"· "+oficiais.length+" de "+ataquesEspeciais.length:"";
-    modelos=[...oficiais,...locais.filter(x=>disponivel(x,ids)&&match(x))];
-    el("quantos").textContent=oficiais.length+" de "+ataquesEspeciais.length+" golpes oficiais"+(livre?" · Conforme a lista":"");
-    select.replaceChildren(...modelos.map(x=>new Option(x.nome+(locais.includes(x)?" (construtor)":""),x.id)));
+    const filtro=el("filtro").value;
+    const chaves=layout?.keys()||[];
+    const match=x=>filtro==="todos"||((!livre||disponivel(x,ids))&&combina(chaves,usados(x.modificadores).map(t=>t[0]),filtro));
+    const oficiais=ataquesEspeciais.filter(match);
+    const ficha=livre?lista:combate().golpes||[];
+    const construtor=livre?locais:lista;
+    modelos=[...oficiais,...construtor.filter(match),...ficha.filter(match)];
+    el("quantos").textContent=oficiais.length+" de "+ataquesEspeciais.length+" golpes oficiais"+(modelos.length>oficiais.length?" · "+(modelos.length-oficiais.length)+" pessoais":"");
+    select.replaceChildren(...modelos.map(x=>new Option(x.nome+(construtor.includes(x)?" (construtor)":ficha.includes(x)?" (ficha)":""),x.id)));
     if(prev&&modelos.includes(prev))select.selectedIndex=modelos.indexOf(prev);
+    else el("retorno").textContent="";
     select.disabled=!modelos.length;
     if(!modelos.length)select.add(new Option("Nenhum golpe disponível",""));
     mostrar();
   }
-  function mostrar(){
-    const x=model(),btn=el("direto");
-    el("use").hidden=!x;
-    btn.hidden=!livre||!x||locais.includes(x);
-    if(!x){
-      el("about").textContent="Nenhum golpe compatível. Ajuste o filtro ou a seleção.";
-      return;
-    }
-    const a=x.armaLocal||base.find(i=>i.id===x.arma);
-    if(!a){btn.hidden=true;el("about").textContent="Arma indisponível.";return;}
-    const r=calcularGolpe(a,x.modo,x.modificadores);
-    el("about").textContent=a.nome+" · "+x.modo+" · "+r.custo+" PA · Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe)+" · "+usados(x.modificadores).map(t=>t[0]==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":t[1]).join(", ")+". "+x.descricao;
+  function info(x){
+    const arma=x.armaLocal||base.find(i=>i.id===x.arma);
+    if(!arma)return {texto:"Arma indisponível."};
+    const m=x.modificadores,r=calcularGolpe(arma,x.modo,m);
+    const mods=usados(m).map(([k,n])=>k==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":n+(typeof m[k]==="number"?" "+m[k]:""));
+    const texto=[arma.nome,x.modo,r.custo+" PA"+(m.lento?" mín.":""),
+      "Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
+    return {r,texto:[texto,x.descricao,...r.erros].filter(Boolean).join("\n")};
+  }
+  function descrever(x,btn,area){
+    const {r,texto}=info(x);
+    const faltam=livre?usados(x.modificadores).filter(([k])=>!combate().aprendidos.includes(k)).map(t=>t[1]):[];
+    const aviso=faltam.length?"Falta aprender — "+faltam.join(", "):"";
+    area.textContent=texto+(aviso?"\n"+aviso:"");
+    btn.hidden=!livre||!r||!ataquesEspeciais.includes(x);
     if(btn.hidden)return;
-    const falta=!disponivel(x,combate().aprendidos);
     const custo=custoExecucao(r,x.modificadores);
-    btn.disabled=falta||atualPA()<custo||!!r.erros.length;
-    btn.textContent=falta?"Selecione os modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":"Usar golpe · "+custo+" PA";
+    btn.disabled=!!aviso||atualPA()<custo||!!r.erros.length;
+    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":"Usar golpe · "+custo+" PA";
+  }
+  function mostrar(){
+    const x=model();
+    el("use").hidden=!x;
+    if(x)descrever(x,el("direto"),el("about"));
+    else{
+      el("direto").hidden=true;
+      el("about").textContent="Nenhum golpe compatível. Escolha Todos os golpes para ver o catálogo.";
+    }
   }
   el("model").onchange=()=>{el("retorno").textContent="";mostrar();};
-  el("direto").onclick=()=>{
-    const x=model();
+  function executar(x,retorno){
     if(!x||!ataquesEspeciais.includes(x)||!disponivel(x,combate().aprendidos))return;
     const r=calcularGolpe(base.find(i=>i.id===x.arma),x.modo,x.modificadores);
     const gasto=gastar(r,x.modificadores);
-    if(!gasto){mostrar();return;}
-    preview();mostrar();
-    el("retorno").textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
+    if(!gasto){mostrar();if(entrada)detalhar();return;}
+    preview();
+    retorno.textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
   };
+  el("direto").onclick=()=>executar(model(),el("retorno"));
+  el("executar").onclick=()=>executar(entrada?.x,el("resultadoSalvo"));
+  el("modeloSalvo").onclick=()=>open(entrada.x,true);
   el("use").onclick=()=>open(model(),true);
   el("edit").onclick=()=>open(selected());
   el("dup").onclick=()=>open(selected(),true);
   el("clear").onclick=()=>open(null);
   const rows=()=>[{file:"ataquesEspeciais",data:selected()}];
-  el("mine").onchange=()=>{
+  function detalhar(){
+    el("fichaGolpe").hidden=!entrada;
     el("tools").hidden=!selected();
+    el("source").open=false;
     el("code").textContent=selected()?trecho(rows()):"";
-    el("notice").textContent="";
-  };
-  function library(id){
-    const select=el("mine");
-    select.replaceChildren(...lista.map(x=>new Option(x.nome+" · "+(x.pa+" PA"+(x.modificadores.lento?" · todos os PA restantes":"")),x.id)));
-    if(!lista.length)select.add(new Option("Nenhum ataque salvo",""));
-    if(id)select.value=id;
-    select.onchange();
+    el("notice").textContent=el("resultadoSalvo").textContent="";
+    if(!entrada)return;
+    el("tituloGolpe").textContent=entrada.x.nome;
+    el("modeloSalvo").hidden=!!selected();
+    descrever(entrada.x,el("executar"),el("detalheGolpe"));
   }
+  const normalizar=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  function library(id){
+    const painel=el("listaSalvos"), termo=normalizar(el("buscarGolpe").value.trim());
+    const origem=livre?"Ficha":"Construtor";
+    const itens=pessoal?[
+      ...lista.map(x=>({x,proprio:true,origem})),
+      ...(livre?locais:combate().golpes||[]).map(x=>({x,origem:livre?"Construtor":"Ficha"}))
+    ]:ataquesEspeciais.map(x=>({x}));
+    const visiveis=itens.filter(({x})=>!termo||normalizar(x.nome+" "+info(x).texto).includes(termo))
+      .sort((a,b)=>a.x.nome.localeCompare(b.x.nome,"pt-BR"));
+    el("contagem").textContent=visiveis.length?visiveis.length+" de "+itens.length+" golpes":itens.length?"Nenhum resultado.":"Você ainda não salvou golpes.";
+    entrada=visiveis.find(e=>id?e.proprio&&e.x.id===id:e.x.id===entrada?.x.id&&e.origem===entrada?.origem)||visiveis[0];
+    painel.replaceChildren(...visiveis.map(e=>{
+      const btn=document.createElement("button"), nome=document.createElement("span"), custo=document.createElement("b");
+      nome.textContent=e.x.nome;
+      if(e.origem){
+        const fonte=document.createElement("small");
+        fonte.textContent=e.origem;
+        nome.append(fonte);
+      }
+      const {r}=info(e.x);
+      custo.textContent=r?r.custo+" PA"+(e.x.modificadores.lento?" mín.":""):"—";
+      btn.append(nome,custo);
+      btn.setAttribute("aria-pressed",e===entrada);
+      btn.onclick=()=>{
+        painel.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed",false);
+        btn.setAttribute("aria-pressed",true);
+        entrada=e;detalhar();
+      };
+      return btn;
+    }));
+    painel.scrollTop=0;
+    detalhar();
+  }
+  function abaSalvos(meus){
+    pessoal=meus;
+    el("oficiais").setAttribute("aria-pressed",!meus);
+    el("pessoais").setAttribute("aria-pressed",meus);
+    el("buscarGolpe").value="";
+    try{
+      lista=read(key);
+      if(livre)locais=JSON.parse(localStorage.getItem(key)||"[]");
+    }catch{say("Não foi possível atualizar todos os golpes pessoais.");}
+    library();
+  }
+  el("salvos").ontoggle=()=>{if(el("salvos").open)abaSalvos(pessoal);};
+  el("oficiais").onclick=()=>abaSalvos(false);
+  el("pessoais").onclick=()=>abaSalvos(true);
+  el("buscarGolpe").oninput=()=>library();
   function persist(remove){
     const old=remove?selected():atual;
     try{
@@ -297,9 +387,10 @@ function iniciar(host,livre=false){
     let primeiraAbertura=true;
     document.getElementById("abrirCombate").onclick=()=>{
       if(primeiraAbertura){layout.reset({});primeiraAbertura=false;}
-      lista=read(key);library(el("mine").value);
+      lista=read(key);
       locais=[];
       try{locais=JSON.parse(localStorage.getItem(key)||"[]");}catch{}
+      if(el("salvos").open)library();
       update();dialog.showModal();
     };
     document.addEventListener("arc-reload",()=>{
@@ -310,7 +401,7 @@ function iniciar(host,livre=false){
   window.addEventListener("storage",update);
   try{lista=read(key);}catch{say("Não foi possível ler os ataques locais.");}
   layout=organizar(root,livre,()=>{dirty=true;say("");preview();},filtrar);
-  library();layout.reset({});update();
+  layout.reset({});update();
 }
 const host=document.getElementById("editorAtaques");
 if(host)iniciar(host);

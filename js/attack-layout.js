@@ -86,7 +86,7 @@ button:hover{border-color:var(--cobre)!important}
         <option value="igual">Igual aos selecionados</option>
         <option value="algum">Pelo menos um em comum</option>
         <option value="parte">Usa só os selecionados ou parte deles</option>
-        <option value="todos">Todos disponíveis</option>
+        <option value="todos">Todos os golpes</option>
       </select></label>
       <small id="quantos"></small>
     </div>
