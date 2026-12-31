@@ -83,8 +83,12 @@ export function moedas(cu) {
   return [ag && ag+" Ag", (resto || !ag) && resto+" Cu"].filter(Boolean).join(" e ");
 }
 
+export const permitidoNaCriacao = i => !["avancada","pesada","complexa"].includes(i.classe)
+  && !(i.magico && ["arma","armadura"].includes(i.tipo));
+
 // Distribui desconto e pontos proporcionalmente entre os itens.
 export function pagamentoInicial(items, desconto, pontos) {
+  if (!items.every(permitidoNaCriacao)) throw new RangeError("Equipamento indisponível na criação.");
   const mercado = items.reduce((s,i)=>s+precoItem(i),0);
   const subtotal = items.reduce((s,i)=>s+i.custo,0);
   const fixo = items.filter(i=>!i.custo).reduce((s,i)=>s+precoItem(i),0);
