@@ -89,17 +89,19 @@ Após 5 pontos, o atributo ganha um novo dado e reinicia a progressão. Ex:
 
 ### 🎯 Especialização
 
-Cada especialização **custa 2** pontos e **concede +1 fixo** em todas as rolagens relacionadas.
+Cada nível custa 2 pontos e soma +1 às rolagens relacionadas. Os bônus abaixo são por nível, salvo indicação em contrário.
 
-- Força (Corpo)
-- Agilidade (Corpo)
-- Destreza (Corpo)
-- Resistência (Espírito)
-- Vitalidade (Espírito)
-- Sabedoria (Espírito)
-- Inteligência (Mente)
-- Carisma (Mente)
-- Percepção (Mente)
+- **Força (Corpo)** — +1 em testes de força e ataques que usam Força. Pode somar à defesa. +2 espaços de equipamento.
+- **Agilidade (Corpo)** — +1 em testes de equilíbrio e reflexos. A cada 2 níveis, +1 PA por turno.
+- **Destreza (Corpo)** — +1 em testes de precisão manual e ataques que usam Destreza. Pode somar à defesa.
+- **Resistência (Espírito)** — +1 em testes para resistir a efeitos físicos e em salvamentos que usam Resistência.
+- **Vitalidade (Espírito)** — +1 PV máximo em cada região do corpo e +1 em salvamentos que usam Vitalidade.
+- **Sabedoria (Espírito)** — +1 em testes para controlar impulsos e manter a concentração com Espírito.
+- **Inteligência (Mente)** — +1 em testes de raciocínio e de concentração com Mente. +2 magias conhecidas.
+- **Carisma (Mente)** — +1 em testes sociais, como convencer alguém ou negociar um acordo.
+- **Percepção (Mente)** — +1 em testes para perceber presenças, sons ou detalhes escondidos.
+
+Use Força ou Destreza na defesa, Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. Em cada teste, use apenas uma especialização. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.
 
 ---
 
