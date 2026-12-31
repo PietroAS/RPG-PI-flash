@@ -392,8 +392,38 @@ Informaçoes Basicas e especializações
   box-sizing: border-box;
 }
 
-#basicos div,
-#especializacoes div {
+#especializacoes .conteudo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.75rem 0;
+}
+
+#especializacoes .conteudo > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem;
+  align-items: center;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+#especializacoes label,
+#especializacoes input[type="number"] {
+  margin: 0;
+  width: 100%;
+}
+
+#especializacoes small {
+  grid-column: 1 / -1;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+  #especializacoes .conteudo {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+}
+
+#basicos div {
   display: flex;
   align-items: center;
 }
