@@ -6,7 +6,7 @@
   <title>RPG PI FLASH</title>
 
   <link rel="icon" type="image/x-icon" href="assets/favicon1.ico">
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=especializacoes1" />
 
   <!-- Marked deve vir antes do seu script; ok manter assim -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -188,29 +188,55 @@
     <!-- Especializações -->
     <section class="ficha" id="especializacoes">
         <h2>Especializações</h2>
+        <p>Cada nível custa 2 pontos e soma +1 às rolagens relacionadas. Os bônus abaixo são por nível, salvo indicação em contrário.</p>
         <div class="conteudo">
-            <div><label for="forca">Força (COR):</label><input type="number" id="forca" value="0" min="0"></div>
-            <div> <label for="agilidade">Agilidade (COR):</label><input type="number" id="agilidade" value="0" min="0">
+            <div>
+                <label for="forca">Força (COR)</label>
+                <input type="number" id="forca" value="0" min="0" aria-describedby="bonus-forca">
+                <small id="bonus-forca">+1 em testes de força e ataques que usam Força. Pode somar à defesa. +2 espaços de equipamento.</small>
             </div>
-            <div> <label for="destreza">Destreza (COR):</label><input type="number" id="destreza" value="0" min="0">
+            <div>
+                <label for="agilidade">Agilidade (COR)</label>
+                <input type="number" id="agilidade" value="0" min="0" aria-describedby="bonus-agilidade">
+                <small id="bonus-agilidade">+1 em testes de equilíbrio e reflexos. A cada 2 níveis, +1 PA por turno.</small>
             </div>
-            <div> <label for="resistencias">Resistências (ESP):</label><input type="number" id="resistencias" value="0"
-                    min="0">
+            <div>
+                <label for="destreza">Destreza (COR)</label>
+                <input type="number" id="destreza" value="0" min="0" aria-describedby="bonus-destreza">
+                <small id="bonus-destreza">+1 em testes de precisão manual e ataques que usam Destreza. Pode somar à defesa.</small>
             </div>
-            <div> <label for="vitalidade">Vitalidade (ESP):</label><input type="number" id="vitalidade" value="0" min="0">
+            <div>
+                <label for="resistencias">Resistência (ESP)</label>
+                <input type="number" id="resistencias" value="0" min="0" aria-describedby="bonus-resistencias">
+                <small id="bonus-resistencias">+1 em testes para resistir a efeitos físicos e em salvamentos que usam Resistência.</small>
             </div>
-            <div> <label for="sabedoria">Sabedoria (ESP):</label><input type="number" id="sabedoria" value="0" min="0">
+            <div>
+                <label for="vitalidade">Vitalidade (ESP)</label>
+                <input type="number" id="vitalidade" value="0" min="0" aria-describedby="bonus-vitalidade">
+                <small id="bonus-vitalidade">+1 PV máximo em cada região do corpo e +1 em salvamentos que usam Vitalidade.</small>
             </div>
-            <div> <label for="inteligencia">Inteligência (MEN):</label><input type="number" id="inteligencia" value="0"
-                    min="0">
+            <div>
+                <label for="sabedoria">Sabedoria (ESP)</label>
+                <input type="number" id="sabedoria" value="0" min="0" aria-describedby="bonus-sabedoria">
+                <small id="bonus-sabedoria">+1 em testes para controlar impulsos e manter a concentração com Espírito.</small>
             </div>
-            <div> <label for="carisma">Carisma (MEN):</label><input type="number" id="carisma" value="0" min="0">
+            <div>
+                <label for="inteligencia">Inteligência (MEN)</label>
+                <input type="number" id="inteligencia" value="0" min="0" aria-describedby="bonus-inteligencia">
+                <small id="bonus-inteligencia">+1 em testes de raciocínio e de concentração com Mente. +2 magias conhecidas.</small>
             </div>
-            <div> <label for="percepcao">Percepção (MEN):</label><input type="number" id="percepcao" value="0" min="0">
+            <div>
+                <label for="carisma">Carisma (MEN)</label>
+                <input type="number" id="carisma" value="0" min="0" aria-describedby="bonus-carisma">
+                <small id="bonus-carisma">+1 em testes sociais, como convencer alguém ou negociar um acordo.</small>
+            </div>
+            <div>
+                <label for="percepcao">Percepção (MEN)</label>
+                <input type="number" id="percepcao" value="0" min="0" aria-describedby="bonus-percepcao">
+                <small id="bonus-percepcao">+1 em testes para perceber presenças, sons ou detalhes escondidos.</small>
             </div>
         </div>
-
-
+        <p>Use Força ou Destreza na defesa, Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. Em cada teste, use apenas uma especialização. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.</p>
     </section>
 
     <!-- Pontos de Ação (texto) -->
