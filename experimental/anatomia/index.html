@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG PI FLASH</title>
+
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon1.ico">
+  <link rel="stylesheet" href="css/style.css?v=especializacoes1" />
+
+  <!-- Marked deve vir antes do seu script; ok manter assim -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script type="module" src="js/app.js?v=anatomia1"></script>
+<style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}#abrirCombate{background:#79422b;color:white}
+#combateLivre{padding:0 1rem 1rem;border:1px solid var(--cor-borda);border-radius:12px;background:var(--cor-ficha);color:var(--cor-texto);width:min(1100px,96vw);max-height:92dvh;margin:auto;overflow:auto}
+#combateLivre::backdrop{background:#0009}</style>  <link rel="stylesheet" href="css/anatomia.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>Ficha experimental · Anatomia</h1>
+        <button type="button" class="btn" id="abrirAnatomia">Editar anatomia</button>
+        <small>Os testes ficam separados da ficha oficial.</small>
+        <div class="topbar-actions"><button class="btn" data-arc>✦ Magia Livre</button>
+            <button type="button" class="btn" id="abrirCombate" aria-haspopup="dialog">⚔ Combate Livre</button>
+            <label class="toggle">
+                <input type="checkbox" id="toggleDark" />
+                <span>🌙 Dark</span>
+            </label>
+            <button id="btnReset" class="btn ghost" title="Resetar ficha">Resetar</button>
+            <div class="dropdown">
+                <button id="btnExport" class="btn">Exportar ▼</button>
+                <div class="dropdown-content">
+                    <button id="exportJson" class="btn small">Exportar JSON</button>
+                    <button id="exportPdf" class="btn small">Exportar PDF</button>
+                    <label for="importJson" class="btn small">Importar JSON</label>
+                    <input type="file" id="importJson" accept=".json" style="display:none;">
+                </div>
+            </div>
+
+
+    </header>
+
+    <!-- Informações do Personagem -->
+    <section class="ficha" id="basicos">
+        <h2>Informações do Personagem</h2>
+        <div class="conteudo">
+            <div><label for="nome">Nome:</label>
+                <input type="text" id="nome" placeholder="Digite o nome">
+            </div>
+            <div><label for="idade">Idade:</label>
+                <input type="number" id="idade" min="0" value="0">
+            </div>
+            <div><label for="sexo">Sexo:</label>
+                <input type="text" id="sexo" placeholder="M/F/?">
+            </div>
+            <div><label for="tamanho">Tamanho:</label>
+                <input type="text" id="tamanho" placeholder="Pequeno / Médio / Grande">
+            </div>
+            <div><label for="raca">Raça:</label>
+                <input type="text" id="raca" placeholder="Ex: Humano, Elfo">
+            </div>
+            <div><label for="cor">Cor:</label>
+                <input type="text" id="cor" placeholder="Descrição de cor/pele">
+            </div>
+            <div> <label for="nivel">Nível:</label>
+                <input type="number" id="nivel" min="1" value="1">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Recursos Vitais (base + extras manuais) -->
+    <section class="recursos-vitais">
+        <h2>Recursos Vitais</h2>
+        <template id="modeloParte"><div class="recurso" data-parte="6">
+            <div class="titulo">Cabeça</div>
+            <div class="linha-valor">
+                <div class="valor vida" id="vida-6">-</div>
+                <input type="number" min="0" class="extra-input" id="vidaExtra-6" placeholder="+PV" step="0.5">
+            </div>
+            <div class="linha-valor">
+                <div class="valor armadura" id="arm-6">-</div>
+                <input type="number" min="0" class="extra-input" id="armExtra-6" placeholder="+AR" step="0.5">
+            </div>
+        </div></template>
+        <!-- Mana -->
+        <div class="recurso">
+            <div class="titulo">Mana</div>
+            <div class="linha-valor">
+                <div class="valor mana" id="manaTotal">-</div>
+                <input type="number" min="0" class="extra-input" id="manaExtra" placeholder="+Mana">
+            </div>
+        </div>
+
+        <!-- Pontos de Ação -->
+        <div class="recurso">
+            <div class="titulo">Pontos de Ação</div>
+            <div class="linha-valor">
+                <div class="valor pa" id="paTotal">-</div>
+                <input type="number" min="0" class="extra-input" id="paExtra" placeholder="+PA">
+            </div>
+        </div>
+    </section>
+
+    <!-- Atributos -->
+    <section class="ficha">
+        <h2>Atributos</h2>
+        <label for="corpo">Corpo:</label>
+        <input type="number" id="corpo" value="0" min="0">
+        <span id="corpoDado">Dado: -</span><br>
+
+        <label for="mente">Mente:</label>
+        <input type="number" id="mente" value="0" min="0">
+        <span id="menteDado">Dado: -</span><br>
+
+        <label for="espirito">Espírito:</label>
+        <input type="number" id="espirito" value="0" min="0">
+        <span id="espiritoDado">Dado: -</span><br>
+    </section>
+
+    <!-- Especializações -->
+    <section class="ficha" id="especializacoes">
+        <h2>Especializações</h2>
+        <p>Cada nível custa 2 pontos e soma +1 às rolagens relacionadas. Os bônus abaixo são por nível, salvo indicação em contrário.</p>
+        <div class="conteudo">
+            <div>
+                <label for="forca">Força (COR)</label>
+                <input type="number" id="forca" value="0" min="0" aria-describedby="bonus-forca">
+                <small id="bonus-forca">+1 em testes de força e +0,5 no dano físico base. +2 espaços de equipamento.</small>
+            </div>
+            <div>
+                <label for="agilidade">Agilidade (COR)</label>
+                <input type="number" id="agilidade" value="0" min="0" aria-describedby="bonus-agilidade">
+                <small id="bonus-agilidade">+1 em testes de equilíbrio e reflexos. +1 PA por turno por nível.</small>
+            </div>
+            <div>
+                <label for="destreza">Destreza (COR)</label>
+                <input type="number" id="destreza" value="0" min="0" aria-describedby="bonus-destreza">
+                <small id="bonus-destreza">+1 em testes de precisão manual e no acerto de ataques físicos.</small>
+            </div>
+            <div>
+                <label for="resistencias">Resistência (ESP)</label>
+                <input type="number" id="resistencias" value="0" min="0" aria-describedby="bonus-resistencias">
+                <small id="bonus-resistencias">+1 em testes para resistir a efeitos físicos e em salvamentos que usam Resistência.</small>
+            </div>
+            <div>
+                <label for="vitalidade">Vitalidade (ESP)</label>
+                <input type="number" id="vitalidade" value="0" min="0" aria-describedby="bonus-vitalidade">
+                <small id="bonus-vitalidade">+1 PV máximo em cada região do corpo e +1 em salvamentos que usam Vitalidade.</small>
+            </div>
+            <div>
+                <label for="sabedoria">Sabedoria (ESP)</label>
+                <input type="number" id="sabedoria" value="0" min="0" aria-describedby="bonus-sabedoria">
+                <small id="bonus-sabedoria">+1 em testes para controlar impulsos e manter a concentração com Espírito.</small>
+            </div>
+            <div>
+                <label for="inteligencia">Inteligência (MEN)</label>
+                <input type="number" id="inteligencia" value="0" min="0" aria-describedby="bonus-inteligencia">
+                <small id="bonus-inteligencia">+1 em testes de raciocínio e de concentração com Mente. +2 magias conhecidas.</small>
+            </div>
+            <div>
+                <label for="carisma">Carisma (MEN)</label>
+                <input type="number" id="carisma" value="0" min="0" aria-describedby="bonus-carisma">
+                <small id="bonus-carisma">+1 em testes sociais, como convencer alguém ou negociar um acordo.</small>
+            </div>
+            <div>
+                <label for="percepcao">Percepção (MEN)</label>
+                <input type="number" id="percepcao" value="0" min="0" aria-describedby="bonus-percepcao">
+                <small id="bonus-percepcao">+1 em testes para perceber presenças, sons ou detalhes escondidos.</small>
+            </div>
+        </div>
+        <div id="combateFisico"></div>
+        <p>Na defesa, some ao dado de Corpo a média de Força, Agilidade e Destreza, arredondada para baixo, e o escudo se aplicável. Use Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.</p>
+    </section>
+
+    <!-- Pontos de Ação (texto) -->
+    <section class="ficha">
+        <h2>Pontos de Ação</h2>
+        <p>Total: <span id="pontosAcao">-</span></p>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="ficha">
+        <h2>Habilidades</h2>
+        <textarea id="habilidades" placeholder="Liste as habilidades..."></textarea>
+    </section>
+
+    <!-- Defeitos -->
+    <section class="ficha">
+        <h2>Defeitos</h2>
+        <textarea id="defeitos" placeholder="Liste os defeitos..."></textarea>
+    </section>
+
+    <!-- Magias -->
+    <section class="ficha">
+        <h2>Magias Conhecidas</h2><button class="btn" id="openGrimoire">Abrir Grimório</button><p id="arcSummary"></p><small>As magias memorizadas aparecem abaixo, junto às suas anotações.</small>
+        <textarea id="magias" placeholder="Liste as magias conhecidas..."></textarea>
+    </section>
+
+    <!-- Equipamentos -->
+    <section class="ficha">
+        <h2>Equipamentos</h2>
+        <textarea id="equipamentos" placeholder="Liste os equipamentos..."></textarea>
+    </section>
+
+    <!-- Dinheiro -->
+    <section class="ficha">
+        <h2>Dinheiro e Propriedades</h2>
+        <textarea id="dinheiro" placeholder="Liste os valores monetarios e pertences..."></textarea>
+    </section>
+
+    <!-- Barra Fixa de Status (exibe TOTAIS com +/- para dano/gasto) -->
+    <footer class="barra-status">
+
+        <div class="abas-barra">
+            <button id="toggleBarra" class="aba">📊 Status</button>
+            <button id="toggleRegras" class="aba">📖 Regras</button>
+            <button type="button" id="toggleConstrutores" class="aba" aria-haspopup="dialog"
+                    aria-controls="painelConstrutores">🛠️ Construtores</button>
+        </div>
+
+        <div class="conteudo-barra">
+            <div class="status-area" id="barrasPV"></div>
+            <div class="status-area" id="barrasAR"></div>
+            <template id="modeloBarra"><div class="status-box pv" data-type="pv" data-id="6">Cabeça<br><span>-</span>
+                    <div class="controls">
+                        <button class="btn small minus" data-type="pv" data-id="6">−</button>
+                        <button class="btn small plus" data-type="pv" data-id="6">+</button>
+                    </div>
+                </div></template>
+            <!-- Mana e PA -->
+            <div class="status-area">
+                <div class="status-box mana" data-type="mana">Mana<br><span>-</span>
+                    <div class="controls">
+                        <button class="btn small minus" data-type="mana">−</button>
+                        <button class="btn small plus" data-type="mana">+</button>
+                    </div>
+                </div>
+                <div class="status-box pa" data-type="pa">PA<br><span>-</span>
+                    <div class="controls">
+                        <button class="btn small minus" data-type="pa">−</button>
+                        <button class="btn small plus" data-type="pa">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="combateLivre" aria-label="Combate Livre"><div id="arenaLivre"></div></dialog>
+    <dialog id="painelConstrutores" aria-labelledby="tituloConstrutores">
+        <form method="dialog">
+            <button class="btn small">✖ Fechar</button>
+        </form>
+        <h2 id="tituloConstrutores">🛠️ Construtores</h2>
+        <details style="clear:both;margin:1rem 0">
+            <summary class="btn">Vantagens, desvantagens e habilidades únicas</summary>
+            <div id="editorTracos"></div>
+        </details>
+        <details>
+            <summary class="btn">🧬 Construtor de Raças</summary>
+            <div id="editorRacas">Carregando catálogo…</div>
+        </details>
+        <details style="margin:1rem 0">
+            <summary class="btn">✨ Construtor de Magias</summary>
+            <div id="editorMagias"></div>
+        </details>
+        <details style="margin:1rem 0">
+            <summary class="btn">🛡️ Construtor de Equipamentos</summary>
+            <div id="editorEquipamentos"></div>
+        </details>
+        <details style="margin:1rem 0">
+            <summary class="btn">⚔️ Construtor de Conjuntos</summary>
+            <div id="editorConjuntos"></div>
+        </details>
+        <details style="margin:1rem 0">
+            <summary class="btn">⚔️ Construtor de Ataques Especiais</summary>
+            <div id="editorAtaques"></div>
+        </details>
+        <details id="personagem" style="margin:1rem 0">
+            <summary class="btn">👤 Construtor de Personagens</summary>
+            <form id="anatomia">
+                <h3>Anatomia</h3>
+                <p>Cada região tem uma barra de vida e uma de armadura. Os bônus de Corpo, Vitalidade e extras da ficha são somados à base.</p>
+                <div id="regioes"></div>
+                <div class="acoes">
+                    <button type="button" class="btn" id="novaParte">+ Região</button>
+                    <button type="button" class="btn" id="humanoide">Modelo humanoide</button>
+                </div>
+                <p role="status" id="resumoAnatomia"></p>
+                <div class="acoes">
+                    <button class="btn" type="submit">Aplicar à ficha</button>
+                    <button class="btn" type="button" id="cancelarPartes">Descartar alterações</button>
+                </div>
+            </form>
+        </details>
+    </dialog>
+
+    <!-- Painel de Regras -->
+    <div id="painelRegras" class="painel-regras">
+        <button id="fecharRegras" class="btn small fechar">✖ Fechar</button>
+
+        <div class="conteudo-regras">
+
+            <h2>📖 Regras — RPG PI FLASH</h2>
+            <div id="textoRegras">Carregando regras...</div>
+        </div>
+
+        <button id="voltarTopoRegras" class="btn small voltar-topo">⬆ Topo</button>
+    </div>
+    <script type="module" src="js/race-builder.js?v=tamanho69"></script>
+    <script type="module" src="js/spell-builder.js?v=protecao1"></script>
+    <script type="module" src="js/equipment-builder.js?v=controle1"></script>
+    <script type="module" src="js/set-builder.js?v=controle1"></script>
+    <script type="module" src="js/attack-builder.js?v=protecao1"></script>
+</body>
+
+</html>
