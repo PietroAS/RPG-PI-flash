@@ -39,11 +39,12 @@ export function renderPartes(atualizar) {
   }
 }
 
-export function iniciarAnatomia(atualizar) {
-  const form = byId("anatomia");
-  const lista = byId("regioes");
-  const resumo = byId("resumoAnatomia");
-  let rascunho, proximo;
+export function iniciarAnatomia(root, atualizar) {
+  const campo = id => root.getElementById(id);
+  const form = campo("anatomia");
+  const lista = campo("regioes");
+  const resumo = campo("resumoAnatomia");
+  let rascunho, proximo, modelo;
 
   function resumir() {
     const n = rascunho.length;
@@ -63,6 +64,7 @@ export function iniciarAnatomia(atualizar) {
 
   function desenhar() {
     lista.replaceChildren();
+    form.dispatchEvent(new Event("input", { bubbles:true }));
     rascunho.forEach((parte, i) => {
       const linha = document.createElement("div");
       linha.className = "regiao";
@@ -96,22 +98,32 @@ export function iniciarAnatomia(atualizar) {
 
   function carregar(origem) {
     rascunho = origem.map(p => ({ ...p }));
-    proximo = Math.max(6, ...PARTES.map(p => p.id)) + 1;
+    proximo = Math.max(6, ...PARTES.map(p => p.id), ...origem.map(p => p.id)) + 1;
     desenhar();
   }
-  const secao = byId("personagem");
-  secao.ontoggle = () => { if (secao.open) carregar(PARTES); };
-  byId("novaParte").onclick = () => incluir({ nome: "", vida: 2, ar: 0 }, rascunho.length);
-  byId("humanoide").onclick = () => carregar(humanoide);
-  byId("cancelarPartes").onclick = () => carregar(PARTES);
-  form.onsubmit = ev => {
-    ev.preventDefault();
+  campo("novaParte").onclick = () => incluir({ nome: "", vida: 2, ar: 0 }, rascunho.length);
+  campo("humanoide").onclick = () => carregar(humanoide);
+  campo("daFicha").onclick = () => carregar(PARTES);
+  campo("cancelarPartes").onclick = () => carregar(modelo);
+  form.addEventListener("invalid", () => { form.open = true; }, true);
+  campo("aplicarPartes").onclick = () => {
+    for (const input of lista.querySelectorAll("input")) {
+      if (!input.reportValidity()) return;
+    }
     const removidas = PARTES.filter(p => !rascunho.some(r => r.id === p.id));
     if (removidas.length && !confirm("Remover estas regiões e seus danos e extras? " +
         removidas.map(p => p.nome).join(", "))) return;
-    definirPartes(rascunho);
+    definirPartes(ler());
     atualizar();
     byId("painelConstrutores").close();
     document.querySelector(".recursos-vitais").scrollIntoView();
   };
+  function ler() {
+    return rascunho.map(p => ({ ...p, nome:p.nome.trim() }));
+  }
+  function selecionar(partes) {
+    modelo = partes?.length ? partes : humanoide;
+    carregar(modelo);
+  }
+  return { selecionar, ler };
 }

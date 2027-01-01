@@ -10,7 +10,7 @@
 
   <!-- Marked deve vir antes do seu script; ok manter assim -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script type="module" src="js/app.js?v=anatomia1"></script>
+  <script type="module" src="js/app.js?v=racial2"></script>
 <style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}#abrirCombate{background:#79422b;color:white}
 #combateLivre{padding:0 1rem 1rem;border:1px solid var(--cor-borda);border-radius:12px;background:var(--cor-ficha);color:var(--cor-texto);width:min(1100px,96vw);max-height:92dvh;margin:auto;overflow:auto}
 #combateLivre::backdrop{background:#0009}</style>  <link rel="stylesheet" href="css/anatomia.css">
@@ -279,23 +279,6 @@
             <summary class="btn">⚔️ Construtor de Ataques Especiais</summary>
             <div id="editorAtaques"></div>
         </details>
-        <details id="personagem" style="margin:1rem 0">
-            <summary class="btn">👤 Construtor de Personagens</summary>
-            <form id="anatomia">
-                <h3>Anatomia</h3>
-                <p>Cada região tem uma barra de vida e uma de armadura. Os bônus de Corpo, Vitalidade e extras da ficha são somados à base.</p>
-                <div id="regioes"></div>
-                <div class="acoes">
-                    <button type="button" class="btn" id="novaParte">+ Região</button>
-                    <button type="button" class="btn" id="humanoide">Modelo humanoide</button>
-                </div>
-                <p role="status" id="resumoAnatomia"></p>
-                <div class="acoes">
-                    <button class="btn" type="submit">Aplicar à ficha</button>
-                    <button class="btn" type="button" id="cancelarPartes">Descartar alterações</button>
-                </div>
-            </form>
-        </details>
     </dialog>
 
     <!-- Painel de Regras -->
@@ -310,7 +293,7 @@
 
         <button id="voltarTopoRegras" class="btn small voltar-topo">⬆ Topo</button>
     </div>
-    <script type="module" src="js/race-builder.js?v=tamanho69"></script>
+    <script type="module" src="js/race-builder.js?v=racial2"></script>
     <script type="module" src="js/spell-builder.js?v=protecao1"></script>
     <script type="module" src="js/equipment-builder.js?v=controle1"></script>
     <script type="module" src="js/set-builder.js?v=controle1"></script>
