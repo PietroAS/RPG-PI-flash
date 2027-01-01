@@ -59,7 +59,7 @@ for(const nivel of [1,2]){
 assert.equal(calc({exaustivo:true,dano:7}).custo,5);
 assert.equal(calc({exaustivo:2,lento:true,dano:12}).custo,5);
 assert.ok(calc({exaustivo:3,dano:3}).erros.length);
-assert.equal(calc({rapido:true,atordoar:1}).custo,2);
+assert.equal(calc({rapido:true,atordoar:1}).custo,1);
 console.log("Exaustão, PA e Golpe Rápido validados.");
 state.gasto.pa=3;
 assert.equal(gastar(calc({exaustivo:2,dano:7}),{exaustivo:2,dano:7}),false);
@@ -72,3 +72,38 @@ assert.equal(nivelFrenesi(),3);
 renovarPA();
 assert.equal(nivelFrenesi(),0);
 assert.equal(atualPA(),5);
+
+// Golpe Rápido B preserva o efeito, mesmo com o custo no piso.
+const rapido=calc({rapido:true,dano:2,atordoar:1});
+assert.deepEqual([rapido.custo,rapido.porGolpe,rapido.golpes,rapido.erros],[3,2.5,1,[]]);
+assert.equal(calc({rapido:true,desarmar:true}).custo,1);
+import { comprarArma, possuiArma, selecionar, combate, vagas, disponivel } from "../js/free-combat.js";
+assert.equal(comprarArma("desarmado","Desarmado"),false);
+assert.ok(comprarArma("espada","Espada"));
+assert.equal(comprarArma("espada-boa","Espada boa"),false);
+selecionar("armaEspecifica",false);
+selecionar("dano",true);
+assert.equal(vagas(),2);
+assert.equal(combate().pontos,1);
+const golpe={arma:"machado",modificadores:{armaEspecifica:true,dano:2}};
+assert.ok(!disponivel(golpe,combate().aprendidos));
+assert.equal(gastar(calc(golpe.modificadores),golpe.modificadores,"machado"),false);
+assert.equal(atualPA(),5);
+assert.ok(comprarArma("machado","Machado"));
+assert.ok(disponivel(golpe,combate().aprendidos));
+assert.equal(combate().pontos,2);
+state.arc=structuredClone(saved.arc);
+assert.ok(possuiArma("espada-boa")&&possuiArma("machado-boa"));
+assert.ok(!possuiArma("arco-longo"));
+import {conjuntos,pagamentoInicial,permitidoNaCriacao} from "../js/data/itens.js";
+for(const c of conjuntos){
+ const items=c.itens.map(id=>itens.find(i=>i.id===id));
+ assert.ok(items.every(permitidoNaCriacao),c.nome);
+ assert.ok(pagamentoInicial(items,c.desconto,2).pagar>=0);
+}
+for(const item of [{especial:true},{classe:"avancada"},{classe:"complexa"},{tipo:"acessorio",magico:true},{tipo:"armadura",classe:"pesada"},{qualidade:"Especial"}]){
+ assert.throws(()=>pagamentoInicial([item],0,0),RangeError);
+}
+import {advantages} from "../js/data/advantages.js";
+for(let i=81;i<=85;i++)assert.equal(advantages.filter(a=>a.numero===i).length,1);
+console.log("Golpe Rápido B, compras por tipo, cinco conjuntos e vantagens validados.");

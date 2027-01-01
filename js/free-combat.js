@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { atualizarTudo, configurarFrenesi } from "./ui.js";
 import { atualPA,totalPA,exaustao } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=exaustivo1";
+import { opcoes } from "./data/ataques-especiais.js?v=controle1";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -15,7 +15,21 @@ const catalogo=[...opcoes,...especiais];
 export const usados=m=>catalogo.filter(([k])=>k==="extras"?m.extras?.length:m[k]);
 export const combate=()=>state.arc.combate??={pontos:0,aprendidos:[],golpes:[]};
 
-export const disponivel=(x,ids)=>usados(x.modificadores).every(([k])=>ids.includes(k));
+const familias = new Map([
+  ["espada","Espada"],["espada-boa","Espada"],["espada-aco-negro","Espada"],["espada-longa","Espada"],
+  ["machado","Machado"],["machado-boa","Machado"],["arco-longo","Arco longo"],["arco-longo-boa","Arco longo"]
+]);
+export const tipoArma = id => familias.get(id) || id;
+export const escolhas = () => combate().armasEspecificas ?? [];
+export const possuiArma = id => !!id && id!=="desarmado" && escolhas().some(x=>x.tipo===tipoArma(id));
+export const vagas = () => combate().aprendidos.length + Math.max(0,escolhas().length-1);
+export function comprarArma(id,nome){
+  if(!id || id==="desarmado" || possuiArma(id))return false;
+  (combate().armasEspecificas??=[]).push({tipo:tipoArma(id),nome:familias.get(id)||nome});
+  selecionar("armaEspecifica",true);
+  return true;
+}
+export const disponivel=(x,ids)=>(!x.modificadores.armaEspecifica||possuiArma(x.arma))&&usados(x.modificadores).every(([k])=>ids.includes(k));
 // A ficha registra o gasto de PA, mas não o tipo da ação anterior.
 function precisaConfirmarMovimento(m){
   return m.lento&&!m.estacionario&&totalPA()-atualPA()===1;
@@ -25,7 +39,8 @@ export function custoExecucao(r,m){
   const exigido=precisaConfirmarMovimento(m)?atualPA():Math.max(totalPA(),atualPA());
   return Math.max(r.custo,exigido);
 }
-export function gastar(r,m){
+export function gastar(r,m,armaId){
+  if(m.armaEspecifica&&!possuiArma(armaId))return false;
   const pa=custoExecucao(r,m);
   if(r.erros.length)return false;
   if(!Number.isFinite(pa)||pa<=0||atualPA()<pa)return false;
@@ -36,10 +51,11 @@ export function gastar(r,m){
   return pa;
 }
 export function selecionar(k,on){
+  if(k==="armaEspecifica"&&(!on||!escolhas().length))return;
   const c=combate(), ids=new Set(c.aprendidos);
   if(on)ids.add(k);else ids.delete(k);
   c.aprendidos=[...ids];
-  c.pontos=Math.ceil(ids.size/2);
+  c.pontos=Math.ceil(vagas()/2);
   atualizarTudo();
 }
 export function preparar(root,atualizar){
@@ -84,7 +100,7 @@ export function preparar(root,atualizar){
     el("save").disabled=!!missing.length;
     el("usarPA").onclick=()=>{
       if(erro||!form.querySelector("#dano").checkValidity()||!el("alvos").checkValidity()||!el("cansativo").checkValidity())return;
-      if(!gastar(r,m)){atualizar();return;}
+      if(!gastar(r,m,el("arma").value)){atualizar();return;}
       atualizar();el("msg").textContent=(m.contra||r.soAparar?"Reserva paga. Controle até 3 ativações na mesa. Restam ":"Golpe usado. Restam ")+atualPA()+" PA.";
     };
     return missing.length;

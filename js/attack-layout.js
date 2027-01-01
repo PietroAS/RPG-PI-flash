@@ -1,5 +1,5 @@
-import { grupos } from "./data/ataques-especiais.js?v=exaustivo1";
-import { especiais, combate, selecionar } from "./free-combat.js?v=exaustivo1";
+import { grupos } from "./data/ataques-especiais.js?v=controle1";
+import { comprarArma, possuiArma, escolhas, vagas, especiais, combate, selecionar } from "./free-combat.js?v=controle1";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;
@@ -154,8 +154,20 @@ button:hover{border-color:var(--cobre)!important}
         if(check)input.checked=on;
         else input.value=on?({curto:"desconto",extras:""}[k]??1):({curto:"",extras:""}[k]??0);
       }
+      const vinculada=livre&&k==="armaEspecifica";
+      function comprar(){
+        const arma=el("arma"), id=arma.value, nome=arma.selectedOptions[0]?.textContent;
+        if(!id||id==="desarmado"){alert("Selecione uma arma antes de aprender Arma específica.");return false;}
+        if(possuiArma(id))return true;
+        if(!confirm("Aprender Arma específica para "+nome+"? A escolha é fixa e ocupa uma vaga na ficha."))return false;
+        return comprarArma(id,nome);
+      }
       function toggle(on){
-        if(livre)selecionar(k,on);
+        if(vinculada){
+          if(!on){enabled.checked=!enabled.checked;alterar();return;}
+          if(!comprar())return;
+        }
+        if(livre&&!vinculada)selecionar(k,on);
         if(!row.chosen||!on)configurar(on);
         enabled.checked=true;
         if(on){cards.insertBefore(card,cards.firstChild);aba(false);}
@@ -168,7 +180,14 @@ button:hover{border-color:var(--cobre)!important}
         enabled.setAttribute("aria-label","Usar "+n+" neste golpe");
         card.querySelector("button").title="Remover da lista de modificadores da ficha";
       }
-      card.querySelector("button").onclick=()=>toggle(false);
+      if(vinculada){
+        const add=card.querySelector("button");
+        add.textContent="Aprender arma selecionada";
+        add.title="Cada tipo adicional ocupa outra vaga";
+        add.setAttribute("aria-label",add.textContent);
+        add.onclick=()=>toggle(true);
+        btn.onclick=()=>toggle(true);
+      }else card.querySelector("button").onclick=()=>toggle(false);
     }
   }
   for(const x of [...form.children])x.hidden=true;
@@ -178,9 +197,12 @@ button:hover{border-color:var(--cobre)!important}
   function render(r,m){
     const filtro=normal(el("busca").value.trim()), c=livre?combate():null;
     const ids=livre?c.aprendidos:[...registros.values()].filter(x=>x.chosen).map(x=>x.k);
-    const n=ids.length, pontos=Math.ceil(n/2);
+    const n=livre?vagas():ids.length, pontos=Math.ceil(n/2);
     el("investimento").textContent=n+(n===1?" selecionado":" selecionados")+" · "+pontos+(pontos===1?" ponto":" pontos");
     for(const x of registros.values()){
+      if(livre&&x.k==="armaEspecifica"){
+        x.card.querySelector("small").textContent="Escolhas fixas: "+(escolhas().map(a=>a.nome).join(", ")||"selecione uma arma para concluir a compra antiga")+". Desmarque para atacar sem desconto. Cada novo tipo ocupa uma vaga.";
+      }
       x.btn.hidden=!normal(x.n).includes(filtro);
       x.btn.setAttribute("aria-pressed",ids.includes(x.k));
       x.card.hidden=!x.chosen;

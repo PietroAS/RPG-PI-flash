@@ -116,7 +116,7 @@ export const grupos = {
     ["estacionario","Estacionário",-1,"Não se mova durante o turno."],
     ["investidaObrigatoria","Investida obrigatória",-1,"Avance pelo menos uma zona antes de atacar."],
     ["terreno","Terreno específico",-1,"Exija uma condição ambiental relevante."],
-    ["armaEspecifica","Arma específica",-1,"Restrinja a técnica a um tipo específico de arma."]
+    ["armaEspecifica","Arma específica",-1,"Escolha o tipo de arma ao aprender o modificador. O desconto só vale com esse tipo em mãos. Cada novo tipo exige outra vaga."]
   ],
   "Riscos e sacrifícios": [
     ["vulneravel","Vulnerável",-1,"Ao usar a técnica, você fica Vulnerável e rola as defesas com desvantagem."],
@@ -130,7 +130,7 @@ export const grupos = {
     ["destrutivo","Destrutivo",-1,"Danifique sua arma ao atacar."]
   ],
   "Velocidade e outras limitações": [
-    ["rapido","Golpe Rápido",-1,"O golpe custa 1 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais."],
+    ["rapido","Golpe Rápido",-2,"O golpe custa 2 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
     ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque."]

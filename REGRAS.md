@@ -292,7 +292,9 @@ Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espa
 
 **Calcule o custo.** Comece com 1 PA para um ataque normal ou penetrante e 2 PA para um pesado. Some os custos das melhorias e subtraia os descontos. O mínimo é 1 PA. Escolha pelo menos uma melhoria e só conceda descontos por limitações reais.
 
-**Golpe Rápido.** Uma técnica de 3 PA que causaria 6 de dano passa a custar 2 PA. Em um acerto comum, o dano cai para 3. Contra 2 AR, a região perde 1 PV. Para atacar de novo, pague o custo de outra ação. Golpe Rápido é incompatível com Lento, Golpes Múltiplos e Golpe adicional.
+**Arma específica.** Se você escolheu espada, trocar uma espada simples por uma boa mantém o desconto. Se perder a espada, pode usar a técnica sem o desconto, desde que a nova arma seja compatível. Para também receber o desconto com machado, aprenda Arma específica novamente. Cada compra ocupa uma vaga. Nunca desconte duas vezes no mesmo golpe.
+
+**Golpe Rápido.** Uma técnica de 3 PA que causaria 6 de dano passa a custar 1 PA. Em um acerto comum, o dano cai para 3. Contra 2 AR, a região perde 1 PV. Para atacar de novo, pague o custo de outra ação. Golpe Rápido é incompatível com Lento, Golpes Múltiplos e Golpe adicional.
 
 **Lento.** Use os PA máximos da ficha para o desconto e os PA restantes para verificar se pode atacar. Com 5 PA máximos, desconte 3. Se a técnica custava 7 PA, o mínimo é 4. Você pode se mover por 1 PA antes e gastar os 4 restantes, ou ficar parado e gastar os 5. Com Estacionário, não pode se mover. A penalidade de −1 no acerto é própria de Lento e permite usar Mirado.
 
@@ -422,7 +424,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 | Estacionário | -1 | Não se mova durante o turno. |
 | Investida obrigatória | -1 | Avance pelo menos uma zona antes de atacar. |
 | Terreno específico | -1 | Exija uma condição ambiental relevante. |
-| Arma específica | -1 | Restrinja a técnica a um tipo específico de arma. |
+| Arma específica | -1 | Escolha o tipo de arma ao aprender o modificador. O desconto só vale com esse tipo em mãos. Cada novo tipo exige outra vaga. |
 
 #### Riscos e sacrifícios
 
@@ -442,7 +444,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Golpe Rápido | -1 | O golpe custa 1 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais. |
+| Golpe Rápido | -2 | O golpe custa 2 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
 | Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque. |
@@ -653,19 +655,19 @@ Cada jogador recebe **2 pontos extras exclusivos** para escolher um conjunto ini
 
 - **Guerreiro (3)** → Capacete, peitoral, arma branca, escudo, 2x armadura de braço.
 - **Ladino (3)** → Capuz, peitoral, 2x adagas, arma de tiro curto.
-- **Mago (3)** → Foco mágico, livro de magias, arma branca, manto, chapéu.
+- **Mago (3)** → Cristal comum de conjuração, livro de magias, arma branca, manto, chapéu.
 - **Paladino (4)** → Capacete, peitoral, 2x armadura de braço, 2x armadura de pernas, arma branca, escudo.
 - **Patrulheiro (3)** → Peitoral, capacete, 2x armadura de pernas, arma de tiro longo, arma branca.
 
-- Todos os itens dos conjuntos iniciais podem chegar à qualidade **Boa**. Armas e armaduras mágicas, avançadas ou complexas e armaduras pesadas podem ser compradas avulsas.
+- Na criação, tanto os conjuntos quanto as compras avulsas aceitam equipamentos até a qualidade **Boa**. Equipamentos especiais, avançados, complexos, mágicos e armaduras pesadas só podem ser obtidos durante a campanha. O cristal inicial do Mago não tem magia própria.
 - Os Conjuntos devem oferecer **1 ou 2 pontos de desconto** para seus itens.
 
 #### Compra de equipamentos na criação
 
 - **1 ponto de equipamento equivale a 250 Cu (2 Ag e 50 Cu)** para calcular o preço base. O mestre pode definir um preço comercial específico em cobre, inclusive para itens avançados fora das faixas comuns abaixo.
-- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. Pode também comprar peças avulsas, inclusive de placas, respeitando os espaços disponíveis.
+- Na criação, o jogador pode combinar os 2 pontos exclusivos de equipamento, pontos de personagem e dinheiro inicial. O limite de qualidade vale para todas as formas de pagamento. Respeite os espaços disponíveis.
 - O valor comercial do conjunto é a soma dos preços individuais. Somente na criação, aplique o desconto do conjunto e depois desconte os pontos usados. Pague em moedas a fração restante do subtotal em pontos, arredondada ao cobre mais próximo. Itens de custo zero em pontos com preço definido são pagos integralmente em moedas.
-- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para comprar um peitoral de placas avulso.
+- O conjunto Paladino soma 5 pontos (12 Ag e 50 Cu). Com desconto de 1 ponto e 2 pontos exclusivos, paga-se 2/5 do preço, ou 5 Ag. Usando também 1 ponto de personagem, paga-se 2 Ag e 50 Cu e sobram 7 Ag e 50 Cu para compras permitidas na criação.
 - Pontos não usados não viram moedas. Moedas não compram pontos, atributos, vantagens ou habilidades.
 
 ---
@@ -1058,6 +1060,11 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 75 | Mana Selvagem | -3 | Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5. |
 | 76 | Canalização Coletiva | -3 | Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina. |
 | 77 | Frenesi | -2 | Cada acerto aumenta Frenesi em 1 nível, até 3. Some +1 de dano físico por nível a partir do próximo golpe. No nível 1, a defesa permanece normal. Nos níveis 2 e 3, aplique −1 à defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano. |
+| 81 | Mente Alerta | -2 | Some +2 a cada teste de Espírito para remover Atordoar, inclusive no primeiro turno. No segundo, some também o bônus normal de +1. |
+| 82 | Imunidade a Atordoar | -4 | Atordoar não retira seus PA. O ataque ainda causa dano e aplica seus outros efeitos. Esta vantagem não protege contra Exaustivo ou Cansativo. |
+| 83 | Base Firme | -2 | Quando um golpe com Derrubar acertar, role Corpo + Agilidade. Se igualar ou superar o acerto final, permaneça de pé. O dano e os outros efeitos continuam valendo. |
+| 84 | Pegada Firme | -1 | Ao sofrer Desarmar, role Corpo + Força. Se igualar ou superar o acerto final, mantenha o equipamento na mão. Faça um teste por equipamento ameaçado. |
+| 85 | Escapista | -1 | Some +2 ao teste de Força para escapar de Imobilizado. A tentativa ainda ocupa um turno e o sucesso concede os dois turnos normais de imunidade. |
 
 ---
 
