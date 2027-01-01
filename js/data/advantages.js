@@ -3392,9 +3392,9 @@ export const advantages = [
     "numero": 77,
     "id": "frenesi",
     "nome": "Frenesi",
-    "custo": 4,
+    "custo": 2,
     "categoria": "Combate",
-    "descricao": "Cada acerto aumenta Frenesi em 1 nível, até 3. Cada nível soma +1 de dano físico a partir do próximo golpe e impõe −1 na defesa, até −2 de defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano.",
+    "descricao": "Cada acerto aumenta Frenesi em 1 nível, até 3. Some +1 de dano físico por nível a partir do próximo golpe. No nível 1, a defesa permanece normal. Nos níveis 2 e 3, aplique −1 à defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano.",
     "parametros": [],
     "efeitos": [
       {

@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { atualizarTudo, configurarFrenesi } from "./ui.js";
-import { atualPA,totalPA } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=combateE";
+import { atualPA,totalPA,exaustao } from "./calculations.js";
+import { opcoes } from "./data/ataques-especiais.js?v=exaustivo1";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -21,7 +21,7 @@ function precisaConfirmarMovimento(m){
   return m.lento&&!m.estacionario&&totalPA()-atualPA()===1;
 }
 export function custoExecucao(r,m){
-  if(!m.lento)return r.custo;
+  if(!m.lento)return r.exaustivo?Math.max(r.custo,atualPA()):r.custo;
   const exigido=precisaConfirmarMovimento(m)?atualPA():Math.max(totalPA(),atualPA());
   return Math.max(r.custo,exigido);
 }
@@ -30,6 +30,7 @@ export function gastar(r,m){
   if(r.erros.length)return false;
   if(!Number.isFinite(pa)||pa<=0||atualPA()<pa)return false;
   if(precisaConfirmarMovimento(m)&&!confirm("O único PA gasto neste turno foi usado para se mover? O golpe Lento vai consumir todo o saldo ("+pa+" PA)."))return false;
+  if(r.exaustivo){state.arc.exaustao=r.exaustivo+1;state.arc.turnoExausto=false;}
   state.gasto.pa=Number(state.gasto.pa||0)+pa;
   atualizarTudo();
   return pa;
@@ -60,6 +61,11 @@ export function preparar(root,atualizar){
   painel.append(tracker);
   configurarFrenesi(tracker);
   root.prepend(painel);
+  const next=document.createElement("button");
+  next.type="button";
+  next.textContent="Próximo turno";
+  next.onclick=()=>document.dispatchEvent(new Event("combate-proximo-turno"));
+  painel.querySelector(".cab").append(next);
   const form=root.querySelector("form"), box=form.querySelector(".box");
   const action=document.createElement("div");
   action.innerHTML='<button type="button" id="usarPA">Usar golpe</button><small id="necessarios"></small>';
@@ -70,7 +76,7 @@ export function preparar(root,atualizar){
     const missing=active.filter(([k])=>!learned.includes(k));
     el("saldoPA").textContent="PA "+atualPA()+" / "+totalPA();
     const custo=custoExecucao(r,m);
-    const motivo=atualPA()<r.custo?"PA insuficientes. O golpe exige "+r.custo+" PA.":m.lento&&atualPA()<custo?(m.estacionario?"Estacionário exige que você permaneça parado. Use Lento no início do turno.":"Antes de Lento, só é permitido um movimento de 1 PA."):"";
+    const motivo=exaustao()?"Sem ações por exaustão. Avance em Turnos → Próximo turno.":atualPA()<r.custo?"PA insuficientes. O golpe exige "+r.custo+" PA.":m.lento&&atualPA()<custo?(m.estacionario?"Estacionário exige que você permaneça parado. Use Lento no início do turno.":"Antes de Lento, só é permitido um movimento de 1 PA."):"";
     const erro=missing.length?"Selecione na lista — "+missing.map(x=>x[1]).join(", ")+".":r.erros.length?"Revise a combinação.":motivo;
     el("necessarios").textContent=erro;
     el("usarPA").textContent=(m.contra||r.soAparar?"Reservar · ":"Usar golpe · ")+custo+" PA";

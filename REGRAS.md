@@ -296,6 +296,8 @@ Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espa
 
 **Lento.** Use os PA máximos da ficha para o desconto e os PA restantes para verificar se pode atacar. Com 5 PA máximos, desconte 3. Se a técnica custava 7 PA, o mínimo é 4. Você pode se mover por 1 PA antes e gastar os 4 restantes, ou ficar parado e gastar os 5. Com Estacionário, não pode se mover. A penalidade de −1 no acerto é própria de Lento e permite usar Mirado.
 
+**Exaustivo.** Aprenda os dois níveis com uma vaga e escolha um ao executar a técnica. Os PA adicionais valem só para esse golpe. Pague pelo menos 1 PA próprio. Após a execução, mesmo se errar, perca o saldo do turno. Durante a exaustão, você ainda pode se defender sem gastar ações. Com 5 PA máximos, um golpe de 8 PA exige 5 PA próprios no nível I ou 3 no nível II. Se combinar com Lento, calcule ambos sobre os mesmos 5 PA máximos, sem somar o bônus à base. Lento continua consumindo todo o saldo.
+
 **Resolva o dano.** Some os modificadores fixos antes de dividir. Escolha só um entre Golpe Rápido, Golpes Múltiplos e Golpe adicional. Cada golpe deve ter pelo menos 0,5 de dano antes da proteção. Role acerto e região separadamente. Em um crítico, dobre o dano e ignore metade da armadura. Aplique a proteção de cada região e, por último, Execução. Com 5 de dano e 2 AR, Execução causa (5 − 2) × 2 = 6 de dano.
 
 **Reserve as reações.** Aparar sozinho custa 1 PA e não ataca. Se fizer parte de um ataque, reserve esse ponto além do custo do ataque. Já Contra-ataque reserva a técnica inteira uma única vez. Um ataque normal com Contra-ataque e Execução reserva 1 + 1 + 2 = 4 PA. Cada defesa bem-sucedida permite usá-lo uma vez, até três execuções antes do próximo turno. Controle as ativações na mesa.
@@ -403,7 +405,8 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 | Carregado | -2 | Dedique um turno anterior inteiro à preparação. |
 | Recarga curta | -1 | Após usar a técnica, passe 1 turno completo sem repeti-la. Outras técnicas continuam disponíveis. |
 | Recarga longa | -2 | Após usar a técnica, passe 3 turnos completos sem repeti-la. Outras técnicas continuam disponíveis. |
-| Exaustivo | -2 | Você não pode atacar no próximo turno. |
+| Exaustivo I | +½ dos PA máximos para o golpe | Arredonde o bônus para cima. Depois do golpe, fique sem ações até o fim do próximo turno. |
+| Exaustivo II | +100% dos PA máximos para o golpe | Depois do golpe, fique sem ações até o fim dos próximos dois turnos. |
 | Cansativo | −1 por PA perdido | Perca ações no próximo turno. |
 | Requer item extra | −1 a −4 | Indique o item necessário. Comum dá −1, incomum −2, raro −3 e muito raro −4. |
 
@@ -439,7 +442,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Golpe Rápido | -1 | Reduza o custo da técnica em 1 PA, até o mínimo de 1 PA. Role um único ataque. Some os bônus de dano, divida o total por 2 e só então aplique o crítico, se houver, e a armadura. O desconto não concede um ataque extra. |
+| Golpe Rápido | -1 | O golpe custa 1 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
 | Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque. |
@@ -455,7 +458,7 @@ A defesa é definida por:
 
 > **Defesa = dado de Corpo + ⌊(FOR + AGI + DES) ÷ 3⌋ + escudo (se houver) + modificadores de defesa**
 
-Arredonde apenas a média para baixo. Com FOR 2, AGI 4 e DES 2, a média acrescenta 2. Em Frenesi 3, a penalidade de 2 anula esse bônus.
+Arredonde apenas a média para baixo. Com FOR 2, AGI 4 e DES 2, a média acrescenta 2. Em Frenesi 3, a penalidade de 1 reduz esse bônus para 1.
 
 Ao usar escudos pequenos ou médios, o jogador pode optar por defender (usando o bônus do escudo) **ou** esquivar (gastando ponto de ação), nunca ambos, exceto se o mestre permitir ou em **Campanhas Heroicas**.
 
@@ -1054,7 +1057,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
 | 75 | Mana Selvagem | -3 | Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5. |
 | 76 | Canalização Coletiva | -3 | Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina. |
-| 77 | Frenesi | -4 | Cada acerto aumenta Frenesi em 1 nível, até 3. Cada nível soma +1 de dano físico a partir do próximo golpe e impõe −1 na defesa, até −2 de defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano. |
+| 77 | Frenesi | -2 | Cada acerto aumenta Frenesi em 1 nível, até 3. Some +1 de dano físico por nível a partir do próximo golpe. No nível 1, a defesa permanece normal. Nos níveis 2 e 3, aplique −1 à defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano. |
 
 ---
 

@@ -105,7 +105,7 @@ export const grupos = {
     ["carregado","Carregado",-2,"Dedique um turno anterior inteiro à preparação."],
     ["recargaCurta","Recarga curta",-1,"Após usar a técnica, passe 1 turno completo sem repeti-la. Outras técnicas continuam disponíveis."],
     ["recargaLonga","Recarga longa",-2,"Após usar a técnica, passe 3 turnos completos sem repeti-la. Outras técnicas continuam disponíveis."],
-    ["exaustivo","Exaustivo",-2,"Você não pode atacar no próximo turno."]
+    ["exaustivo","Exaustivo",-1,"Ganhe PA só para este golpe. I concede metade dos PA máximos, arredondada para cima. II concede o total. Após o golpe, perca o saldo atual e fique sem ações por mais 1 ou 2 turnos, respectivamente."]
   ],
   "Condições de utilização": [
     ["emboscada","Emboscada",-2,"O alvo precisa desconhecer sua presença."],
@@ -130,7 +130,7 @@ export const grupos = {
     ["destrutivo","Destrutivo",-1,"Danifique sua arma ao atacar."]
   ],
   "Velocidade e outras limitações": [
-    ["rapido","Golpe Rápido",-1,"Reduza o custo da técnica em 1 PA, até o mínimo de 1 PA. Role um único ataque. Some os bônus de dano, divida o total por 2 e só então aplique o crítico, se houver, e a armadura. O desconto não concede um ataque extra."],
+    ["rapido","Golpe Rápido",-1,"O golpe custa 1 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
     ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque."]
@@ -148,6 +148,8 @@ export const obterMirado=valor=>niveisMirado.find(x=>x.nivel===(valor===true?2:v
 const zonas=["curta","media","longa","muito_longa"];
 export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
   const descontoLento=m.lento?Math.ceil(paMaximos/2):0;
+  const exaustivo=m.exaustivo===true?1:(m.exaustivo||0);
+  const bonusExaustivo=exaustivo===1?Math.ceil(paMaximos/2):exaustivo===2?paMaximos:0;
   const atordoar=m.atordoar===true?1:(m.atordoar??0);
   const soAparar=!!m.aparar&&!m.dano&&!m.alvos&&!m.extras?.length&&!m.raridade&&!m.cansativo&&!m.curto&&!opcoes.some(([k])=>k!=="aparar"&&m[k]);
   const base=soAparar?0:modo==="pesado"?2:1;
@@ -155,7 +157,8 @@ export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
   const zona=zonas.indexOf(arma.alcance);
   const erros=[];
   if(!Number.isInteger(atordoar)||atordoar<0||atordoar>3)erros.push("Escolha de 1 a 3 níveis de Atordoar.");
-  if(m.lento&&(!Number.isFinite(paMaximos)||paMaximos<0))erros.push("Confira os PA máximos da ficha.");
+  if(![0,1,2].includes(exaustivo)||Number.isNaN(m.exaustivo))erros.push("Escolha Exaustivo I ou II.");
+  if((m.lento||exaustivo)&&(!Number.isFinite(paMaximos)||paMaximos<0))erros.push("Confira os PA máximos da ficha.");
   const mirado=obterMirado(m.mirado);
   if(m.mirado&&!mirado)erros.push("Escolha um nível de Mirado entre I e III.");
   if(![dano,alvos,cansativo,raridade].every(n=>Number.isSafeInteger(n)&&n>=0)||raridade>4)erros.push("Confira os valores numéricos.");
@@ -190,11 +193,11 @@ export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
   const ativos=opcoes.filter(([k])=>m[k]);
   const positivos=dano+alvos+extras.length+ativos.reduce((s,[k,,n])=>s+(k==="atordoar"?2*atordoar:k==="mirado"?(mirado?.pa??0):Math.max(0,n)),0);
   if(!positivos)erros.push("Escolha pelo menos uma melhoria.");
-  const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[k,,n])=>s+(k==="lento"?descontoLento:Math.max(0,-n)),0);
-  const custo=Math.max(1,base+positivos-reducoes);
+  const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[k,,n])=>s+(k==="exaustivo"?0:k==="lento"?descontoLento:Math.max(0,-n)),0);
+  const custo=Math.max(1,base+positivos-reducoes-bonusExaustivo);
   const inteiro=Math.max(0.5,inicial+dano+frenesi-(m.fraco?1:0));
   if((m.rapido||m.multiplos)&&inteiro<1)erros.push("É necessário pelo menos 1 de dano antes de dividir.");
   const porGolpe=m.rapido||m.multiplos?inteiro/2:inteiro;
   const quantidade=ativos.length+extras.length+[dano,alvos,cansativo,raridade,m.curto].filter(Boolean).length;
-  return {inicial,frenesi,soAparar,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soAparar?0:porGolpe,golpes:soAparar?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
+  return {exaustivo,bonusExaustivo,inicial,frenesi,soAparar,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soAparar?0:porGolpe,golpes:soAparar?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
 }
