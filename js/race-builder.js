@@ -1,3 +1,5 @@
+import { iniciarAnatomia } from "./anatomia.js?v=racial2";
+import { atualizarTudo } from "./ui.js";
 import { races } from "./data/races.js?v=fada1";
 import { advantages, origensLunares } from "./data/advantages.js?v=tamanho69";
 import { iniciarTracos, resumoEfeito } from "./trait-builder.js?v=tamanho69";
@@ -24,7 +26,16 @@ function iniciar(host) {
   host.replaceChildren();
   const root = host.attachShadow({mode:"open"});
   root.innerHTML = `
+    <link rel="stylesheet" href="css/anatomia.css?v=racial2">
     <style>
+      #anatomia {border:1px solid var(--cor-borda);border-radius:8px;padding:.8rem;margin:.8rem 0}
+      #anatomia summary {cursor:pointer;font-weight:bold}
+      #anatomia label {margin:0}
+      #anatomia button {font-size:.9rem}
+      #anatomia .acoes button:not(#aplicarPartes) {background:transparent;color:inherit}
+      #anatomia .regiao .acoes button:last-child:not(#aplicarPartes) {background:#932f33;color:white}
+      #resumoAnatomia {display:inline-block;font-weight:normal;font-size:.9rem}
+    
       :host {display:block;clear:both;max-width:960px;margin:auto}
       * {box-sizing:border-box}
       form {margin:0}
@@ -54,10 +65,23 @@ function iniciar(host) {
         <label>Nome da raça<input id="name" required maxlength="80" pattern=".*\\S.*"></label>
         <label>Especialização (+1)<select id="bonus"></select></label>
       </div>
+      <details id="anatomia">
+        <summary>Anatomia da raça · <span id="resumoAnatomia"></span></summary>
+        <small>Cada região tem uma barra de vida e uma de armadura. A ficha soma os bônus de Corpo, Vitalidade e extras aos valores base.</small>
+        <div id="regioes"></div>
+        <div class="acoes">
+          <button type="button" id="novaParte">+ Região</button>
+          <button type="button" id="humanoide">Modelo humanoide</button>
+          <button type="button" id="daFicha">Usar anatomia da ficha</button>
+          <button type="button" id="cancelarPartes">Restaurar anatomia da raça</button>
+        </div>
+        <small>Salvar cópia e Exportar raça incluem a anatomia. Para testar só as barras no personagem atual, use o botão abaixo.</small>
+        <button type="button" id="aplicarPartes">Aplicar anatomia à ficha</button>
+      </details>
       <div class="grid"><section id="vantagens">Vantagens · 1 a 3</section>
         <section id="desvantagens">Desvantagens · até 3</section></div>
       <section id="skill">Habilidade única · racial ou vantagem padrão de 1 ponto (sem custo)</section>
-      <small>Golpe Especial ficará disponível com o construtor de ataques. Salvar cria uma cópia neste navegador e mantém a ficha intacta.</small>
+      <small>Salvar cria uma cópia neste navegador e mantém a ficha intacta.</small>
       <details id="exportRace">
         <summary style="cursor:pointer;font-weight:bold">Exportar raça</summary>
         <small>Exporte o modelo atual, mesmo sem salvar. O TXT contém o trecho para o catálogo e o JS contém o módulo completo da raça.</small>
@@ -231,9 +255,17 @@ function iniciar(host) {
     sync();
   }
 
+  const anatomia = iniciarAnatomia(root, atualizarTudo);
+  document.getElementById("abrirAnatomia")?.addEventListener("click", () => {
+    document.getElementById("toggleConstrutores").click();
+    host.closest("details").open = true;
+    get("#anatomia").open = true;
+    get("#anatomia").scrollIntoView({block:"start"});
+  });
   function load() {
     race = structuredClone(find([...races,...copies],model.value) ||
       {nome:"", especializacao:null, vantagens:[], desvantagens:[]});
+    anatomia.selecionar(race.anatomia);
     get("#name").value = race.nome;
     bonus.value = race.especializacao || "";
     // O Goblin de referência possui quatro vantagens em REGRAS.md.
@@ -333,6 +365,7 @@ function iniciar(host) {
     copy.id = slug(get("#name").value.trim());
     copy.nome = get("#name").value.trim();
     copy.especializacao = bonus.value || null;
+    copy.anatomia = anatomia.ler();
     return copy;
   }
   const manual=get("#exportRace textarea");
@@ -376,6 +409,7 @@ function iniciar(host) {
     copies.push(copy);
     addModel(copy,true);
     model.value = copy.id;
+    anatomia.selecionar(copy.anatomia);
     refreshActions();
     msg.textContent = "Cópia salva.";
   };
