@@ -1,3 +1,4 @@
+import { iniciarAnatomia } from "./anatomia.js";
 import { restaurarLocal } from "./storage.js";
 import { bindInputs, atualizarTudo } from "./ui.js";
 import { iniciarRegras } from "./rules.js?v=construtores2";
@@ -10,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   atualizarTudo();
 
+  iniciarAnatomia(atualizarTudo);
   iniciarRegras();
 
   iniciarArquivos();

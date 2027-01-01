@@ -2,7 +2,7 @@
 // 📦 IMPORTAÇÕES
 // ==================================================
 
-import { state } from "./state.js";
+import { state, PARTES, definirPartes } from "./state.js";
 import { getAtributo } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { num, byId } from "./utils.js";
@@ -34,7 +34,7 @@ function readFile(file, callback) {
 // ==================================================
 function coletarFicha() {
   const camposNum = Array.from(
-    document.querySelectorAll('input[type="number"]'),
+    document.querySelectorAll('input[type="number"]:not(#anatomia *)'),
   ).reduce((acc, el) => {
     acc[el.id] = num(el.value);
     return acc;
@@ -48,6 +48,7 @@ function coletarFicha() {
   );
 
   return {
+    anatomia: PARTES,
     arc: state.arc,
     meta: { versao: "2.3.x", atualizadoEm: new Date().toISOString() },
     basicos: {
@@ -90,6 +91,7 @@ function coletarFicha() {
 }
 
 function aplicarFicha(data) {
+  definirPartes(data.anatomia, data.extras, data.gasto);
   if (data.basicos) {
     ["nome", "idade", "sexo", "tamanho", "raca", "cor", "nivel"].forEach(
       (id) => {
@@ -104,20 +106,14 @@ function aplicarFicha(data) {
     if (byId(k)) byId(k).value = v;
   });
 
-  ["pv", "ar"].forEach((tipo) => {
-    Object.entries(data.extras?.[tipo] || {}).forEach(([id, v]) => {
-      state.extras[tipo][id] = num(v);
-      const el = byId(`${tipo === "pv" ? "vida" : "arm"}Extra-${id}`);
-      if (el) el.value = v;
-    });
-  });
   state.extras.mana = data.extras?.mana || 0;
   state.extras.pa = data.extras?.pa || 0;
   if (byId("manaExtra")) byId("manaExtra").value = state.extras.mana;
   if (byId("paExtra")) byId("paExtra").value = state.extras.pa;
 
   state.arc = data.arc || {};
-  state.gasto = data.gasto || state.gasto;
+  state.gasto.mana = data.gasto?.mana ?? 0;
+  state.gasto.pa = data.gasto?.pa ?? 0;
   ["habilidades", "defeitos", "magias", "equipamentos", "dinheiro"].forEach(
     (id) => {
       if (byId(id)) byId(id).value = data.textos?.[id] || "";
@@ -166,4 +162,3 @@ export function iniciarArquivos() {
     });
   });
 }
-

@@ -28,3 +28,27 @@ PARTES.forEach((p) => {
   state.gasto.ar[p.id] = 0;
 });
 
+export const humanoide = PARTES.map(p => ({ ...p }));
+
+// Mantém a referência usada pelos cálculos. Os valores pertencem ao ID, não à posição.
+export function definirPartes(lista = humanoide, extras = state.extras, gasto = state.gasto) {
+  const ids = new Set();
+  if (!Array.isArray(lista) || !lista.length) throw Error("Anatomia vazia");
+  const partes = lista.map(({ id, nome, vida, ar }) => {
+    if (!Number.isSafeInteger(id) || id < 1 || ids.has(id) ||
+        typeof nome !== "string" || !nome.trim() ||
+        !Number.isFinite(vida) || vida <= 0 || !Number.isFinite(ar) || ar < 0)
+      throw Error("Região inválida");
+    ids.add(id);
+    return { id, nome: nome.trim(), vida, ar };
+  });
+  for (const [alvo, origem] of [[state.extras, extras], [state.gasto, gasto]]) {
+    for (const tipo of ["pv", "ar"]) {
+      alvo[tipo] = Object.fromEntries(partes.map(({ id }) => {
+        const valor = Number(origem?.[tipo]?.[id]);
+        return [id, Number.isFinite(valor) ? valor : 0];
+      }));
+    }
+  }
+  PARTES.splice(0, PARTES.length, ...partes);
+}

@@ -1,8 +1,9 @@
+import { renderPartes } from "./anatomia.js";
 // ==================================================
 // 📦 IMPORTAÇÕES
 // ==================================================
 
-import { PARTES, state } from "./state.js";
+import { PARTES, state, definirPartes } from "./state.js";
 
 import {
   getAtributo,
@@ -25,6 +26,7 @@ import { num, byId } from "./utils.js";
 // 🖥️ ATUALIZAÇÃO DE INTERFACE
 // ==================================================
 export function atualizarTudo() {
+  renderPartes(atualizarTudo);
   // Dados dos atributos principais
   byId("corpoDado").textContent =
     "Dado: " + calcularDados(getAtributo("corpo"));
@@ -150,11 +152,7 @@ export function bindInputs() {
     .querySelectorAll('input[type="number"],input[type="text"], textarea')
     .forEach((el) => {
       el.addEventListener("input", () => {
-        if (el.id.startsWith("vidaExtra-"))
-          state.extras.pv[el.id.split("-")[1]] = num(el.value);
-        else if (el.id.startsWith("armExtra-"))
-          state.extras.ar[el.id.split("-")[1]] = num(el.value);
-        else if (el.id === "manaExtra") state.extras.mana = num(el.value);
+        if (el.id === "manaExtra") state.extras.mana = num(el.value);
         else if (el.id === "paExtra") state.extras.pa = num(el.value);
         atualizarTudo();
       });
@@ -165,7 +163,7 @@ export function bindInputs() {
     const b = ev.target.closest("button");
     if (!b || !b.dataset.type) return;
     const t = b.dataset.type; // pv | ar | mana | pa
-    const id = b.dataset.id; // 1..6 para pv/ar
+    const id = b.dataset.id; // identificador da região
     const minus = b.classList.contains("minus");
 
     if (t === "pv" || t === "ar") {
@@ -217,12 +215,7 @@ export function bindInputs() {
     state.arc = {};
     document.dispatchEvent(new Event("arc-reload"));
     // Zera estado interno
-    PARTES.forEach((p) => {
-      state.extras.pv[p.id] = 0;
-      state.extras.ar[p.id] = 0;
-      state.gasto.pv[p.id] = 0;
-      state.gasto.ar[p.id] = 0;
-    });
+    definirPartes(undefined, {}, {});
     state.extras.mana = state.extras.pa = 0;
     state.gasto.mana = state.gasto.pa = 0;
 

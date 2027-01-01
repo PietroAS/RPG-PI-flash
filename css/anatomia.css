@@ -1,0 +1,24 @@
+#anatomia .regiao {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 6rem 6rem auto;
+  gap: .6rem;
+  align-items: end;
+  border-bottom: 1px solid var(--cor-borda);
+  padding: .75rem 0;
+}
+#anatomia label { display: grid; gap: .3rem; min-width: 0; }
+#anatomia input { width: 100%; box-sizing: border-box; min-width: 0; margin: 0; }
+#anatomia .acoes { display: flex; flex-wrap: wrap; gap: .4rem; }
+#anatomia > .acoes { margin-top: .8rem; }
+#anatomia button:disabled { opacity: .45; cursor: default; }
+#resumoAnatomia { font-weight: bold; }
+[data-parte] .titulo { overflow-wrap: anywhere; max-width: 14rem; }
+#barrasPV, #barrasAR { flex-wrap: nowrap; overflow-x: auto; justify-content: safe center; max-width: 100%; }
+.status-area .status-box:is(.pv,.ar) { flex: none; overflow-wrap: anywhere; height: auto; min-height: 4.5rem; }
+@media (max-width: 760px) {
+  #anatomia .regiao { grid-template-columns: 1fr 1fr; }
+  #anatomia .regiao > :is(label:first-child,.acoes) { grid-column: 1 / -1; }
+}
+#painelConstrutores #anatomia { float: none; margin: 1rem auto; max-width: 54rem; }
+.barra-status .conteudo-barra { max-width: 100%; min-width: 0; }
+#barrasPV .status-box, #barrasAR .status-box { max-height: 8rem; overflow-y: auto; justify-content: safe center; }

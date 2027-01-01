@@ -2,7 +2,7 @@
 // 📦 IMPORTAÇÕES
 // ==================================================
 
-import { state } from "./state.js";
+import { state, PARTES, definirPartes } from "./state.js";
 
 // ==================================================
 // 💾 LOCALSTORAGE
@@ -13,7 +13,7 @@ const LS_KEY = "rpg_pi_flash_ficha";
 export function salvarLocal() {
   const payload = {
     inputs: Array.from(
-      document.querySelectorAll('input[type="number"], input[type="text"]'),
+      document.querySelectorAll('input[type="number"]:not(#anatomia *), input[type="text"]:not(#anatomia *)'),
     ).map((el) => ({
       id: el.id,
       value: el.value,
@@ -24,6 +24,7 @@ export function salvarLocal() {
       value: el.value,
     })),
 
+    anatomia: PARTES,
     arc: state.arc,
     extras: state.extras,
     gasto: state.gasto,
@@ -62,6 +63,7 @@ export function restaurarLocal() {
 
     state.gasto = saved.gasto || state.gasto;
 
+    definirPartes(saved.anatomia);
     state.dark = !!saved.dark;
 
     const toggleDark = document.getElementById("toggleDark");
@@ -73,4 +75,3 @@ export function restaurarLocal() {
     document.body.classList.toggle("dark", state.dark);
   } catch {}
 }
-
