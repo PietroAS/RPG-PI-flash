@@ -289,38 +289,55 @@ Cada ponto investido na vantagem **Golpe Especial** permite aprender dois modifi
 
 Combine os modificadores conhecidos no momento do ataque ou salve quantos golpes quiser. Não há limite de memorização nem custo de aquisição por combinação. Um modelo salvo não ensina seus modificadores. Golpes não gastam mana.
 
-Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espada simples e ataque normal, pode usar Desarmar por 3 PA ou combinar os dois por 2 PA e causar 0,5 de dano antes da armadura.
+Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espada simples e ataque normal, pode usar Desarmar por 2 PA ou combinar os dois por 1 PA e causar 0,5 de dano antes da armadura.
 
-O construtor começa com 1 PA para ataques normais e penetrantes ou 2 PA para pesados. Some as melhorias e subtraia os descontos, com mínimo de 1 PA. Antes de um golpe **Lento**, você pode fazer um único movimento de 1 PA, exceto com **Estacionário**. Nenhuma outra ação pode anteceder o golpe no turno. Depois de se mover, você ainda precisa ter PA suficientes para pagar o custo após os descontos. O golpe consome todos os PA restantes. Escolha ao menos uma melhoria. Só aplique descontos que imponham uma limitação real.
+**Calcule o custo.** Comece com 1 PA para um ataque normal ou penetrante e 2 PA para um pesado. Some os custos das melhorias e subtraia os descontos. O mínimo é 1 PA. Escolha pelo menos uma melhoria e só conceda descontos por limitações reais.
 
-Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificadores fixos e antes de aplicar a armadura. Cada golpe precisa causar pelo menos 0,5 antes da proteção. Aplique a proteção separadamente por acerto, salvo quando o golpe a ignora. Escolha apenas uma opção entre Golpe Rápido, Golpes Múltiplos e Golpe adicional.
+**Lento.** Use os PA máximos da ficha para o desconto e os PA restantes para verificar se pode atacar. Com 5 PA máximos, desconte 3. Se a técnica custava 7 PA, o mínimo é 4. Você pode se mover por 1 PA antes e gastar os 4 restantes, ou ficar parado e gastar os 5. Com Estacionário, não pode se mover. A penalidade de −1 no acerto é própria de Lento e permite usar Mirado.
+
+**Resolva o dano.** Some os modificadores fixos antes de dividir. Escolha só um entre Golpe Rápido, Golpes Múltiplos e Golpe adicional. Cada golpe deve ter pelo menos 0,5 de dano antes da proteção. Role acerto e região separadamente. Em um crítico, dobre o dano e ignore metade da armadura. Aplique a proteção de cada região e, por último, Execução. Com 5 de dano e 2 AR, Execução causa (5 − 2) × 2 = 6 de dano.
+
+**Reserve as reações.** Aparar sozinho custa 1 PA e não ataca. Se fizer parte de um ataque, reserve esse ponto além do custo do ataque. Já Contra-ataque reserva a técnica inteira uma única vez. Um ataque normal com Contra-ataque e Execução reserva 1 + 1 + 2 = 4 PA. Cada defesa bem-sucedida permite usá-lo uma vez, até três execuções antes do próximo turno. Controle as ativações na mesa.
+
+#### Aplicação de efeitos em ataques múltiplos
+
+Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equipamento. Uma execução da técnica reúne todos os seus golpes.
+
+| Frequência | Efeitos |
+|---|---|
+| A cada acerto | Dano e Perfurante. Resolva cada região separadamente. |
+| A cada golpe que causar dano aos PV | Sangramento. Some os acúmulos da região e renove sua duração. |
+| Uma vez por execução | Atordoar, Derrubar, Imobilizar e Empurrão. Três acertos de Atordoar II retiram 2 PA por turno, não 6. |
+| Uma vez por equipamento na execução | Desarmar. O mesmo item não pode cair duas vezes. |
+
+**Chuva Carmesim.** Combine Golpes Múltiplos, Sangramento, Perfurante e Lento. Com arma de dano 2, Potência 2 e 4 PA máximos, o custo é 1 + 1 + 1 + 1 + 2 − 2 = 4 PA. Role três ataques com −1 no acerto e 2 de dano cada, ignorando 1 AR por golpe. Se dois ferirem o mesmo braço, ele sofre 1 de dano por turno por dois turnos.
 
 #### Dano e ofensividade
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Potência | +1 por ponto | Some dano ao ataque antes de dividir. |
-| Perfurante | +1 | Ignore 1 AR. |
-| Destruidor | +1 | Dobre o dano à durabilidade da armadura. |
-| Sangramento | +1 | Cause 0,5 de dano por turno durante 2 turnos. |
-| Execução | +2 | Dobre o dano se a parte atingida estiver abaixo de 25% dos PV máximos. |
-| Impacto | +2 | Transfira metade do dano absorvido pela armadura para os PV. |
+| Potência | +1 por ponto | Some 1 de dano por nível antes de dividir o dano entre golpes. |
+| Perfurante | +1 | Cada acerto ignora 1 AR da região, até o mínimo de 0 AR. Não combine com ataque penetrante. |
+| Destruidor | +1 | Com durabilidade ativa, dobre apenas o desgaste da armadura. |
+| Sangramento | +1 | Cada golpe que ferir a região acrescenta 0,5 de dano por turno por 2 turnos. Um novo ferimento com Sangramento na mesma região soma o dano e renova os 2 turnos de todos os acúmulos dali. |
+| Execução | +2 | Após aplicar a armadura, dobre o dano restante de cada golpe. Se a proteção absorver tudo, o dano continua zero. Vale em qualquer faixa de PV. |
+| Impacto | +2 | Metade do dano que a armadura absorveu também atinge os PV da região. |
 | Crescente | +2 | Cada acerto consecutivo com a técnica soma 0,5 de dano, até +2. |
 
 #### Precisão e técnica
 
-**Mirado** ocupa uma única vaga de aprendizado. Antes de rolar o ataque, escolha um dos três níveis. O bônus vale apenas para o acerto. Nenhum nível pode ser usado junto com **Difícil** no mesmo golpe.
+**Mirado** ocupa uma única vaga de aprendizado. Antes de rolar o ataque, escolha um dos três níveis. Some o dado ao ataque, inclusive ao verificar o crítico. Ele não aumenta o dano diretamente. Nenhum nível pode ser usado junto com **Difícil** no mesmo golpe.
 
 | Modificador | PA | Efeito |
 |---|---|---|
 | Mirado I | +2 | Some 1d4 ao acerto. |
 | Mirado II | +3 | Some 1d6 ao acerto. |
 | Mirado III | +4 | Some 1d8 ao acerto. |
-| Preciso | +1 | Reduza em 2 a penalidade de ataques guiados. |
+| Preciso | +1 | Em ataques guiados, reduza em 2 a penalidade por errar a região, até zerá-la. |
 | Cirúrgico | +3 | Escolha a parte atingida sem penalidade de região. |
-| Finta | +2 | O alvo defende com desvantagem contra este golpe. |
-| Indefensável | +1 | O alvo não pode usar escudo contra o golpe. |
-| Inesquivável | +2 | O alvo não pode esquivar deste golpe. |
+| Finta | +2 | Em cada golpe, o alvo rola a defesa duas vezes e usa o menor resultado. |
+| Indefensável | +1 | O alvo ainda rola a defesa, mas não soma o dado do escudo. |
+| Inesquivável | +2 | O alvo não pode gastar PA para esquivar. A defesa normal continua valendo. |
 | Ricochete | +1 | Após o primeiro acerto, atinja um segundo alvo com metade do dano. |
 
 #### Movimento e posicionamento
@@ -329,7 +346,7 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 |---|---|---|
 | Investida | +1 | Avance uma zona em direção ao alvo antes de atacar. |
 | Recuo | +1 | Afaste-se uma zona após atacar. |
-| Empurrão | +1 | Empurre o alvo uma zona ao acertar. |
+| Empurrão | +1 | Ao acertar, afaste o alvo uma zona. Aplique uma vez por técnica. |
 | Puxão | +1 | Aproxime o alvo uma zona. |
 | Transposição | +1 | Troque de posição com o alvo atingido. |
 | Acrobático | +1 | Atravesse a posição do inimigo e termine atrás dele. |
@@ -339,32 +356,36 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Derrubar | +1 | Deixe o adversário caído. |
-| Desarmar | +2 | O alvo solta um equipamento empunhado. |
-| Imobilizar | +2 | Impeça o deslocamento por 1 turno. |
-| Atordoar | +2 | O alvo perde 1 PA no próximo turno. |
+| Derrubar | +1 | Ao acertar, deixe o alvo Caído uma vez por técnica. Enquanto caído, ele tem desvantagem nas ações, metade dos PA e metade do movimento. Levantar consome um turno, salvo vantagem. |
+| Desarmar | +1 | O alvo solta um equipamento empunhado. Cada equipamento só pode cair uma vez por técnica. Recolher custa 1 PA e pode provocar um ataque de oportunidade de um inimigo próximo. O alvo fica Vulnerável durante a coleta. |
+| Imobilizar | +2 | O alvo não pode se deslocar. Para escapar, gasta um turno e precisa igualar ou superar o teste de Força de quem o prende. Ao escapar, fica imune a Imobilizado por 2 turnos. Aplique uma vez por técnica. |
+| Atordoar | +2 por nível | Por nível, retire 1 PA por turno durante 2 turnos, até 0 PA. Aplique uma vez por técnica. Outras aplicações somam a perda sem renovar a duração. No início do turno, Espírito + Resistência deve superar o ataque causador para remover a aplicação. Some +1 ao teste no segundo turno. |
 | Interromper | +1 | Interrompa uma ação em andamento, inclusive canalização. |
 | Desorientar | +1 | O alvo sofre −2 no próximo teste de ataque. |
 | Debilitar | +2 | Reduza uma especialização do alvo em 1 por um turno. |
 | Efeito extra | +1 por efeito | Combine um efeito próprio com o mestre. |
+
+**Atordoado.** Escolha de 1 a 3 níveis. Registre o ataque que causou cada aplicação. Remova a aplicação quando o teste a superar. Se uma nova aplicação entrar no segundo turno, ela termina junto com a primeira. O alvo pode ficar sem PA.
+
+**Vulnerável.** Role a defesa duas vezes e use o menor resultado. Ao recolher uma arma, resolva assim o ataque de oportunidade, se houver.
 
 #### Defesa e reação
 
 | Modificador | PA | Efeito |
 |---|---|---|
 | Defensivo | +1 | Receba +1 na defesa até seu próximo turno. |
-| Contra-ataque | +1 | Reaja após uma defesa bem-sucedida. |
+| Contra-ataque | +1 | Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. |
 | Retaliação | +1 | Reaja após sofrer dano. |
 | Interceptação | +1 | Reaja ao ataque de um inimigo contra um aliado próximo. |
-| Aparar | +1 | Bloqueie um ataque com sua arma durante a técnica. |
+| Aparar | 1 de reserva | Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula. |
 | Guarda | +1 | Conceda +1 de defesa a um aliado próximo até seu próximo turno. |
 
 #### Múltiplos ataques e área
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Golpes Múltiplos | +1 | Realize três ataques com metade do dano cada. |
-| Golpe adicional | +2 | Realize um ataque adicional com dano integral. |
+| Golpes Múltiplos | +1 | Role 3 ataques. Cada um causa metade do dano calculado e enfrenta a armadura separadamente. |
+| Golpe adicional | +2 | Role 2 ataques ao todo. Cada um causa o dano integral e enfrenta a armadura separadamente. |
 | Varredura | +2 | Atinge todos ao redor do atacante, inclusive aliados. |
 | Linha | +2 | Atinge todos em linha reta dentro do alcance. |
 | Cone | +2 | Atinge todos em uma área frontal. |
@@ -377,8 +398,8 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 |---|---|---|
 | Preparação | -1 | Gaste uma ação anterior preparando o golpe. |
 | Carregado | -2 | Dedique um turno anterior inteiro à preparação. |
-| Recarga curta | -1 | Aguarde 1 turno completo antes de repetir a técnica. |
-| Recarga longa | -2 | Aguarde 3 turnos completos antes de repetir a técnica. |
+| Recarga curta | -1 | Após usar a técnica, passe 1 turno completo sem repeti-la. Outras técnicas continuam disponíveis. |
+| Recarga longa | -2 | Após usar a técnica, passe 3 turnos completos sem repeti-la. Outras técnicas continuam disponíveis. |
 | Exaustivo | -2 | Você não pode atacar no próximo turno. |
 | Cansativo | −1 por PA perdido | Perca ações no próximo turno. |
 | Requer item extra | −1 a −4 | Indique o item necessário. Comum dá −1, incomum −2, raro −3 e muito raro −4. |
@@ -389,7 +410,7 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 |---|---|---|
 | Emboscada | -2 | O alvo precisa desconhecer sua presença. |
 | Pelas costas | -1 | Ataque por trás do alvo. |
-| Finalizador | -1 | A parte visada precisa estar abaixo de 50% dos PV. |
+| Finalizador | -1 | Só use se a região visada tiver menos de metade dos PV máximos. A restrição concede desconto, sem multiplicar o dano. |
 | Sequencial | -1 | Acerte outro ataque antes deste no mesmo turno. |
 | Desesperado | -2 | Só use quando estiver gravemente ferido. |
 | Estacionário | -1 | Não se mova durante o turno. |
@@ -401,7 +422,7 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Vulnerável | -1 | Fique exposto a contra-ataques. |
+| Vulnerável | -1 | Ao usar a técnica, você fica Vulnerável e rola as defesas com desvantagem. |
 | Guarda aberta | -1 | Defenda com desvantagem até seu próximo turno. |
 | Desequilíbrio | -1 | Caia se errar. |
 | Comprometido | -1 | Não esquive até seu próximo turno. |
@@ -415,10 +436,10 @@ Para Golpe Rápido ou Golpes Múltiplos, divida o dano após somar os modificado
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Golpe Rápido | -1 | Faça um só ataque com metade do dano final. |
+| Golpe Rápido | -1 | Faça um único ataque com metade do dano antes da armadura. Não concede outro ataque. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
-| Lento | -3 | Permite apenas um movimento prévio de 1 PA, salvo com Estacionário. Exige o custo final disponível e consome todos os PA restantes. |
+| Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. |
 | Curto | 0 ou −1 | Reduza o alcance em uma zona. Combine o desconto com o mestre. |
 
 Os jogadores e o mestre podem criar outros modificadores, se acharem válido.
@@ -1028,7 +1049,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
 | 75 | Mana Selvagem | -3 | Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5. |
 | 76 | Canalização Coletiva | -3 | Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina. |
-| 77 | Frenesi | -4 | O primeiro acerto inicia a sequência sem bônus. Após o segundo, o terceiro e o quarto acertos consecutivos, o bônus de dano físico passa a +1, +2 e +3, respectivamente, a partir do ataque seguinte. A defesa cai pelo mesmo valor. O limite é +3 de dano e −3 de defesa. Errar um ataque ou passar um turno inteiro sem atacar encerra o Frenesi. |
+| 77 | Frenesi | -4 | O primeiro acerto inicia a sequência. Após o segundo, o terceiro e o quarto acertos, o próximo ataque físico recebe, respectivamente, +1, +2 ou +3 de dano. A penalidade de defesa acompanha o bônus de dano, limitada a −2. Cada erro reduz a sequência em um nível. Um turno inteiro sem atacar encerra Frenesi. |
 
 ---
 

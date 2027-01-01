@@ -1,8 +1,8 @@
-import { advantages } from "./data/advantages.js?v=tamanho69";
+import { advantages } from "./data/advantages.js?v=efeitos2";
 import { disadvantages } from "./data/disadvantages.js?v=tamanho69";
 import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js?v=tamanho69";
-import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=momentos1";
-import { MOMENTOS_EFEITO, CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=momentos1";
+import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=efeitos2";
+import { MOMENTOS_EFEITO, CAMPOS_AFETAVEIS, TIPOS_EFEITO, ALVOS_EFEITO, OPERADORES_EFEITO, CONTEXTOS_EFEITO } from "./data/effects_guide.js?v=efeitos2";
 
 const labels = {
   pv_atuais_partes:"PV atuais de cada parte do corpo", espirito:"Espírito", forca:"Força", resistencias:"Resistências", inteligencia:"Inteligência",
@@ -480,6 +480,11 @@ export function iniciarTracos(catalogs, onSave) {
           <label>Período<select id="period"><option value="combate">Combate</option><option value="turno">Turno</option><option value="dia">Dia</option><option value="sessao">Sessão</option><option value="campanha">Campanha</option></select></label>
         </div>
         <small>Zero indica sem limite. O número é calculado a partir do catálogo atual. Confira a numeração antes de colar exportações parciais.</small>
+      </details>
+      <details>
+        <summary>Como aplicar efeitos em ataques múltiplos</summary>
+        <p>Por acerto, resolva dano e Perfurante. Por golpe que ferir a região, acumule Sangramento e renove a duração.</p>
+        <p>Por execução, aplique Atordoar, Derrubar, Imobilizar e Empurrão apenas uma vez. Desarmar vale uma vez por equipamento na execução.</p>
       </details>
       <small id="hint"></small>
       <label>Descrição do efeito<textarea required rows="3" maxlength="1500" placeholder="Ex. Recebe +2 em testes de percepção debaixo d’água."></textarea></label>

@@ -1,16 +1,18 @@
-import { organizar, combina } from "./attack-layout.js?v=salvos1";
-import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=lento3";
-import { atualPA } from "./calculations.js";
+import { organizar, combina } from "./attack-layout.js?v=efeitos2";
+import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=efeitos2";
+import { atualPA, totalPA } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=lento3";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe as calcularBase, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=efeitos2";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
+const calcularGolpe=(arma,modo,m)=>calcularBase(arma,modo,m,totalPA());
 const key="pi-flash.ataques.v1";
 const base=[{id:"desarmado",nome:"Desarmado",alcance:"curta",ataques:{normal:0.5,penetrante:0.5,pesado:1}},...itens.filter(i=>i.tipo==="arma")];
 const fmt=n=>n.toLocaleString("pt-BR");
 const sinal=n=>(n>0?"+":"")+n;
 const linhas=lista=>lista.map(([id,nome,n,ajuda])=>
+  id==="atordoar" ? '<label>Níveis de Atordoar<select id="atordoar"><option value="1">I · −1 PA por turno (+2 PA)</option><option value="2">II · −2 PA por turno (+4 PA)</option><option value="3">III · −3 PA por turno (+6 PA)</option></select></label>' :
   id==="mirado" ? `<label>Nível de Mirado<select id="mirado">${niveisMirado.map(x=>`<option value="${x.nivel}">${x.nome} · +${x.dado} no acerto · +${x.pa} PA</option>`).join("")}</select></label>` :
   `<label class="check"><input type="checkbox" id="${id}"><span>${nome} (${sinal(n)} PA)<small>${ajuda}</small></span></label>`).join("");
 const checks=positivo=>Object.entries(grupos).filter(([,v])=>(v[0][2]>0)===positivo)
@@ -120,7 +122,7 @@ function iniciar(host,livre=false){
   const read=k=>{
     const dados=livre && k===key ? structuredClone(combate().golpes) : JSON.parse(localStorage.getItem(k)||"[]");
     if(k===key)for(const x of dados){
-      if(x.modificadores?.mirado!==true&&!x.modificadores?.lento)continue;
+      if(!x.modificadores)continue;
       if(x.modificadores.mirado===true)x.modificadores.mirado=2;
       const arma=x.armaLocal||base.find(i=>i.id===x.arma);
       if(arma)x.pa=calcularGolpe(arma,x.modo,x.modificadores).custo;
@@ -151,6 +153,7 @@ function iniciar(host,livre=false){
     const m={};
     for(const k of nums)if(+el(k).value)m[k]=+el(k).value;
     for(const [k] of opcoes)if(el(k).checked)m[k]=true;
+    if(el("atordoar").value)m.atordoar=Number(el("atordoar").value);
     if(el("mirado").value)m.mirado=Number(el("mirado").value);
     if(el("curto").value)m.curto=el("curto").value;
     const extras=el("extras").value.split("\n").map(x=>x.trim()).filter(Boolean);
@@ -177,7 +180,7 @@ function iniciar(host,livre=false){
     }
     el("weapon").textContent="Dano inicial de "+fmt(a.ataques[modo])+". O dano indicado é por acerto. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
-    el("math").textContent=r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
+    el("math").textContent=(m.lento?"Lento −"+r.descontoLento+" PA ("+totalPA()+" máximos), −1 no acerto · ":"")+r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
     el("cost").textContent=(r.custo+" PA"+(m.lento?" · todos os PA restantes":""))+" · "+usados(m).length+" modificadores · 0 mana";
     el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes de ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
@@ -198,7 +201,8 @@ function iniciar(host,livre=false){
     el("descricao").value=x?.descricao||"";
     el("modo").value=x?.modo||"normal";
     for(const k of nums)el(k).value=m[k]||0;
-    for(const [k] of opcoes)if(k!=="mirado")el(k).checked=!!m[k];
+    for(const [k] of opcoes)if(k!=="mirado"&&k!=="atordoar")el(k).checked=!!m[k];
+    el("atordoar").value=Number(m.atordoar||1);
     el("mirado").value=obterMirado(m.mirado)?.nivel??1;
     el("curto").value=m.curto||"";
     el("extras").value=(m.extras||[]).join("\n");
@@ -242,8 +246,8 @@ function iniciar(host,livre=false){
     if(!arma)return {texto:"Arma indisponível."};
     const m=x.modificadores,r=calcularGolpe(arma,x.modo,m);
     const mods=usados(m).map(([k,n])=>k==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":n+(typeof m[k]==="number"?" "+m[k]:""));
-    const texto=[arma.nome,x.modo,r.custo+" PA"+(m.lento?" mín.":""),
-      "Dano "+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
+    const texto=[arma.nome,x.modo,r.custo+" PA"+(m.lento?" mín. · −1 no acerto":""),
+      r.soAparar?"Reserva sem ataque":(m.execucao?"Dano antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" × ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
     return {r,texto:[texto,x.descricao,...r.erros].filter(Boolean).join("\n")};
   }
   function descrever(x,btn,area){
@@ -255,7 +259,7 @@ function iniciar(host,livre=false){
     if(btn.hidden)return;
     const custo=custoExecucao(r,x.modificadores);
     btn.disabled=!!aviso||atualPA()<custo||!!r.erros.length;
-    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":"Usar golpe · "+custo+" PA";
+    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":(x.modificadores.contra||r.soAparar?"Reservar · ":"Usar golpe · ")+custo+" PA";
   }
   function mostrar(){
     const x=model();
@@ -381,6 +385,8 @@ function iniciar(host,livre=false){
     catch{el("source").open=true;el("notice").textContent="Copie o código abaixo.";}
   };
   const update=()=>{refresh();preview();};
+  document.getElementById("agilidade")?.addEventListener("input",preview);
+  document.getElementById("paExtra")?.addEventListener("input",preview);
   if(livre){
     modoLivre=preparar(root,update);
     const dialog=host.closest("dialog");
