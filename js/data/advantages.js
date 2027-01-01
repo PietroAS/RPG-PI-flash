@@ -3392,9 +3392,9 @@ export const advantages = [
     "numero": 77,
     "id": "frenesi",
     "nome": "Frenesi",
-    "custo": 4,
+    "custo": 2,
     "categoria": "Combate",
-    "descricao": "Cada acerto aumenta Frenesi em 1 nível, até 3. Cada nível soma +1 de dano físico a partir do próximo golpe e impõe −1 na defesa, até −2 de defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano.",
+    "descricao": "Cada acerto aumenta Frenesi em 1 nível, até 3. Some +1 de dano físico por nível a partir do próximo golpe. No nível 1, a defesa permanece normal. Nos níveis 2 e 3, aplique −1 à defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano.",
     "parametros": [],
     "efeitos": [
       {
@@ -3479,4 +3479,10 @@ export const advantages = [
     efeitos: [{ tipo: "Especial", alvo: "Self", valor: null, afetados: ["mana"], contexto: ["magia"], condicoes: [], automatizavel: false }],
     repeticoes: { permitido: false, maximo: 1 },
   },
+  {"numero": 81, "id": "mente-alerta", "nome": "Mente Alerta", "custo": 2, "categoria": "Combate", "descricao": "Some +2 a cada teste de Espírito para remover Atordoar, inclusive no primeiro turno. No segundo, some também o bônus normal de +1.", "parametros": [], "efeitos": [{"tipo": "Especial", "alvo": "Self", "valor": null, "afetados": [], "contexto": ["combate"], "condicoes": [], "automatizavel": false}], "repeticoes": {"permitido": false, "maximo": 1}},
+  {"numero": 82, "id": "imunidade-a-atordoar", "nome": "Imunidade a Atordoar", "custo": 4, "categoria": "Combate", "descricao": "Atordoar não retira seus PA. O ataque ainda causa dano e aplica seus outros efeitos. Esta vantagem não protege contra Exaustivo ou Cansativo.", "parametros": [], "efeitos": [{"tipo": "Especial", "alvo": "Self", "valor": null, "afetados": [], "contexto": ["combate"], "condicoes": [], "automatizavel": false}], "repeticoes": {"permitido": false, "maximo": 1}},
+  {"numero": 83, "id": "base-firme", "nome": "Base Firme", "custo": 2, "categoria": "Combate", "descricao": "Quando um golpe com Derrubar acertar, role Corpo + Agilidade. Se igualar ou superar o acerto final, permaneça de pé. O dano e os outros efeitos continuam valendo.", "parametros": [], "efeitos": [{"tipo": "Especial", "alvo": "Self", "valor": null, "afetados": [], "contexto": ["combate"], "condicoes": [], "automatizavel": false}], "repeticoes": {"permitido": false, "maximo": 1}},
+  {"numero": 84, "id": "pegada-firme", "nome": "Pegada Firme", "custo": 1, "categoria": "Combate", "descricao": "Ao sofrer Desarmar, role Corpo + Força. Se igualar ou superar o acerto final, mantenha o equipamento na mão. Faça um teste por equipamento ameaçado.", "parametros": [], "efeitos": [{"tipo": "Especial", "alvo": "Self", "valor": null, "afetados": [], "contexto": ["combate"], "condicoes": [], "automatizavel": false}], "repeticoes": {"permitido": false, "maximo": 1}},
+  {"numero": 85, "id": "escapista", "nome": "Escapista", "custo": 1, "categoria": "Combate", "descricao": "Some +2 ao teste de Força para escapar de Imobilizado. A tentativa ainda ocupa um turno e o sucesso concede os dois turnos normais de imunidade.", "parametros": [], "efeitos": [{"tipo": "Especial", "alvo": "Self", "valor": null, "afetados": [], "contexto": ["combate"], "condicoes": [], "automatizavel": false}], "repeticoes": {"permitido": false, "maximo": 1}},
+  {"numero": 86, "id": "formacao-defensiva", "nome": "Formação Defensiva", "custo": 2, "categoria": "Combate", "descricao": "No início do seu turno, escolha outro aliado próximo sem gastar PA. Até o início do seu próximo turno, ele soma a cada defesa o dado correspondente à metade do seu nível de Corpo, arredondada para baixo. A proteção exige proximidade e que você esteja consciente e capaz de defender. Some os dados de todos os protetores válidos.", "parametros": [], "efeitos": [{"tipo": "Especial", "alvo": "Self", "valor": null, "afetados": [], "contexto": ["combate"], "condicoes": [], "automatizavel": false}], "repeticoes": {"permitido": false, "maximo": 1}},
 ];

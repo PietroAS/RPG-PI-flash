@@ -2,7 +2,7 @@ import { initSpellEditor } from './spell-editor.js';
 import { initGrimoire } from './grimoire.js';
 import { spells } from './data/spells.js';
 import { state } from './state.js';
-import { getAtributo as attr, atualMana, totalMana, totalPA, atualPA } from './calculations.js';
+import { getAtributo as attr, atualMana, totalMana, totalPA, atualPA, renovarPA, exaustao, encerrarProtecao } from './calculations.js';
 import { atualizarTudo } from './ui.js';
 import { discounts, calcularMagia } from './magic-cost.js';
 
@@ -418,6 +418,7 @@ function cast(){
     if(changed)return note('Configuração alterada. Use Ajuste para valores existentes ou improvise com Magia Livre.');
   }
   if(!m.channel&&atualMana()<c.mana)return note('Mana insuficiente. Canalizar permite acumular mana.');
+  if(exaustao())return note('Sem ações por exaustão.');
   if(c.full?(atualPA()<totalPA()||totalPA()<=0):atualPA()<c.pa)return note('PA insuficientes neste turno.');
   const name=m.name.trim()||'Magia livre';
   const key='spell:'+name.toLowerCase();
@@ -449,7 +450,9 @@ $('cancel').onclick=stop;
 $('resetTurns').onclick=()=>{
   const a=arc();
   const warning=a.charge?' A conjuração em andamento será interrompida.':'';
-  if(!confirm('Voltar ao turno 1 e limpar as recargas das magias?'+warning+' Mana e PA permanecem como estão.'))return;
+  if(!confirm('Voltar ao turno 1 e limpar exaustão, proteções concedidas e recargas das magias?'+warning+' Mana e PA permanecem como estão.'))return;
+  if(exaustao()){ delete a.exaustao; delete a.turnoExausto; state.gasto.pa=totalPA(); }
+  encerrarProtecao();
   a.turn=1;
   delete a.ready;
   delete a.charge;
@@ -459,10 +462,12 @@ $('resetTurns').onclick=()=>{
 $('next').onclick=()=>{
   const a=arc();
   a.turn=(a.turn||1)+1;
-  state.gasto.pa=0;
+  renovarPA();
   spend(Math.min(regen(),Math.max(0,totalMana()-atualMana()))*-1);
+  if(exaustao())return log('Turno '+a.turn+' · Exaustão. Sem ações neste turno.');
   if(a.charge)advanceCharge();else log('Turno '+a.turn+' · Recursos atualizados.');
 };
+document.addEventListener("combate-proximo-turno",()=>$("next").click());
 $('cast').onclick=cast;
 $('load').onchange=load;
 $('new').onclick=()=>rebuild();

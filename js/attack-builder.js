@@ -1,23 +1,30 @@
-import { organizar, combina } from "./attack-layout.js?v=combateE";
-import { preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=combateE";
-import { atualPA, totalPA, getAtributo, nivelFrenesi } from "./calculations.js";
+import { organizar, combina } from "./attack-layout.js?v=protecao1";
+import { possuiArma, preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=protecao1";
+import { atualPA, totalPA, getAtributo, nivelFrenesi, exaustao } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
-import { itens } from "./data/itens.js?v=qualidade1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe as calcularBase, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=combateE";
+import { itens } from "./data/itens.js?v=controle1";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe as calcularBase, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=protecao1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
-const calcularGolpe=(arma,modo,m)=>calcularBase(arma,modo,m,totalPA(),getAtributo("forca"),nivelFrenesi());
+
 const key="pi-flash.ataques.v1";
 const base=[{id:"desarmado",nome:"Desarmado",alcance:"curta",ataques:{normal:0.5,penetrante:0.5,pesado:1}},...itens.filter(i=>i.tipo==="arma")];
 const fmt=n=>n.toLocaleString("pt-BR");
 const sinal=n=>(n>0?"+":"")+n;
 const linhas=lista=>lista.map(([id,nome,n,ajuda])=>
+  id==="exaustivo" ? '<label>Nível de Exaustivo<select id="exaustivo"><option value="1">I · +½ dos PA máximos · 1 turno sem ações</option><option value="2">II · +100% dos PA máximos · 2 turnos sem ações</option></select></label>' :
   id==="atordoar" ? '<label>Níveis de Atordoar<select id="atordoar"><option value="1">I · −1 PA por turno (+2 PA)</option><option value="2">II · −2 PA por turno (+4 PA)</option><option value="3">III · −3 PA por turno (+6 PA)</option></select></label>' :
   id==="mirado" ? `<label>Nível de Mirado<select id="mirado">${niveisMirado.map(x=>`<option value="${x.nivel}">${x.nome} · +${x.dado} no acerto · +${x.pa} PA</option>`).join("")}</select></label>` :
   `<label class="check"><input type="checkbox" id="${id}"><span>${nome} (${sinal(n)} PA)<small>${ajuda}</small></span></label>`).join("");
 const checks=positivo=>Object.entries(grupos).filter(([,v])=>(v[0][2]>0)===positivo)
   .map(([grupo,v])=>`<details class="grupo"><summary>${grupo} <span></span></summary><div class="grid">${linhas(v)}</div></details>`).join("");
 function iniciar(host,livre=false){
+  function calcularGolpe(arma,modo,m){
+    const bloqueado=livre && m.armaEspecifica && !possuiArma(arma.id);
+    const r=calcularBase(arma,modo,bloqueado?{...m,armaEspecifica:false}:m,totalPA(),getAtributo("forca"),nivelFrenesi());
+    if(bloqueado)r.erros.push("Aprenda Arma específica para esta arma ou desmarque o modificador para usar o custo normal.");
+    return r;
+  }
   let layout, modoLivre, modelos=ataquesEspeciais;
   const root=host.attachShadow({mode:"open"});
   root.innerHTML=`
@@ -153,6 +160,7 @@ function iniciar(host,livre=false){
     const m={};
     for(const k of nums)if(+el(k).value)m[k]=+el(k).value;
     for(const [k] of opcoes)if(el(k).checked)m[k]=true;
+    if(el("exaustivo").value)m.exaustivo=Number(el("exaustivo").value);
     if(el("atordoar").value)m.atordoar=Number(el("atordoar").value);
     if(el("mirado").value)m.mirado=Number(el("mirado").value);
     if(el("curto").value)m.curto=el("curto").value;
@@ -178,11 +186,11 @@ function iniciar(host,livre=false){
       const count=group.querySelectorAll("input:checked").length;
       group.querySelector("summary span").textContent=count?"("+count+")":"";
     }
-    el("weapon").textContent="Dano inicial de "+fmt(r.inicial)+" com Força. Frenesi +"+r.frenesi+" antes da divisão. O dano indicado vale para o próximo golpe. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
+    el("weapon").textContent=r.soReserva?"Reserva sem ataque.":m.rapido&&!r.erros.length?"Golpe Rápido · 1 ataque por execução. Repita se tiver PA e cumprir os requisitos. Dano · "+fmt(r.porGolpe*2)+" ÷ 2 = "+fmt(r.porGolpe)+" de dano antes de crítico e armadura. Desconto de até 2 PA já aplicado (mínimo 1 PA).":"Dano inicial de "+fmt(r.inicial)+" com Força. Frenesi +"+r.frenesi+" antes da divisão. O dano indicado vale para o próximo golpe. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
-    el("math").textContent=(m.lento?"Lento −"+r.descontoLento+" PA ("+totalPA()+" máximos), −1 no acerto · ":"")+r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
-    el("cost").textContent=(r.custo+" PA"+(m.lento?" · todos os PA restantes":""))+" · "+usados(m).length+" modificadores · 0 mana";
-    el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes · próximo ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
+    el("math").textContent=(m.lento?"Lento −"+r.descontoLento+" PA ("+totalPA()+" máximos), −1 no acerto · ":"")+r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.exaustivo?" − "+r.bonusExaustivo+" PA cobertos por Exaustivo · perde o saldo e mais "+r.exaustivo+" turno(s)":"")+(r.base+r.positivos-r.reducoes-r.bonusExaustivo<1?" · mínimo de 1 PA":"");
+    el("cost").textContent=(r.custo+" PA"+(m.lento||r.exaustivo?" · todos os PA restantes":""))+" · "+usados(m).length+" modificadores · 0 mana";
+    el("damage").textContent=r.erros.length?"":r.soReserva?"Reserva sem ataque":(r.golpes>1?r.golpes+" golpes · próximo ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
     if(modoLivre?.render(m,r))r.erros.push("Selecione os modificadores necessários.");
@@ -201,7 +209,8 @@ function iniciar(host,livre=false){
     el("descricao").value=x?.descricao||"";
     el("modo").value=x?.modo||"normal";
     for(const k of nums)el(k).value=m[k]||0;
-    for(const [k] of opcoes)if(k!=="mirado"&&k!=="atordoar")el(k).checked=!!m[k];
+    for(const [k] of opcoes)if(k!=="mirado"&&k!=="atordoar"&&k!=="exaustivo")el(k).checked=!!m[k];
+    el("exaustivo").value=Number(m.exaustivo||1);
     el("atordoar").value=Number(m.atordoar||1);
     el("mirado").value=obterMirado(m.mirado)?.nivel??1;
     el("curto").value=m.curto||"";
@@ -211,7 +220,7 @@ function iniciar(host,livre=false){
     for(const g of root.querySelectorAll(".grupo"))g.open=!!g.querySelector("input:checked");
     const aviso=el("legacy");
     aviso.hidden=!(x?.pa && !x.versao && (m.rapido||m.area||m.suicida));
-    aviso.textContent="Golpe antigo. Golpe Rápido agora dá um ataque pela metade (−1 PA), Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
+    aviso.textContent="Golpe antigo. Golpe Rápido reduz o custo em 2 PA (mínimo 1 PA). Role um ataque por execução e divida o dano por 2 antes do crítico e da armadura. Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
     layout?.reset(m);
     el("limits").open=preview().reducoes>0||!!m.curto;
     say("");el("nome").focus({preventScroll:true});
@@ -246,8 +255,8 @@ function iniciar(host,livre=false){
     if(!arma)return {texto:"Arma indisponível."};
     const m=x.modificadores,r=calcularGolpe(arma,x.modo,m);
     const mods=usados(m).map(([k,n])=>k==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":n+(typeof m[k]==="number"?" "+m[k]:""));
-    const texto=[arma.nome,x.modo,r.custo+" PA"+(m.lento?" mín. · −1 no acerto":""),
-      r.soAparar?"Reserva sem ataque":(m.execucao?"Dano antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
+    const texto=[arma.nome,x.modo,r.custo+" PA"+(r.exaustivo?" · perde o saldo e mais "+r.exaustivo+" turno(s)":"")+(m.lento?" mín. · −1 no acerto":""),
+      r.soReserva?"Reserva sem ataque":(m.execucao?"Dano antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
     return {r,texto:[texto,x.descricao,...r.erros].filter(Boolean).join("\n")};
   }
   function descrever(x,btn,area){
@@ -259,7 +268,7 @@ function iniciar(host,livre=false){
     if(btn.hidden)return;
     const custo=custoExecucao(r,x.modificadores);
     btn.disabled=!!aviso||atualPA()<custo||!!r.erros.length;
-    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":(x.modificadores.contra||r.soAparar?"Reservar · ":"Usar golpe · ")+custo+" PA";
+    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":(x.modificadores.contra||x.modificadores.interceptacao||r.soReserva?"Reservar · ":"Usar golpe · ")+custo+" PA";
   }
   function mostrar(){
     const x=model();
@@ -274,10 +283,10 @@ function iniciar(host,livre=false){
   function executar(x,retorno){
     if(!x||!ataquesEspeciais.includes(x)||!disponivel(x,combate().aprendidos))return;
     const r=calcularGolpe(base.find(i=>i.id===x.arma),x.modo,x.modificadores);
-    const gasto=gastar(r,x.modificadores);
+    const gasto=gastar(r,x.modificadores,x.arma);
     if(!gasto){mostrar();if(entrada)detalhar();return;}
     preview();
-    retorno.textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
+    retorno.textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA."+(x.modificadores.interceptacao?" Interceptação reservada.":" Resolva acertos e efeitos na mesa.");
   };
   el("direto").onclick=()=>executar(model(),el("retorno"));
   el("executar").onclick=()=>executar(entrada?.x,el("resultadoSalvo"));
@@ -387,7 +396,7 @@ function iniciar(host,livre=false){
   const update=()=>{refresh();preview();};
   let anterior;
   document.addEventListener("arc-update",()=>{
-    const atual=[totalPA(),atualPA(),getAtributo("forca"),nivelFrenesi()].join("/");
+    const atual=[totalPA(),atualPA(),getAtributo("forca"),nivelFrenesi(),exaustao()].join("/");
     if(atual!==anterior){anterior=atual;preview();}
   });
   if(livre){

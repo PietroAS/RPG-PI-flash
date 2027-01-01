@@ -1,5 +1,5 @@
-import { grupos } from "./data/ataques-especiais.js?v=combateE";
-import { especiais, combate, selecionar } from "./free-combat.js?v=combateE";
+import { grupos } from "./data/ataques-especiais.js?v=protecao1";
+import { comprarArma, possuiArma, escolhas, vagas, especiais, combate, selecionar } from "./free-combat.js?v=protecao1";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;
@@ -137,7 +137,7 @@ button:hover{border-color:var(--cobre)!important}
       const input=el(k), check=input.type==="checkbox", label=input.closest("label");
       const btn=document.createElement("button");
       btn.type="button";btn.className="pick";
-      const custo=({lento:"−½ máx.",atordoar:"+2 / nível",mirado:"+2 a +4",curto:"0 / −1",raridade:"−1 a −4",dano:"+1 / nível",alvos:"+1 / alvo",extras:"+1 / efeito",cansativo:"−1 / ação"})[k]||((c>0?"+":"")+c);
+      const custo=({exaustivo:"+50% ou +100%",lento:"−½ máx.",atordoar:"+2 / nível",mirado:"+2 a +4",curto:"0 / −1",raridade:"−1 a −4",dano:"+1 / nível",alvos:"+1 / alvo",extras:"+1 / efeito",cansativo:"−1 / ação"})[k]||((c>0?"+":"")+c);
       btn.innerHTML='<span>'+n+'</span><b class="'+(c>0?"mais":"menos")+'">'+custo+' PA</b>';
       d.append(btn);
       const card=document.createElement("article");
@@ -154,8 +154,20 @@ button:hover{border-color:var(--cobre)!important}
         if(check)input.checked=on;
         else input.value=on?({curto:"desconto",extras:""}[k]??1):({curto:"",extras:""}[k]??0);
       }
+      const vinculada=livre&&k==="armaEspecifica";
+      function comprar(){
+        const arma=el("arma"), id=arma.value, nome=arma.selectedOptions[0]?.textContent;
+        if(!id||id==="desarmado"){alert("Selecione uma arma antes de aprender Arma específica.");return false;}
+        if(possuiArma(id))return true;
+        if(!confirm("Aprender Arma específica para "+nome+"? A escolha é fixa e ocupa uma vaga na ficha."))return false;
+        return comprarArma(id,nome);
+      }
       function toggle(on){
-        if(livre)selecionar(k,on);
+        if(vinculada){
+          if(!on){enabled.checked=!enabled.checked;alterar();return;}
+          if(!comprar())return;
+        }
+        if(livre&&!vinculada)selecionar(k,on);
         if(!row.chosen||!on)configurar(on);
         enabled.checked=true;
         if(on){cards.insertBefore(card,cards.firstChild);aba(false);}
@@ -168,7 +180,14 @@ button:hover{border-color:var(--cobre)!important}
         enabled.setAttribute("aria-label","Usar "+n+" neste golpe");
         card.querySelector("button").title="Remover da lista de modificadores da ficha";
       }
-      card.querySelector("button").onclick=()=>toggle(false);
+      if(vinculada){
+        const add=card.querySelector("button");
+        add.textContent="Aprender arma selecionada";
+        add.title="Cada tipo adicional ocupa outra vaga";
+        add.setAttribute("aria-label",add.textContent);
+        add.onclick=()=>toggle(true);
+        btn.onclick=()=>toggle(true);
+      }else card.querySelector("button").onclick=()=>toggle(false);
     }
   }
   for(const x of [...form.children])x.hidden=true;
@@ -178,9 +197,12 @@ button:hover{border-color:var(--cobre)!important}
   function render(r,m){
     const filtro=normal(el("busca").value.trim()), c=livre?combate():null;
     const ids=livre?c.aprendidos:[...registros.values()].filter(x=>x.chosen).map(x=>x.k);
-    const n=ids.length, pontos=Math.ceil(n/2);
+    const n=livre?vagas():ids.length, pontos=Math.ceil(n/2);
     el("investimento").textContent=n+(n===1?" selecionado":" selecionados")+" · "+pontos+(pontos===1?" ponto":" pontos");
     for(const x of registros.values()){
+      if(livre&&x.k==="armaEspecifica"){
+        x.card.querySelector("small").textContent="Escolhas fixas: "+(escolhas().map(a=>a.nome).join(", ")||"selecione uma arma para concluir a compra antiga")+". Desmarque para atacar sem desconto. Cada novo tipo ocupa uma vaga.";
+      }
       x.btn.hidden=!normal(x.n).includes(filtro);
       x.btn.setAttribute("aria-pressed",ids.includes(x.k));
       x.card.hidden=!x.chosen;
@@ -194,10 +216,10 @@ button:hover{border-color:var(--cobre)!important}
     }
     el("vazio").textContent=blocos.every(d=>d.hidden)?"Nenhum resultado.":"";
     el("dica").hidden=[...registros.values()].some(x=>x.chosen);
-    el("valor").textContent=m.lento?r.custo+" PA mín. · todos os PA restantes":r.custo+" PA";
-    el("dmg").textContent=r.soAparar?"Reserva sem ataque":(m.execucao?"Antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+r.porGolpe.toLocaleString("pt-BR");
+    el("valor").textContent=(m.lento||r.exaustivo)?r.custo+" PA mín. · todos os PA restantes":r.custo+" PA";
+    el("dmg").textContent=r.soReserva?"Reserva sem ataque":(m.execucao?"Antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+r.porGolpe.toLocaleString("pt-BR");
     el("alc").textContent="Alvos "+r.alvos+" · "+({curta:"Curta",media:"Média",longa:"Longa",muito_longa:"Muito longa"}[r.alcance]||"—");
-    el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=k==="mirado"&&r.mirado?r.mirado.nome+" · +"+r.mirado.dado+" no acerto":k==="atordoar"?"Atordoar · −"+m.atordoar+" PA por turno":registros.get(k).n;return span;}));
+    el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=k==="mirado"&&r.mirado?r.mirado.nome+" · +"+r.mirado.dado+" no acerto":k==="exaustivo"?"Exaustivo "+(r.exaustivo===2?"II":"I")+" · +"+r.bonusExaustivo+" PA":k==="atordoar"?"Atordoar · −"+m.atordoar+" PA por turno":registros.get(k).n;return span;}));
     if(!keys().length){el("error").textContent="";el("save").disabled=true;}
     else if(!livre)el("save").disabled=false;
     if(livre&&el("necessarios").textContent==="Revise a combinação.")el("necessarios").textContent="";

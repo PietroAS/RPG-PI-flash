@@ -14,7 +14,7 @@ import {
   atualAR,
   atualMana,
   atualPA,
-  calcularDados, nivelFrenesi, bonusDefesa,
+  calcularDados, nivelFrenesi, bonusDefesa, penalidadeFrenesi, exaustao, defesaRecebida,
 } from "./calculations.js";
 
 import { salvarLocal } from "./storage.js";
@@ -121,7 +121,7 @@ export function atualizarTudo() {
 // ==================================================
 export function configurarFrenesi(box) {
   box.innerHTML = `<p aria-live="polite"></p>
-    <details><summary>Frenesi · 4 pontos</summary>
+    <details><summary>Frenesi · 2 pontos</summary>
       <p>Use apenas se tiver a vantagem. Marque cada golpe depois de resolvê-lo, inclusive em ataques múltiplos. O bônus vale a partir do próximo golpe, antes da divisão do dano.</p>
       <button type="button">Acerto</button> <button type="button">Erro</button>
       <button type="button">Turno sem atacar</button>
@@ -137,7 +137,7 @@ export function configurarFrenesi(box) {
   function render() {
     const dado = calcularDados(getAtributo("corpo")), n = nivelFrenesi(), def = bonusDefesa();
     box.querySelector("p").textContent =
-      `Acerto físico ${dado} + ${getAtributo("destreza")} · Defesa sem escudo ${dado} ${def < 0 ? "−" : "+"} ${Math.abs(def)} · Força +${(getAtributo("forca") / 2).toLocaleString("pt-BR")} no dano base · Frenesi ${n}/3 (+${n} dano, −${Math.min(n,2)} defesa já incluída)`;
+      `Acerto físico ${dado} + ${getAtributo("destreza")} · Defesa sem escudo ${dado} ${def < 0 ? "−" : "+"} ${Math.abs(def)}${defesaRecebida() ? " + "+defesaRecebida()+" (proteção)" : ""} · Força +${(getAtributo("forca") / 2).toLocaleString("pt-BR")} no dano base · Frenesi ${n}/3 (+${n} dano, −${penalidadeFrenesi()} defesa já incluída)` + (exaustao() ? ` · Sem ações. Avance ${exaustao()} vez(es) em Turnos → Próximo turno para recuperar os PA.` : "");
   }
   document.addEventListener("arc-update", render);
   render();
@@ -177,6 +177,7 @@ export function bindInputs() {
       g[id] = minus ? atualGasto + 0.5 : atualGasto - 0.5;
     }
 
+    if (t === "pa" && exaustao()) return;
     if (t === "mana" || t === "pa") {
       const atualGasto = Number(state.gasto[t] ?? 0) || 0;
       state.gasto[t] = minus ? atualGasto + 0.5 : atualGasto - 0.5;

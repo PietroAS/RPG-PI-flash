@@ -1,4 +1,4 @@
-import { itens, conjuntos, precoBase, precoItem, moedas } from "./data/itens.js?v=qualidade1";
+import { itens, conjuntos, precoBase, precoItem, moedas, permitidoNaCriacao } from "./data/itens.js?v=controle1";
 import { editorEfeitos, lerEfeitos } from "./trait-builder.js?v=equip1";
 import { baixar, slug, trecho, modulo } from "./trait-export.js?v=tamanho69";
 
@@ -91,6 +91,7 @@ function iniciar(host){
         <label>Material (opcional)<input id="material" maxlength="80" placeholder="Ex. Aço"></label>
       </div>
       <label><input id="magico" type="checkbox"> Equipamento mágico</label>
+      <label><input id="especial" type="checkbox"> Equipamento especial (só na campanha)</label>
       <section id="weapon" class="grid">
         <label>Construção da arma<select id="weaponClass">${opcoes({simples:"Simples",improvisada:"Improvisada",boa:"Mediana ou boa",avancada:"Avançada ou complexa"})}</select></label>
         <label>Categoria<select id="categoria">${opcoes({leve:"Leve",media:"Média",pesada:"Pesada"})}</select></label>
@@ -137,7 +138,7 @@ function iniciar(host){
   const data=()=>{
     const value=id=>field(id).value.trim(),checked=id=>field(id).checked;
     const tipo=value("tipo");
-    const m={nome:value("nome"),tipo,magico:checked("magico"),material:value("material"),descricao:value("descricao")};
+    const m={nome:value("nome"),tipo,magico:checked("magico"),especial:checked("especial"),material:value("material"),descricao:value("descricao")};
     if(tipo==="arma") Object.assign(m,{classe:value("weaponClass"),categoria:value("categoria"),maos:+value("maos"),alcance:value("alcance")});
     if(tipo==="armadura") Object.assign(m,{classe:value("armorClass"),partes:boxes.filter(b=>b.checked).map(b=>b.value),duravel:checked("duravel")});
     if(tipo==="escudo") m.tamanho=value("tamanho");
@@ -176,7 +177,7 @@ function iniciar(host){
     if(m.defesa){stats="Defesa +"+m.defesa;notes=m.tamanho==="grande"?"Impede a esquiva.":"Escolha entre defender com o escudo ou esquivar.";}
     if(t==="mochila") stats="Até "+m.capacidade+" itens pequenos ou "+Math.floor(m.capacidade/2)+" médios.";
     if(t==="consumivel") stats=fmt(m.usos)+" uso(s) por unidade";
-    field("stats").textContent=stats;field("notes").textContent=notes;
+    field("stats").textContent=stats;field("notes").textContent=(permitidoNaCriacao(m)?"Disponível na criação. ":"Só durante a campanha. ")+notes;
     field("precos").textContent="Preço base · "+moedas(precoBase(m.custo))+" | Preço final · "+(field("precoCu").validity.valid?moedas(precoItem(m)):"Informe um valor inteiro em Cu.");
     q("output").textContent="Custo · "+fmt(m.custo)+" pt · Espaços · "+fmt(slots.valueAsNumber);
   }
@@ -194,6 +195,7 @@ function iniciar(host){
       if(item.classe) field(item.tipo==="arma"?"weaponClass":"armorClass").value=item.classe;
       for(const b of boxes)b.checked=item.partes?.includes(b.value)||false;
       field("magico").checked=item.magico;
+      field("especial").checked=!!item.especial;
       field("duravel").checked=!!item.duravel;
       field("slots").value=item.espacos;
       item.efeitos.forEach(e=>effects.add(e));

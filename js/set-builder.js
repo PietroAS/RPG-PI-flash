@@ -1,11 +1,8 @@
-import { itens, conjuntos, precoItem, moedas, pagamentoInicial } from "./data/itens.js?v=qualidade1";
+import { itens, conjuntos, precoItem, moedas, pagamentoInicial, permitidoNaCriacao as permitido } from "./data/itens.js?v=controle1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 const key = "pi-flash.conjuntos.v1";
 const fmt = n => n.toLocaleString("pt-BR",{maximumFractionDigits:6});
-const permitido = i => !["avancada","pesada","complexa"].includes(i.classe)
-  && !(i.magico && ["arma","armadura"].includes(i.tipo));
-
 export function calcularConjunto(items, desconto) {
   const subtotal = +items.reduce((s,i)=>s+i.custo,0).toFixed(8);
   const custo = +(subtotal-desconto).toFixed(8);
@@ -13,7 +10,7 @@ export function calcularConjunto(items, desconto) {
   const partes = items.flatMap(i=>i.partes || []);
   let erro = "";
   if (!items.length) erro = "Adicione pelo menos um equipamento.";
-  else if (!items.every(permitido)) erro = "Conjuntos iniciais aceitam itens até a qualidade Boa. Armas e armaduras mágicas são avulsas.";
+  else if (!items.every(permitido)) erro = "Na criação, conjuntos e itens avulsos vão até Boa. Especiais, avançados, complexos, mágicos e armaduras pesadas ficam para a campanha.";
   else if (![1,2].includes(desconto) || custo<0) erro = "O desconto não pode ultrapassar o subtotal.";
   else if (new Set(partes).size !== partes.length) erro = "Há duas armaduras para a mesma parte do corpo.";
   return { subtotal, custo, espacos, adicional:Math.max(0,+(custo-2).toFixed(8)), erro };
@@ -59,7 +56,7 @@ function iniciar(host) {
     <label>Equipamento<select id="item"></select></label>
     <small id="info"></small>
     <div class="row"><button id="add">+ Adicionar equipamento</button></div>
-    <small>Conjuntos iniciais aceitam itens até a qualidade Boa. Armas e armaduras mágicas são avulsas. Os itens locais são copiados para o conjunto.</small>
+    <small>Na criação, conjuntos e itens avulsos vão até Boa. Especiais, avançados, complexos, mágicos e armaduras pesadas ficam para a campanha. Os itens locais são copiados para o conjunto.</small>
   </div>
   <div id="list"></div>
   <label>Desconto do conjunto<select id="discount"><option value="1">1 ponto</option><option value="2">2 pontos</option></select></label>

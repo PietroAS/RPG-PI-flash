@@ -39,6 +39,7 @@ export const itens = [
   {id: "manto", nome: "Manto", tipo: "armadura", material: "Tecido acolchoado", descricao: "Concede 1 AR no tronco.", magico: false, espacos: 0, efeitos: [], classe: "simples", partes: ["tronco"], duravel: false, armadura: 1, custo: 0.5},
   {id: "chapeu", nome: "Chapéu", tipo: "armadura", material: "Feltro reforçado", descricao: "Concede 1 AR na cabeça.", magico: false, espacos: 0, efeitos: [], classe: "simples", partes: ["cabeca"], duravel: false, armadura: 1, custo: 0.5},
   // Custos sugeridos para os acessórios do Mago.
+  {id: "cristal-comum", nome: "Cristal comum de conjuração", tipo: "acessorio", material: "Cristal", descricao: "Foco sem magia própria para direcionar a magia do conjurador.", magico: false, espacos: 1, efeitos: [], manual: 1, custo: 1},
   {id: "foco-magico", nome: "Foco mágico", tipo: "acessorio", material: "Cristal", descricao: "Cristal usado para direcionar a magia do conjurador.", magico: true, espacos: 1, efeitos: [], manual: 1, custo: 1},
   {id: "livro-de-magias", nome: "Livro de magias", tipo: "acessorio", material: "Couro e pergaminho", descricao: "Livro para registrar fórmulas e anotações sobre as magias conhecidas.", magico: false, espacos: 1, efeitos: [], manual: 1, custo: 1},
 ];
@@ -62,7 +63,7 @@ export const conjuntos = [{
   desconto: 1, custo: 3
 }, {
   id: "mago", nome: "Mago",
-  itens: ["foco-magico", "livro-de-magias", "adaga", "manto", "chapeu"],
+  itens: ["cristal-comum", "livro-de-magias", "adaga", "manto", "chapeu"],
   desconto: 1, custo: 3
 }, {
   id: "paladino", nome: "Paladino",
@@ -83,8 +84,18 @@ export function moedas(cu) {
   return [ag && ag+" Ag", (resto || !ag) && resto+" Cu"].filter(Boolean).join(" e ");
 }
 
+const classesIniciais = new Set(["improvisada","simples","rustica","mediana","boa","comum"]);
+const normalizar = v => String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+export function permitidoNaCriacao(i) {
+  if (!i || i.magico || i.especial || i.avancado || i.complexo) return false;
+  if (["arma","armadura"].includes(i.tipo) && !i.classe && !i.qualidade) return false;
+  if ([i.classe,i.qualidade].some(v=>v && !classesIniciais.has(normalizar(v)))) return false;
+  return !["especial","avancada","avancado","magica","magico","complexa","complexo"].includes(normalizar(i.categoria));
+}
+
 // Distribui desconto e pontos proporcionalmente entre os itens.
 export function pagamentoInicial(items, desconto, pontos) {
+  if (!items.every(permitidoNaCriacao)) throw new RangeError("Equipamento indisponível na criação.");
   const mercado = items.reduce((s,i)=>s+precoItem(i),0);
   const subtotal = items.reduce((s,i)=>s+i.custo,0);
   const fixo = items.filter(i=>!i.custo).reduce((s,i)=>s+precoItem(i),0);
