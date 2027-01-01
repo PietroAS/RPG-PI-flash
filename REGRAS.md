@@ -292,6 +292,8 @@ Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espa
 
 **Calcule o custo.** Comece com 1 PA para um ataque normal ou penetrante e 2 PA para um pesado. Some os custos das melhorias e subtraia os descontos. O mínimo é 1 PA. Escolha pelo menos uma melhoria e só conceda descontos por limitações reais.
 
+**Golpe Rápido.** Uma técnica de 3 PA que causaria 6 de dano passa a custar 2 PA. Em um acerto comum, o dano cai para 3. Contra 2 AR, a região perde 1 PV. Para atacar de novo, pague o custo de outra ação. Golpe Rápido é incompatível com Lento, Golpes Múltiplos e Golpe adicional.
+
 **Lento.** Use os PA máximos da ficha para o desconto e os PA restantes para verificar se pode atacar. Com 5 PA máximos, desconte 3. Se a técnica custava 7 PA, o mínimo é 4. Você pode se mover por 1 PA antes e gastar os 4 restantes, ou ficar parado e gastar os 5. Com Estacionário, não pode se mover. A penalidade de −1 no acerto é própria de Lento e permite usar Mirado.
 
 **Resolva o dano.** Some os modificadores fixos antes de dividir. Escolha só um entre Golpe Rápido, Golpes Múltiplos e Golpe adicional. Cada golpe deve ter pelo menos 0,5 de dano antes da proteção. Role acerto e região separadamente. Em um crítico, dobre o dano e ignore metade da armadura. Aplique a proteção de cada região e, por último, Execução. Com 5 de dano e 2 AR, Execução causa (5 − 2) × 2 = 6 de dano.
@@ -397,7 +399,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Preparação | -1 | Gaste uma ação anterior preparando o golpe. |
+| Preparação | -1 | Gaste uma ação antes de executar a técnica para reduzir seu custo em 1 PA. A preparação pode ser realizada antes do início do combate, desde que as circunstâncias permitam. |
 | Carregado | -2 | Dedique um turno anterior inteiro à preparação. |
 | Recarga curta | -1 | Após usar a técnica, passe 1 turno completo sem repeti-la. Outras técnicas continuam disponíveis. |
 | Recarga longa | -2 | Após usar a técnica, passe 3 turnos completos sem repeti-la. Outras técnicas continuam disponíveis. |
@@ -437,7 +439,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Golpe Rápido | -1 | Faça um único ataque com metade do dano antes da armadura. Não concede outro ataque. |
+| Golpe Rápido | -1 | Reduza o custo da técnica em 1 PA, até o mínimo de 1 PA. Role um único ataque. Some os bônus de dano, divida o total por 2 e só então aplique o crítico, se houver, e a armadura. O desconto não concede um ataque extra. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
 | Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque. |

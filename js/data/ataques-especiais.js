@@ -4,7 +4,7 @@ export const ataquesEspeciais = [
   {id:"laminas-gemeas", nome:"Lâminas gêmeas", arma:"adaga", modo:"normal", modificadores:{adicional:true,dificil:true}, descricao:"Faça dois golpes com a mesma adaga."},
   {id:"varredura", nome:"Varredura", arma:"machado", modo:"pesado", modificadores:{area:true,vulneravel:true}, descricao:"Ataque todos ao redor e fique Vulnerável."},
   {id:"flecha-de-desarme", nome:"Flecha de desarme", arma:"arco-longo", modo:"normal", modificadores:{desarmar:true,mirado:2}, descricao:"Mire na arma empunhada pelo alvo."},
-  {id:"desarme-rapido", nome:"Desarme rápido", arma:"espada", modo:"normal", modificadores:{rapido:true,desarmar:true}, descricao:"Sacrifique metade do dano para desarmar com menos PA."},
+  {id:"desarme-rapido", nome:"Desarme rápido", arma:"espada", modo:"normal", modificadores:{rapido:true,desarmar:true}, descricao:"Por 1 PA, role um único ataque. Se acertar, desarme o alvo e aplique metade do dano antes do crítico e da armadura."},
   {id:"rajada", nome:"Rajada", arma:"arco-curto", modo:"normal", modificadores:{multiplos:true}, descricao:"Dispare três vezes com metade do dano por disparo."},
   {"id":"agulha-de-aco","nome":"Agulha de aço","arma":"espada-boa","modo":"normal","modificadores":{"perfurante":true},"descricao":"Ignore 1 ponto de armadura com uma estocada."},
   {"id":"racha-placas","nome":"Racha-placas","arma":"machado","modo":"normal","modificadores":{"destruidor":true},"descricao":"Dobre o dano à durabilidade da armadura."},
@@ -101,7 +101,7 @@ export const grupos = {
     ["seletivo","Seletivo",1,"Exclua aliados do ataque em área."]
   ],
   "Preparação e recuperação": [
-    ["preparacao","Preparação",-1,"Gaste uma ação anterior preparando o golpe."],
+    ["preparacao","Preparação",-1,"Gaste uma ação antes de executar a técnica para reduzir seu custo em 1 PA. A preparação pode ser realizada antes do início do combate, desde que as circunstâncias permitam."],
     ["carregado","Carregado",-2,"Dedique um turno anterior inteiro à preparação."],
     ["recargaCurta","Recarga curta",-1,"Após usar a técnica, passe 1 turno completo sem repeti-la. Outras técnicas continuam disponíveis."],
     ["recargaLonga","Recarga longa",-2,"Após usar a técnica, passe 3 turnos completos sem repeti-la. Outras técnicas continuam disponíveis."],
@@ -130,7 +130,7 @@ export const grupos = {
     ["destrutivo","Destrutivo",-1,"Danifique sua arma ao atacar."]
   ],
   "Velocidade e outras limitações": [
-    ["rapido","Golpe Rápido",-1,"Faça um único ataque com metade do dano antes da armadura. Não concede outro ataque."],
+    ["rapido","Golpe Rápido",-1,"Reduza o custo da técnica em 1 PA, até o mínimo de 1 PA. Role um único ataque. Some os bônus de dano, divida o total por 2 e só então aplique o crítico, se houver, e a armadura. O desconto não concede um ataque extra."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
     ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque."]

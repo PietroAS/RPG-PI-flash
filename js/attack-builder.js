@@ -178,7 +178,7 @@ function iniciar(host,livre=false){
       const count=group.querySelectorAll("input:checked").length;
       group.querySelector("summary span").textContent=count?"("+count+")":"";
     }
-    el("weapon").textContent="Dano inicial de "+fmt(r.inicial)+" com Força. Frenesi +"+r.frenesi+" antes da divisão. O dano indicado vale para o próximo golpe. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
+    el("weapon").textContent=m.rapido&&!r.erros.length?"Golpe Rápido · 1 ataque · "+fmt(r.porGolpe*2)+" ÷ 2 = "+fmt(r.porGolpe)+" de dano antes de crítico e armadura. O desconto de 1 PA já está no custo (mínimo 1 PA).":"Dano inicial de "+fmt(r.inicial)+" com Força. Frenesi +"+r.frenesi+" antes da divisão. O dano indicado vale para o próximo golpe. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
     el("math").textContent=(m.lento?"Lento −"+r.descontoLento+" PA ("+totalPA()+" máximos), −1 no acerto · ":"")+r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.base+r.positivos-r.reducoes<1?" · mínimo de 1 PA":"");
     el("cost").textContent=(r.custo+" PA"+(m.lento?" · todos os PA restantes":""))+" · "+usados(m).length+" modificadores · 0 mana";
@@ -211,7 +211,7 @@ function iniciar(host,livre=false){
     for(const g of root.querySelectorAll(".grupo"))g.open=!!g.querySelector("input:checked");
     const aviso=el("legacy");
     aviso.hidden=!(x?.pa && !x.versao && (m.rapido||m.area||m.suicida));
-    aviso.textContent="Golpe antigo. Golpe Rápido agora dá um ataque pela metade (−1 PA), Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
+    aviso.textContent="Golpe antigo. Golpe Rápido reduz o custo em 1 PA (mínimo 1 PA). Role um só ataque e divida o dano por 2 antes do crítico e da armadura. Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
     layout?.reset(m);
     el("limits").open=preview().reducoes>0||!!m.curto;
     say("");el("nome").focus({preventScroll:true});
