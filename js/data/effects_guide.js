@@ -199,3 +199,12 @@ export function calcularPVTransicao(pv, efeito, antes, agora) {
   const novo=(operador==="*" ? pv*quantidade : pv/quantidade)+adicional;
   return arredondarAbaixo ? Math.floor(novo) : novo;
 }
+
+// Ao criar efeitos de ataques múltiplos, informe quando cada aplicação se repete.
+// Uma execução pode incluir vários golpes. O limite de Desarmar vale por item.
+export const APLICACAO_EM_ATAQUES = {
+  porAcerto: ["dano", "perfurante"],
+  porGolpeComDano: ["sangramento"],
+  porExecucao: ["atordoar", "derrubar", "imobilizar", "empurrao"],
+  porEquipamentoNaExecucao: ["desarmar"]
+};

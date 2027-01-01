@@ -10,7 +10,7 @@
 
   <!-- Marked deve vir antes do seu script; ok manter assim -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script type="module" src="js/app.js?v=construtores2"></script>
+  <script type="module" src="js/app.js?v=combateE"></script>
 <style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}#abrirCombate{background:#79422b;color:white}
 #combateLivre{padding:0 1rem 1rem;border:1px solid var(--cor-borda);border-radius:12px;background:var(--cor-ficha);color:var(--cor-texto);width:min(1100px,96vw);max-height:92dvh;margin:auto;overflow:auto}
 #combateLivre::backdrop{background:#0009}</style></head>
@@ -193,17 +193,17 @@
             <div>
                 <label for="forca">Força (COR)</label>
                 <input type="number" id="forca" value="0" min="0" aria-describedby="bonus-forca">
-                <small id="bonus-forca">+1 em testes de força e ataques que usam Força. Pode somar à defesa. +2 espaços de equipamento.</small>
+                <small id="bonus-forca">+1 em testes de força e +0,5 no dano físico base. +2 espaços de equipamento.</small>
             </div>
             <div>
                 <label for="agilidade">Agilidade (COR)</label>
                 <input type="number" id="agilidade" value="0" min="0" aria-describedby="bonus-agilidade">
-                <small id="bonus-agilidade">+1 em testes de equilíbrio e reflexos. A cada 2 níveis, +1 PA por turno.</small>
+                <small id="bonus-agilidade">+1 em testes de equilíbrio e reflexos. +1 PA por turno por nível.</small>
             </div>
             <div>
                 <label for="destreza">Destreza (COR)</label>
                 <input type="number" id="destreza" value="0" min="0" aria-describedby="bonus-destreza">
-                <small id="bonus-destreza">+1 em testes de precisão manual e ataques que usam Destreza. Pode somar à defesa.</small>
+                <small id="bonus-destreza">+1 em testes de precisão manual e no acerto de ataques físicos.</small>
             </div>
             <div>
                 <label for="resistencias">Resistência (ESP)</label>
@@ -236,7 +236,8 @@
                 <small id="bonus-percepcao">+1 em testes para perceber presenças, sons ou detalhes escondidos.</small>
             </div>
         </div>
-        <p>Use Força ou Destreza na defesa, Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. Em cada teste, use apenas uma especialização. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.</p>
+        <div id="combateFisico"></div>
+        <p>Na defesa, some ao dado de Corpo a média de Força, Agilidade e Destreza, arredondada para baixo, e o escudo se aplicável. Use Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.</p>
     </section>
 
     <!-- Pontos de Ação (texto) -->
@@ -433,7 +434,7 @@
     <script type="module" src="js/spell-builder.js"></script>
     <script type="module" src="js/equipment-builder.js?v=qualidade1"></script>
     <script type="module" src="js/set-builder.js?v=qualidade1"></script>
-    <script type="module" src="js/attack-builder.js?v=salvos1"></script>
+    <script type="module" src="js/attack-builder.js?v=combateE"></script>
 </body>
 
 </html>

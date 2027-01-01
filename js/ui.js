@@ -14,7 +14,7 @@ import {
   atualAR,
   atualMana,
   atualPA,
-  calcularDados,
+  calcularDados, nivelFrenesi, bonusDefesa,
 } from "./calculations.js";
 
 import { salvarLocal } from "./storage.js";
@@ -119,7 +119,32 @@ export function atualizarTudo() {
 // ==================================================
 // ⚙️ EVENTOS DE INPUT E BOTÕES
 // ==================================================
+export function configurarFrenesi(box) {
+  box.innerHTML = `<p aria-live="polite"></p>
+    <details><summary>Frenesi · 4 pontos</summary>
+      <p>Use apenas se tiver a vantagem. Marque cada golpe depois de resolvê-lo, inclusive em ataques múltiplos. O bônus vale a partir do próximo golpe, antes da divisão do dano.</p>
+      <button type="button">Acerto</button> <button type="button">Erro</button>
+      <button type="button">Turno sem atacar</button>
+    </details>`;
+  const [acerto, erro, fim] = box.querySelectorAll("button");
+  function ajustar(n) {
+    state.arc.frenesi = Math.min(3, Math.max(0, n));
+    atualizarTudo();
+  }
+  acerto.onclick = () => ajustar(nivelFrenesi() + 1);
+  erro.onclick = () => ajustar(nivelFrenesi() - 1);
+  fim.onclick = () => ajustar(0);
+  function render() {
+    const dado = calcularDados(getAtributo("corpo")), n = nivelFrenesi(), def = bonusDefesa();
+    box.querySelector("p").textContent =
+      `Acerto físico ${dado} + ${getAtributo("destreza")} · Defesa sem escudo ${dado} ${def < 0 ? "−" : "+"} ${Math.abs(def)} · Força +${(getAtributo("forca") / 2).toLocaleString("pt-BR")} no dano base · Frenesi ${n}/3 (+${n} dano, −${Math.min(n,2)} defesa já incluída)`;
+  }
+  document.addEventListener("arc-update", render);
+  render();
+}
+
 export function bindInputs() {
+  configurarFrenesi(byId("combateFisico"));
   // Atualiza automaticamente ao alterar inputs
   document
     .querySelectorAll('input[type="number"],input[type="text"], textarea')
@@ -138,7 +163,7 @@ export function bindInputs() {
   // Botões + e − da barra fixa
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
-    if (!b) return;
+    if (!b || !b.dataset.type) return;
     const t = b.dataset.type; // pv | ar | mana | pa
     const id = b.dataset.id; // 1..6 para pv/ar
     const minus = b.classList.contains("minus");
@@ -204,4 +229,3 @@ export function bindInputs() {
     atualizarTudo();
   });
 }
-

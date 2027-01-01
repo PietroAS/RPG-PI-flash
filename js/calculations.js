@@ -20,7 +20,12 @@ export const arBaseParte = (v) => v;
 
 export const manaBase = () => getAtributo("espirito") * (state.arc.expand ? 5 : 2) + (state.arc.spec ? getAtributo(state.arc.spec) : 0) + 1;
 
-export const paBase = () => 2 + Math.floor(getAtributo("agilidade") / 2);
+export const paBase = () => 2 + getAtributo("agilidade");
+
+export const nivelFrenesi = () => Math.min(3, Math.max(0, Math.trunc(num(state.arc.frenesi))));
+export const bonusDefesa = () =>
+  Math.floor((getAtributo("forca") + getAtributo("agilidade") + getAtributo("destreza")) / 3)
+  - Math.min(2, nivelFrenesi());
 
 // Totais (base + extras)
 export const totalPV = (id) =>
@@ -87,4 +92,3 @@ export function calcularDados(v) {
     .map((l) => `${cont[l]}d${l}`)
     .join(" + ");
 }
-

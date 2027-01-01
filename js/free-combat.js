@@ -1,7 +1,7 @@
 import { state } from "./state.js";
-import { atualizarTudo } from "./ui.js";
+import { atualizarTudo, configurarFrenesi } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=lento3";
+import { opcoes } from "./data/ataques-especiais.js?v=combateE";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -56,6 +56,9 @@ export function preparar(root,atualizar){
     </style>
     <div class="cab"><h2>⚔ Combate Livre</h2><strong id="saldoPA"></strong><button id="sair">Fechar</button></div>
     `;
+  const tracker=document.createElement("div");
+  painel.append(tracker);
+  configurarFrenesi(tracker);
   root.prepend(painel);
   const form=root.querySelector("form"), box=form.querySelector(".box");
   const action=document.createElement("div");
@@ -70,13 +73,13 @@ export function preparar(root,atualizar){
     const motivo=atualPA()<r.custo?"PA insuficientes. O golpe exige "+r.custo+" PA.":m.lento&&atualPA()<custo?(m.estacionario?"Estacionário exige que você permaneça parado. Use Lento no início do turno.":"Antes de Lento, só é permitido um movimento de 1 PA."):"";
     const erro=missing.length?"Selecione na lista — "+missing.map(x=>x[1]).join(", ")+".":r.erros.length?"Revise a combinação.":motivo;
     el("necessarios").textContent=erro;
-    el("usarPA").textContent="Usar golpe · "+custo+" PA";
+    el("usarPA").textContent=(m.contra||r.soAparar?"Reservar · ":"Usar golpe · ")+custo+" PA";
     el("usarPA").disabled=!!erro;
     el("save").disabled=!!missing.length;
     el("usarPA").onclick=()=>{
       if(erro||!form.querySelector("#dano").checkValidity()||!el("alvos").checkValidity()||!el("cansativo").checkValidity())return;
       if(!gastar(r,m)){atualizar();return;}
-      atualizar();el("msg").textContent="Golpe usado. Restam "+atualPA()+" PA.";
+      atualizar();el("msg").textContent=(m.contra||r.soAparar?"Reserva paga. Controle até 3 ativações na mesa. Restam ":"Golpe usado. Restam ")+atualPA()+" PA.";
     };
     return missing.length;
   }

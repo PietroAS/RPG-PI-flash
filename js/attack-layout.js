@@ -1,5 +1,5 @@
-import { grupos } from "./data/ataques-especiais.js?v=lento3";
-import { especiais, combate, selecionar } from "./free-combat.js?v=lento3";
+import { grupos } from "./data/ataques-especiais.js?v=combateE";
+import { especiais, combate, selecionar } from "./free-combat.js?v=combateE";
 
 export function combina(chaves,requisitos,filtro){
   if(!chaves.length||filtro==="todos")return true;
@@ -137,7 +137,7 @@ button:hover{border-color:var(--cobre)!important}
       const input=el(k), check=input.type==="checkbox", label=input.closest("label");
       const btn=document.createElement("button");
       btn.type="button";btn.className="pick";
-      const custo=({mirado:"+2 a +4",curto:"0 / −1",raridade:"−1 a −4",dano:"+1 / nível",alvos:"+1 / alvo",extras:"+1 / efeito",cansativo:"−1 / ação"})[k]||((c>0?"+":"")+c);
+      const custo=({lento:"−½ máx.",atordoar:"+2 / nível",mirado:"+2 a +4",curto:"0 / −1",raridade:"−1 a −4",dano:"+1 / nível",alvos:"+1 / alvo",extras:"+1 / efeito",cansativo:"−1 / ação"})[k]||((c>0?"+":"")+c);
       btn.innerHTML='<span>'+n+'</span><b class="'+(c>0?"mais":"menos")+'">'+custo+' PA</b>';
       d.append(btn);
       const card=document.createElement("article");
@@ -195,9 +195,9 @@ button:hover{border-color:var(--cobre)!important}
     el("vazio").textContent=blocos.every(d=>d.hidden)?"Nenhum resultado.":"";
     el("dica").hidden=[...registros.values()].some(x=>x.chosen);
     el("valor").textContent=m.lento?r.custo+" PA mín. · todos os PA restantes":r.custo+" PA";
-    el("dmg").textContent="Dano "+(r.golpes>1?r.golpes+" × ":"")+r.porGolpe.toLocaleString("pt-BR");
+    el("dmg").textContent=r.soAparar?"Reserva sem ataque":(m.execucao?"Antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+r.porGolpe.toLocaleString("pt-BR");
     el("alc").textContent="Alvos "+r.alvos+" · "+({curta:"Curta",media:"Média",longa:"Longa",muito_longa:"Muito longa"}[r.alcance]||"—");
-    el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=k==="mirado"&&r.mirado?r.mirado.nome+" · +"+r.mirado.dado+" no acerto":registros.get(k).n;return span;}));
+    el("nomes").replaceChildren(...keys().map(k=>{const span=document.createElement("span");span.textContent=k==="mirado"&&r.mirado?r.mirado.nome+" · +"+r.mirado.dado+" no acerto":k==="atordoar"?"Atordoar · −"+m.atordoar+" PA por turno":registros.get(k).n;return span;}));
     if(!keys().length){el("error").textContent="";el("save").disabled=true;}
     else if(!livre)el("save").disabled=false;
     if(livre&&el("necessarios").textContent==="Revise a combinação.")el("necessarios").textContent="";

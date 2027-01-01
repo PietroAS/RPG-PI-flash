@@ -1,14 +1,15 @@
 export const ataquesEspeciais = [
+  {id:"chuva-carmesim", nome:"Chuva Carmesim", arma:"espada-boa", modo:"normal", modificadores:{multiplos:true,sangramento:true,perfurante:true,lento:true}, descricao:"Faça três ataques com metade do dano cada. Cada golpe ignora 1 AR e cada ferimento acumula Sangramento. Ajuste Potência ao saldo de PA."},
   {id:"estocada-precisa", nome:"Estocada precisa", arma:"espada", modo:"penetrante", modificadores:{mirado:2}, descricao:"Procure uma brecha na defesa e ignore a armadura."},
   {id:"laminas-gemeas", nome:"Lâminas gêmeas", arma:"adaga", modo:"normal", modificadores:{adicional:true,dificil:true}, descricao:"Faça dois golpes com a mesma adaga."},
-  {id:"varredura", nome:"Varredura", arma:"machado", modo:"pesado", modificadores:{area:true,vulneravel:true}, descricao:"Ataque todos ao redor e fique exposto a contra-ataques."},
+  {id:"varredura", nome:"Varredura", arma:"machado", modo:"pesado", modificadores:{area:true,vulneravel:true}, descricao:"Ataque todos ao redor e fique Vulnerável."},
   {id:"flecha-de-desarme", nome:"Flecha de desarme", arma:"arco-longo", modo:"normal", modificadores:{desarmar:true,mirado:2}, descricao:"Mire na arma empunhada pelo alvo."},
   {id:"desarme-rapido", nome:"Desarme rápido", arma:"espada", modo:"normal", modificadores:{rapido:true,desarmar:true}, descricao:"Sacrifique metade do dano para desarmar com menos PA."},
   {id:"rajada", nome:"Rajada", arma:"arco-curto", modo:"normal", modificadores:{multiplos:true}, descricao:"Dispare três vezes com metade do dano por disparo."},
   {"id":"agulha-de-aco","nome":"Agulha de aço","arma":"espada-boa","modo":"normal","modificadores":{"perfurante":true},"descricao":"Ignore 1 ponto de armadura com uma estocada."},
   {"id":"racha-placas","nome":"Racha-placas","arma":"machado","modo":"normal","modificadores":{"destruidor":true},"descricao":"Dobre o dano à durabilidade da armadura."},
-  {"id":"corte-aberto","nome":"Corte aberto","arma":"adaga","modo":"normal","modificadores":{"sangramento":true},"descricao":"Cause mais 0,5 de dano por turno durante dois turnos."},
-  {"id":"golpe-de-misericordia","nome":"Golpe de misericórdia","arma":"espada","modo":"normal","modificadores":{"execucao":true},"descricao":"Dobre o dano contra uma parte abaixo de 25% dos PV."},
+  {"id":"corte-aberto","nome":"Corte aberto","arma":"adaga","modo":"normal","modificadores":{"sangramento":true},"descricao":"Cada golpe que ferir a região acrescenta 0,5 de dano por turno por 2 turnos. Um novo ferimento com Sangramento na mesma região soma o dano e renova os 2 turnos de todos os acúmulos dali."},
+  {"id":"golpe-de-misericordia","nome":"Golpe de misericórdia","arma":"espada","modo":"normal","modificadores":{"execucao":true},"descricao":"Após aplicar a armadura, dobre o dano restante de cada golpe. Se a proteção absorver tudo, o dano continua zero. Vale em qualquer faixa de PV."},
   {"id":"pancada-surda","nome":"Pancada surda","arma":"machado","modo":"normal","modificadores":{"impacto":true},"descricao":"Transfira metade do dano absorvido pela armadura para os PV."},
   {"id":"cadencia","nome":"Cadência","arma":"espada","modo":"normal","modificadores":{"crescente":true},"descricao":"Cada acerto consecutivo soma 0,5 de dano, até +2."},
   {"id":"disparo-calculado","nome":"Disparo calculado","arma":"arco-longo","modo":"normal","modificadores":{"preciso":true},"descricao":"Reduza em 2 a penalidade de região do ataque guiado."},
@@ -26,16 +27,16 @@ export const ataquesEspeciais = [
   {"id":"tiro-longo","nome":"Tiro longo","arma":"arco-longo","modo":"normal","modificadores":{"estendido":true},"descricao":"Aumente o alcance do disparo em uma zona."},
   {"id":"rasteira","nome":"Rasteira","arma":"desarmado","modo":"normal","modificadores":{"derrubar":true},"descricao":"Derrube o adversário."},
   {"id":"quebra-de-guarda","nome":"Quebra de guarda","arma":"espada","modo":"normal","modificadores":{"desarmar":true},"descricao":"Faça o alvo soltar um equipamento empunhado."},
-  {"id":"chave-de-braco","nome":"Chave de braço","arma":"desarmado","modo":"normal","modificadores":{"imobilizar":true},"descricao":"Impeça o deslocamento do alvo por um turno."},
-  {"id":"soco-atordoante","nome":"Soco atordoante","arma":"desarmado","modo":"normal","modificadores":{"atordoar":true},"descricao":"O alvo perde 1 PA no próximo turno."},
+  {"id":"chave-de-braco","nome":"Chave de braço","arma":"desarmado","modo":"normal","modificadores":{"imobilizar":true},"descricao":"O alvo não pode se deslocar. Para escapar, gasta um turno e precisa igualar ou superar o teste de Força de quem o prende. Ao escapar, fica imune a Imobilizado por 2 turnos. Aplique uma vez por técnica."},
+  {"id":"soco-atordoante","nome":"Soco atordoante","arma":"desarmado","modo":"normal","modificadores":{"atordoar":true},"descricao":"Por nível, retire 1 PA por turno durante 2 turnos, até 0 PA. Aplique uma vez por técnica. Outras aplicações somam a perda sem renovar a duração. No início do turno, Espírito + Resistência deve superar o ataque causador para remover a aplicação. Some +1 ao teste no segundo turno."},
   {"id":"flecha-de-interrupcao","nome":"Flecha de interrupção","arma":"arco-curto","modo":"normal","modificadores":{"interromper":true},"descricao":"Interrompa uma ação em andamento, inclusive canalização."},
   {"id":"golpe-no-queixo","nome":"Golpe no queixo","arma":"desarmado","modo":"normal","modificadores":{"desorientar":true},"descricao":"O alvo sofre −2 no próximo teste de ataque."},
   {"id":"corte-no-tendao","nome":"Corte no tendão","arma":"adaga","modo":"normal","modificadores":{"debilitar":true,"especializacao":"agilidade"},"descricao":"Reduza a Agilidade do alvo em 1 por um turno."},
   {"id":"guarda-alta","nome":"Guarda alta","arma":"espada","modo":"normal","modificadores":{"defensivo":true},"descricao":"Ganhe +1 na defesa até seu próximo turno."},
-  {"id":"resposta-do-duelista","nome":"Resposta do duelista","arma":"espada","modo":"normal","modificadores":{"contra":true},"descricao":"Ataque em reação a uma defesa bem-sucedida."},
+  {"id":"resposta-do-duelista","nome":"Resposta do duelista","arma":"espada","modo":"normal","modificadores":{"contra":true},"descricao":"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento."},
   {"id":"revide","nome":"Revide","arma":"machado","modo":"normal","modificadores":{"retaliacao":true},"descricao":"Reaja após sofrer dano."},
   {"id":"salva-guarda","nome":"Salva-guarda","arma":"espada","modo":"normal","modificadores":{"interceptacao":true},"descricao":"Reaja a um ataque contra um aliado próximo."},
-  {"id":"cruzamento-de-laminas","nome":"Cruzamento de lâminas","arma":"espada","modo":"normal","modificadores":{"aparar":true},"descricao":"Use a arma para bloquear um ataque durante a técnica."},
+  {"id":"cruzamento-de-laminas","nome":"Cruzamento de lâminas","arma":"espada","modo":"normal","modificadores":{"aparar":true},"descricao":"Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula."},
   {"id":"escudo-do-aliado","nome":"Escudo do aliado","arma":"espada","modo":"normal","modificadores":{"guarda":true},"descricao":"Conceda +1 de defesa a um aliado próximo até seu próximo turno."},
   {"id":"corte-duplo","nome":"Corte duplo","arma":"espada","modo":"normal","modificadores":{"adicional":true},"descricao":"Realize dois ataques com dano integral."},
   {"id":"circulo-de-aco","nome":"Círculo de aço","arma":"espada","modo":"normal","modificadores":{"area":true},"descricao":"Ataque todos ao redor, inclusive aliados."},
@@ -49,51 +50,51 @@ export const ataquesEspeciais = [
 
 export const grupos = {
   "Dano e ofensividade": [
-    ["perfurante","Perfurante",1,"Ignore 1 AR."],
-    ["destruidor","Destruidor",1,"Dobre o dano à durabilidade da armadura."],
-    ["sangramento","Sangramento",1,"Cause 0,5 de dano por turno durante 2 turnos."],
-    ["execucao","Execução",2,"Dobre o dano se a parte atingida estiver abaixo de 25% dos PV máximos."],
-    ["impacto","Impacto",2,"Transfira metade do dano absorvido pela armadura para os PV."],
+    ["perfurante","Perfurante",1,"Cada acerto ignora 1 AR da região, até o mínimo de 0 AR. Não combine com ataque penetrante."],
+    ["destruidor","Destruidor",1,"Com durabilidade ativa, dobre apenas o desgaste da armadura."],
+    ["sangramento","Sangramento",1,"Cada golpe que ferir a região acrescenta 0,5 de dano por turno por 2 turnos. Um novo ferimento com Sangramento na mesma região soma o dano e renova os 2 turnos de todos os acúmulos dali."],
+    ["execucao","Execução",2,"Após aplicar a armadura, dobre o dano restante de cada golpe. Se a proteção absorver tudo, o dano continua zero. Vale em qualquer faixa de PV."],
+    ["impacto","Impacto",2,"Metade do dano que a armadura absorveu também atinge os PV da região."],
     ["crescente","Crescente",2,"Cada acerto consecutivo com a técnica soma 0,5 de dano, até +2."]
   ],
   "Precisão e técnica": [
     ["mirado","Mirado",2,"Some o dado ao acerto. Todos os níveis ocupam uma única vaga. Incompatível com Difícil."],
-    ["preciso","Preciso",1,"Reduza em 2 a penalidade de ataques guiados."],
+    ["preciso","Preciso",1,"Em ataques guiados, reduza em 2 a penalidade por errar a região, até zerá-la."],
     ["cirurgico","Cirúrgico",3,"Escolha a parte atingida sem penalidade de região."],
-    ["finta","Finta",2,"O alvo defende com desvantagem contra este golpe."],
-    ["indefensavel","Indefensável",1,"O alvo não pode usar escudo contra o golpe."],
-    ["inesquivavel","Inesquivável",2,"O alvo não pode esquivar deste golpe."],
+    ["finta","Finta",2,"Em cada golpe, o alvo rola a defesa duas vezes e usa o menor resultado."],
+    ["indefensavel","Indefensável",1,"O alvo ainda rola a defesa, mas não soma o dado do escudo."],
+    ["inesquivavel","Inesquivável",2,"O alvo não pode gastar PA para esquivar. A defesa normal continua valendo."],
     ["ricochete","Ricochete",1,"Após o primeiro acerto, atinja um segundo alvo com metade do dano."]
   ],
   "Movimento e posicionamento": [
     ["investida","Investida",1,"Avance uma zona em direção ao alvo antes de atacar."],
     ["recuo","Recuo",1,"Afaste-se uma zona após atacar."],
-    ["empurrao","Empurrão",1,"Empurre o alvo uma zona ao acertar."],
+    ["empurrao","Empurrão",1,"Ao acertar, afaste o alvo uma zona. Aplique uma vez por técnica."],
     ["puxao","Puxão",1,"Aproxime o alvo uma zona."],
     ["transposicao","Transposição",1,"Troque de posição com o alvo atingido."],
     ["acrobatico","Acrobático",1,"Atravesse a posição do inimigo e termine atrás dele."],
     ["estendido","Alcance estendido",1,"Aumente o alcance em uma zona."]
   ],
   "Controle": [
-    ["derrubar","Derrubar",1,"Deixe o adversário caído."],
-    ["desarmar","Desarmar",2,"O alvo solta um equipamento empunhado."],
-    ["imobilizar","Imobilizar",2,"Impeça o deslocamento por 1 turno."],
-    ["atordoar","Atordoar",2,"O alvo perde 1 PA no próximo turno."],
+    ["derrubar","Derrubar",1,"Ao acertar, deixe o alvo Caído uma vez por técnica. Enquanto caído, ele tem desvantagem nas ações, metade dos PA e metade do movimento. Levantar consome um turno, salvo vantagem."],
+    ["desarmar","Desarmar",1,"O alvo solta um equipamento empunhado. Cada equipamento só pode cair uma vez por técnica. Recolher custa 1 PA e pode provocar um ataque de oportunidade de um inimigo próximo. O alvo fica Vulnerável durante a coleta."],
+    ["imobilizar","Imobilizar",2,"O alvo não pode se deslocar. Para escapar, gasta um turno e precisa igualar ou superar o teste de Força de quem o prende. Ao escapar, fica imune a Imobilizado por 2 turnos. Aplique uma vez por técnica."],
+    ["atordoar","Atordoar",2,"Por nível, retire 1 PA por turno durante 2 turnos, até 0 PA. Aplique uma vez por técnica. Outras aplicações somam a perda sem renovar a duração. No início do turno, Espírito + Resistência deve superar o ataque causador para remover a aplicação. Some +1 ao teste no segundo turno."],
     ["interromper","Interromper",1,"Interrompa uma ação em andamento, inclusive canalização."],
     ["desorientar","Desorientar",1,"O alvo sofre −2 no próximo teste de ataque."],
     ["debilitar","Debilitar",2,"Reduza uma especialização do alvo em 1 por um turno."]
   ],
   "Defesa e reação": [
     ["defensivo","Defensivo",1,"Receba +1 na defesa até seu próximo turno."],
-    ["contra","Contra-ataque",1,"Reaja após uma defesa bem-sucedida."],
+    ["contra","Contra-ataque",1,"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento."],
     ["retaliacao","Retaliação",1,"Reaja após sofrer dano."],
     ["interceptacao","Interceptação",1,"Reaja ao ataque de um inimigo contra um aliado próximo."],
-    ["aparar","Aparar",1,"Bloqueie um ataque com sua arma durante a técnica."],
+    ["aparar","Aparar",1,"Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula."],
     ["guarda","Guarda",1,"Conceda +1 de defesa a um aliado próximo até seu próximo turno."]
   ],
   "Múltiplos ataques e área": [
-    ["multiplos","Golpes Múltiplos",1,"Realize três ataques com metade do dano cada."],
-    ["adicional","Golpe adicional",2,"Realize um ataque adicional com dano integral."],
+    ["multiplos","Golpes Múltiplos",1,"Role 3 ataques. Cada um causa metade do dano calculado e enfrenta a armadura separadamente."],
+    ["adicional","Golpe adicional",2,"Role 2 ataques ao todo. Cada um causa o dano integral e enfrenta a armadura separadamente."],
     ["area","Varredura",2,"Atinge todos ao redor do atacante, inclusive aliados."],
     ["linha","Linha",2,"Atinge todos em linha reta dentro do alcance."],
     ["cone","Cone",2,"Atinge todos em uma área frontal."],
@@ -102,14 +103,14 @@ export const grupos = {
   "Preparação e recuperação": [
     ["preparacao","Preparação",-1,"Gaste uma ação anterior preparando o golpe."],
     ["carregado","Carregado",-2,"Dedique um turno anterior inteiro à preparação."],
-    ["recargaCurta","Recarga curta",-1,"Aguarde 1 turno completo antes de repetir a técnica."],
-    ["recargaLonga","Recarga longa",-2,"Aguarde 3 turnos completos antes de repetir a técnica."],
+    ["recargaCurta","Recarga curta",-1,"Após usar a técnica, passe 1 turno completo sem repeti-la. Outras técnicas continuam disponíveis."],
+    ["recargaLonga","Recarga longa",-2,"Após usar a técnica, passe 3 turnos completos sem repeti-la. Outras técnicas continuam disponíveis."],
     ["exaustivo","Exaustivo",-2,"Você não pode atacar no próximo turno."]
   ],
   "Condições de utilização": [
     ["emboscada","Emboscada",-2,"O alvo precisa desconhecer sua presença."],
     ["costas","Pelas costas",-1,"Ataque por trás do alvo."],
-    ["finalizador","Finalizador",-1,"A parte visada precisa estar abaixo de 50% dos PV."],
+    ["finalizador","Finalizador",-1,"Só use se a região visada tiver menos de metade dos PV máximos. A restrição concede desconto, sem multiplicar o dano."],
     ["sequencial","Sequencial",-1,"Acerte outro ataque antes deste no mesmo turno."],
     ["desesperado","Desesperado",-2,"Só use quando estiver gravemente ferido."],
     ["estacionario","Estacionário",-1,"Não se mova durante o turno."],
@@ -118,7 +119,7 @@ export const grupos = {
     ["armaEspecifica","Arma específica",-1,"Restrinja a técnica a um tipo específico de arma."]
   ],
   "Riscos e sacrifícios": [
-    ["vulneravel","Vulnerável",-1,"Fique exposto a contra-ataques."],
+    ["vulneravel","Vulnerável",-1,"Ao usar a técnica, você fica Vulnerável e rola as defesas com desvantagem."],
     ["guardaAberta","Guarda aberta",-1,"Defenda com desvantagem até seu próximo turno."],
     ["desequilibrio","Desequilíbrio",-1,"Caia se errar."],
     ["comprometido","Comprometido",-1,"Não esquive até seu próximo turno."],
@@ -129,10 +130,10 @@ export const grupos = {
     ["destrutivo","Destrutivo",-1,"Danifique sua arma ao atacar."]
   ],
   "Velocidade e outras limitações": [
-    ["rapido","Golpe Rápido",-1,"Faça um só ataque com metade do dano final."],
+    ["rapido","Golpe Rápido",-1,"Faça um único ataque com metade do dano antes da armadura. Não concede outro ataque."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
-    ["lento","Lento",-3,"Antes do golpe, você pode gastar 1 PA para se mover, salvo com Estacionário. Nenhuma outra ação é permitida. Você precisa cobrir o custo final e gasta todos os PA restantes."]
+    ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque."]
   ]
 };
 export const opcoes = Object.values(grupos).flat();
@@ -145,11 +146,16 @@ export const niveisMirado=[
 // Antes dos níveis, mirado:true concedia 1d6.
 export const obterMirado=valor=>niveisMirado.find(x=>x.nivel===(valor===true?2:valor));
 const zonas=["curta","media","longa","muito_longa"];
-export function calcularGolpe(arma,modo,m){
-  const base=modo==="pesado"?2:1;
+export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
+  const descontoLento=m.lento?Math.ceil(paMaximos/2):0;
+  const atordoar=m.atordoar===true?1:(m.atordoar??0);
+  const soAparar=!!m.aparar&&!m.dano&&!m.alvos&&!m.extras?.length&&!m.raridade&&!m.cansativo&&!m.curto&&!opcoes.some(([k])=>k!=="aparar"&&m[k]);
+  const base=soAparar?0:modo==="pesado"?2:1;
   const {extras=[],dano=0,alvos=0,cansativo=0,raridade=0}=m;
   const zona=zonas.indexOf(arma.alcance);
   const erros=[];
+  if(!Number.isInteger(atordoar)||atordoar<0||atordoar>3)erros.push("Escolha de 1 a 3 níveis de Atordoar.");
+  if(m.lento&&(!Number.isFinite(paMaximos)||paMaximos<0))erros.push("Confira os PA máximos da ficha.");
   const mirado=obterMirado(m.mirado);
   if(m.mirado&&!mirado)erros.push("Escolha um nível de Mirado entre I e III.");
   if(![dano,alvos,cansativo,raridade].every(n=>Number.isSafeInteger(n)&&n>=0)||raridade>4)erros.push("Confira os valores numéricos.");
@@ -161,6 +167,7 @@ export function calcularGolpe(arma,modo,m){
   limite("estendido curto","Escolha apenas uma alteração de alcance.");
   limite("dano fraco","Escolha Potência ou Fraco.");
   limite("rapido multiplos adicional","Escolha Golpe Rápido, Golpes Múltiplos ou Golpe adicional.");
+  limite("lento contra","Lento e Contra-ataque são incompatíveis.");
   limite("rapido lento","Golpe Rápido é incompatível com Lento.");
   limite("recargaCurta recargaLonga","Escolha apenas uma recarga.");
   limite("preparacao carregado","Escolha uma única preparação.");
@@ -176,16 +183,18 @@ export function calcularGolpe(arma,modo,m){
   if(raridade&&!m.itemExtra?.trim())erros.push("Informe o item extra exigido.");
   if(m.terreno&&!m.ambiente?.trim())erros.push("Descreva o terreno exigido.");
   if(m.debilitar&&!m.especializacao)erros.push("Selecione a especialização afetada.");
-  const inicial=arma.ataques[modo];
+  const fator=modo==="pesado"?2:modo==="penetrante"?0.5:1;
+  const armaBase=arma.id==="desarmado"&&modo==="penetrante"?0.25:arma.ataques[modo];
+  const inicial=Math.max(0.5,armaBase+forca*0.5*fator);
   if(m.fraco&&inicial<=0.5)erros.push("Fraco não reduz o dano mínimo.");
   const ativos=opcoes.filter(([k])=>m[k]);
-  const positivos=dano+alvos+extras.length+ativos.reduce((s,[k,,n])=>s+(k==="mirado"?(mirado?.pa??0):Math.max(0,n)),0);
+  const positivos=dano+alvos+extras.length+ativos.reduce((s,[k,,n])=>s+(k==="atordoar"?2*atordoar:k==="mirado"?(mirado?.pa??0):Math.max(0,n)),0);
   if(!positivos)erros.push("Escolha pelo menos uma melhoria.");
-  const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[,,n])=>s+Math.max(0,-n),0);
+  const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[k,,n])=>s+(k==="lento"?descontoLento:Math.max(0,-n)),0);
   const custo=Math.max(1,base+positivos-reducoes);
-  const inteiro=Math.max(0.5,inicial+dano-(m.fraco?1:0));
+  const inteiro=Math.max(0.5,inicial+dano+frenesi-(m.fraco?1:0));
   if((m.rapido||m.multiplos)&&inteiro<1)erros.push("É necessário pelo menos 1 de dano antes de dividir.");
   const porGolpe=m.rapido||m.multiplos?inteiro/2:inteiro;
   const quantidade=ativos.length+extras.length+[dano,alvos,cansativo,raridade,m.curto].filter(Boolean).length;
-  return {mirado,base,positivos,reducoes,custo,quantidade,porGolpe,golpes:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
+  return {inicial,frenesi,soAparar,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soAparar?0:porGolpe,golpes:soAparar?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
 }
