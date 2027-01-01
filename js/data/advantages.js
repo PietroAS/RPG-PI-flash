@@ -3394,7 +3394,7 @@ export const advantages = [
     "nome": "Frenesi",
     "custo": 4,
     "categoria": "Combate",
-    "descricao": "O primeiro acerto inicia a sequência. Após o segundo, o terceiro e o quarto acertos, o próximo ataque físico recebe, respectivamente, +1, +2 ou +3 de dano. A penalidade de defesa acompanha o bônus de dano, limitada a −2. Cada erro reduz a sequência em um nível. Um turno inteiro sem atacar encerra Frenesi.",
+    "descricao": "Cada acerto aumenta Frenesi em 1 nível, até 3. Cada nível soma +1 de dano físico a partir do próximo golpe e impõe −1 na defesa, até −2 de defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano.",
     "parametros": [],
     "efeitos": [
       {

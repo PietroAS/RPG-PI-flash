@@ -1,4 +1,4 @@
-import { advantages } from "./data/advantages.js?v=efeitos2";
+import { advantages } from "./data/advantages.js?v=combateE";
 import { disadvantages } from "./data/disadvantages.js?v=tamanho69";
 import { planejar, trecho, modulo, baixar, slug } from "./trait-export.js?v=tamanho69";
 import { PROPRIEDADES_CONDICAO, OPERADORES_COMPARACAO } from "./data/effects_guide.js?v=efeitos2";

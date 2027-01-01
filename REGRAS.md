@@ -91,9 +91,9 @@ Após 5 pontos, o atributo ganha um novo dado e reinicia a progressão. Ex:
 
 Cada nível custa 2 pontos e soma +1 às rolagens relacionadas. Os bônus abaixo são por nível, salvo indicação em contrário.
 
-- **Força (Corpo)** — +1 em testes de força e ataques que usam Força. Pode somar à defesa. +2 espaços de equipamento.
-- **Agilidade (Corpo)** — +1 em testes de equilíbrio e reflexos. A cada 2 níveis, +1 PA por turno.
-- **Destreza (Corpo)** — +1 em testes de precisão manual e ataques que usam Destreza. Pode somar à defesa.
+- **Força (Corpo)** — +1 em testes de força e +0,5 no dano físico base. +2 espaços de equipamento.
+- **Agilidade (Corpo)** — +1 em testes de equilíbrio e reflexos. +1 PA por turno por nível.
+- **Destreza (Corpo)** — +1 em testes de precisão manual e no acerto de ataques físicos.
 - **Resistência (Espírito)** — +1 em testes para resistir a efeitos físicos e em salvamentos que usam Resistência.
 - **Vitalidade (Espírito)** — +1 PV máximo em cada região do corpo e +1 em salvamentos que usam Vitalidade.
 - **Sabedoria (Espírito)** — +1 em testes para controlar impulsos e manter a concentração com Espírito.
@@ -101,14 +101,13 @@ Cada nível custa 2 pontos e soma +1 às rolagens relacionadas. Os bônus abaixo
 - **Carisma (Mente)** — +1 em testes sociais, como convencer alguém ou negociar um acordo.
 - **Percepção (Mente)** — +1 em testes para perceber presenças, sons ou detalhes escondidos.
 
-Use Força ou Destreza na defesa, Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. Em cada teste, use apenas uma especialização. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.
+Na defesa, some ao dado de Corpo a média de Força, Agilidade e Destreza, arredondada para baixo, e o escudo se aplicável. Use Resistência ou Vitalidade no salvamento e Inteligência ou Sabedoria na concentração. A especialização escolhida com o mestre para a origem da magia também concede +1 de mana máxima por nível.
 
 ---
 
 ### ⚡ Pontos de Ação
 
-Cada jogador tem, por padrão, **2 ações livres**, podendo usar elas para movimento, ataques, etc.  
-A cada **2 pontos em Agilidade**, o personagem ganha **+1 ação**.
+**PA por turno = 2 + Agilidade**, além de eventuais bônus. Use os PA para se mover, atacar ou reservar reações.
 
 ---
 
@@ -239,7 +238,7 @@ A distância de **movimento padrão** em 1 turno é a **Média Distância**.
 
 ### 🎯 Acertos
 
-- Ataque: **ATR + Especialização do atacante x ATR do defensor**.  
+- **Ataque físico = dado de Corpo + Destreza + modificadores de acerto.** Acerte se o total superar a defesa.  
   Ao acertar, é rolado o dado da **Região de Acerto (RdA)** d6 (valor reflete a parte do corpo atingida).
 
   **RdA (d6):**
@@ -250,8 +249,8 @@ A distância de **movimento padrão** em 1 turno é a **Média Distância**.
   - 2: braço dominante
   - 1: braço
 
-- O dano causado é relativo à arma.
-- Apenas um bônus de Especialização pode ser aplicado por vez.
+- **Dano físico base = dano da arma + 0,5 × Força.** Aplique o multiplicador do tipo de ataque antes de somar Potência e Frenesi. Depois, divida o dano se a técnica exigir.
+- Some Destreza uma única vez. A defesa usa a média das três especializações físicas.
 - Ataques com armas desconhecidas têm -1 de penalidade.
 - Ataques com a mão secundária têm -1 de penalidade.
 
@@ -310,7 +309,9 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 | Uma vez por execução | Atordoar, Derrubar, Imobilizar e Empurrão. Três acertos de Atordoar II retiram 2 PA por turno, não 6. |
 | Uma vez por equipamento na execução | Desarmar. O mesmo item não pode cair duas vezes. |
 
-**Chuva Carmesim.** Combine Golpes Múltiplos, Sangramento, Perfurante e Lento. Com arma de dano 2, Potência 2 e 4 PA máximos, o custo é 1 + 1 + 1 + 1 + 2 − 2 = 4 PA. Role três ataques com −1 no acerto e 2 de dano cada, ignorando 1 AR por golpe. Se dois ferirem o mesmo braço, ele sofre 1 de dano por turno por dois turnos.
+**Frenesi em sequência.** Com dano 4 antes da divisão, Golpes Múltiplos e Frenesi zero, três acertos causam 2, 2,5 e 3 antes de críticos e armadura. Se o segundo errar, o terceiro volta a causar 2.
+
+**Chuva Carmesim.** Combine Golpes Múltiplos, Sangramento, Perfurante e Lento. Para incluir Potência, aprenda também esse quinto modificador. Com arma de dano 2, Potência 2 e 4 PA máximos, o custo é 1 + 1 + 1 + 1 + 2 − 2 = 4 PA. Role três ataques com −1 no acerto e 2 de dano cada, ignorando 1 AR por golpe. Se dois ferirem o mesmo braço, ele sofre 1 de dano por turno por dois turnos.
 
 #### Dano e ofensividade
 
@@ -374,7 +375,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 | Modificador | PA | Efeito |
 |---|---|---|
 | Defensivo | +1 | Receba +1 na defesa até seu próximo turno. |
-| Contra-ataque | +1 | Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. |
+| Contra-ataque | +1 | Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento. |
 | Retaliação | +1 | Reaja após sofrer dano. |
 | Interceptação | +1 | Reaja ao ataque de um inimigo contra um aliado próximo. |
 | Aparar | 1 de reserva | Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula. |
@@ -439,7 +440,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 | Golpe Rápido | -1 | Faça um único ataque com metade do dano antes da armadura. Não concede outro ataque. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
-| Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. |
+| Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque. |
 | Curto | 0 ou −1 | Reduza o alcance em uma zona. Combine o desconto com o mestre. |
 
 Os jogadores e o mestre podem criar outros modificadores, se acharem válido.
@@ -450,7 +451,9 @@ Os jogadores e o mestre podem criar outros modificadores, se acharem válido.
 
 A defesa é definida por:
 
-> **Defesa = Dado de Corpo + FOR ou DES + escudo (se houver)**
+> **Defesa = dado de Corpo + ⌊(FOR + AGI + DES) ÷ 3⌋ + escudo (se houver) + modificadores de defesa**
+
+Arredonde apenas a média para baixo. Com FOR 2, AGI 4 e DES 2, a média acrescenta 2. Em Frenesi 3, a penalidade de 2 anula esse bônus.
 
 Ao usar escudos pequenos ou médios, o jogador pode optar por defender (usando o bônus do escudo) **ou** esquivar (gastando ponto de ação), nunca ambos, exceto se o mestre permitir ou em **Campanhas Heroicas**.
 
@@ -461,7 +464,7 @@ Um jogador pode gastar um Ponto de Ação, fora de seu turno, para desviar de um
 
 ### 💥 Crítico
 
-- Se **Ataque > dobro da Defesa** ⇒ **Crítico**.
+- Se **Ataque > dobro da Defesa** ⇒ **Crítico**. Compare os totais finais, incluindo Mirado e outros modificadores de acerto e defesa. Igualar o dobro não basta.
 - Efeito: **dano dobrado + ignora metade da armadura.**
 
 ---
@@ -1049,7 +1052,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 74 | Grimório | -3 | Registre feitiços em um livro, pergaminho ou equivalente. Só os memorizados ocupam espaços de conhecimento. Conjurar diretamente do grimório exige acesso a ele e custa 1 PA adicional. Sem o grimório, os feitiços registrados apenas nele ficam indisponíveis. |
 | 75 | Mana Selvagem | -3 | Durante a canalização, absorva mana ambiental a cada turno. O mestre define a concentração local. Inexistente concede 0, baixa +1, normal +2, elevada +3 e extrema +5. |
 | 76 | Canalização Coletiva | -3 | Apenas o condutor precisa desta vantagem e de conhecer a magia. Os demais contribuem voluntariamente com mana. Todos comprometem seus PA e fazem seus próprios testes de concentração. Se o condutor for interrompido, o ritual termina. |
-| 77 | Frenesi | -4 | O primeiro acerto inicia a sequência. Após o segundo, o terceiro e o quarto acertos, o próximo ataque físico recebe, respectivamente, +1, +2 ou +3 de dano. A penalidade de defesa acompanha o bônus de dano, limitada a −2. Cada erro reduz a sequência em um nível. Um turno inteiro sem atacar encerra Frenesi. |
+| 77 | Frenesi | -4 | Cada acerto aumenta Frenesi em 1 nível, até 3. Cada nível soma +1 de dano físico a partir do próximo golpe e impõe −1 na defesa, até −2 de defesa. Cada erro reduz 1 nível, até zero. Um turno inteiro sem atacar encerra o efeito. Em ataques múltiplos, atualize o nível após cada golpe e some o bônus antes de dividir o dano. |
 
 ---
 

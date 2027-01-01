@@ -33,7 +33,7 @@ export const ataquesEspeciais = [
   {"id":"golpe-no-queixo","nome":"Golpe no queixo","arma":"desarmado","modo":"normal","modificadores":{"desorientar":true},"descricao":"O alvo sofre −2 no próximo teste de ataque."},
   {"id":"corte-no-tendao","nome":"Corte no tendão","arma":"adaga","modo":"normal","modificadores":{"debilitar":true,"especializacao":"agilidade"},"descricao":"Reduza a Agilidade do alvo em 1 por um turno."},
   {"id":"guarda-alta","nome":"Guarda alta","arma":"espada","modo":"normal","modificadores":{"defensivo":true},"descricao":"Ganhe +1 na defesa até seu próximo turno."},
-  {"id":"resposta-do-duelista","nome":"Resposta do duelista","arma":"espada","modo":"normal","modificadores":{"contra":true},"descricao":"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro."},
+  {"id":"resposta-do-duelista","nome":"Resposta do duelista","arma":"espada","modo":"normal","modificadores":{"contra":true},"descricao":"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento."},
   {"id":"revide","nome":"Revide","arma":"machado","modo":"normal","modificadores":{"retaliacao":true},"descricao":"Reaja após sofrer dano."},
   {"id":"salva-guarda","nome":"Salva-guarda","arma":"espada","modo":"normal","modificadores":{"interceptacao":true},"descricao":"Reaja a um ataque contra um aliado próximo."},
   {"id":"cruzamento-de-laminas","nome":"Cruzamento de lâminas","arma":"espada","modo":"normal","modificadores":{"aparar":true},"descricao":"Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula."},
@@ -86,7 +86,7 @@ export const grupos = {
   ],
   "Defesa e reação": [
     ["defensivo","Defensivo",1,"Receba +1 na defesa até seu próximo turno."],
-    ["contra","Contra-ataque",1,"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro."],
+    ["contra","Contra-ataque",1,"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento."],
     ["retaliacao","Retaliação",1,"Reaja após sofrer dano."],
     ["interceptacao","Interceptação",1,"Reaja ao ataque de um inimigo contra um aliado próximo."],
     ["aparar","Aparar",1,"Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula."],
@@ -133,7 +133,7 @@ export const grupos = {
     ["rapido","Golpe Rápido",-1,"Faça um único ataque com metade do dano antes da armadura. Não concede outro ataque."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
-    ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo."]
+    ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque."]
   ]
 };
 export const opcoes = Object.values(grupos).flat();
@@ -146,7 +146,7 @@ export const niveisMirado=[
 // Antes dos níveis, mirado:true concedia 1d6.
 export const obterMirado=valor=>niveisMirado.find(x=>x.nivel===(valor===true?2:valor));
 const zonas=["curta","media","longa","muito_longa"];
-export function calcularGolpe(arma,modo,m,paMaximos=2){
+export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
   const descontoLento=m.lento?Math.ceil(paMaximos/2):0;
   const atordoar=m.atordoar===true?1:(m.atordoar??0);
   const soAparar=!!m.aparar&&!m.dano&&!m.alvos&&!m.extras?.length&&!m.raridade&&!m.cansativo&&!m.curto&&!opcoes.some(([k])=>k!=="aparar"&&m[k]);
@@ -167,6 +167,7 @@ export function calcularGolpe(arma,modo,m,paMaximos=2){
   limite("estendido curto","Escolha apenas uma alteração de alcance.");
   limite("dano fraco","Escolha Potência ou Fraco.");
   limite("rapido multiplos adicional","Escolha Golpe Rápido, Golpes Múltiplos ou Golpe adicional.");
+  limite("lento contra","Lento e Contra-ataque são incompatíveis.");
   limite("rapido lento","Golpe Rápido é incompatível com Lento.");
   limite("recargaCurta recargaLonga","Escolha apenas uma recarga.");
   limite("preparacao carregado","Escolha uma única preparação.");
@@ -182,16 +183,18 @@ export function calcularGolpe(arma,modo,m,paMaximos=2){
   if(raridade&&!m.itemExtra?.trim())erros.push("Informe o item extra exigido.");
   if(m.terreno&&!m.ambiente?.trim())erros.push("Descreva o terreno exigido.");
   if(m.debilitar&&!m.especializacao)erros.push("Selecione a especialização afetada.");
-  const inicial=arma.ataques[modo];
+  const fator=modo==="pesado"?2:modo==="penetrante"?0.5:1;
+  const armaBase=arma.id==="desarmado"&&modo==="penetrante"?0.25:arma.ataques[modo];
+  const inicial=Math.max(0.5,armaBase+forca*0.5*fator);
   if(m.fraco&&inicial<=0.5)erros.push("Fraco não reduz o dano mínimo.");
   const ativos=opcoes.filter(([k])=>m[k]);
   const positivos=dano+alvos+extras.length+ativos.reduce((s,[k,,n])=>s+(k==="atordoar"?2*atordoar:k==="mirado"?(mirado?.pa??0):Math.max(0,n)),0);
   if(!positivos)erros.push("Escolha pelo menos uma melhoria.");
   const reducoes=cansativo+raridade+(m.curto==="desconto"?1:0)+ativos.reduce((s,[k,,n])=>s+(k==="lento"?descontoLento:Math.max(0,-n)),0);
   const custo=Math.max(1,base+positivos-reducoes);
-  const inteiro=Math.max(0.5,inicial+dano-(m.fraco?1:0));
+  const inteiro=Math.max(0.5,inicial+dano+frenesi-(m.fraco?1:0));
   if((m.rapido||m.multiplos)&&inteiro<1)erros.push("É necessário pelo menos 1 de dano antes de dividir.");
   const porGolpe=m.rapido||m.multiplos?inteiro/2:inteiro;
   const quantidade=ativos.length+extras.length+[dano,alvos,cansativo,raridade,m.curto].filter(Boolean).length;
-  return {soAparar,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soAparar?0:porGolpe,golpes:soAparar?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
+  return {inicial,frenesi,soAparar,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soAparar?0:porGolpe,golpes:soAparar?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
 }

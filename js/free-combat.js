@@ -1,7 +1,7 @@
 import { state } from "./state.js";
-import { atualizarTudo } from "./ui.js";
+import { atualizarTudo, configurarFrenesi } from "./ui.js";
 import { atualPA,totalPA } from "./calculations.js";
-import { opcoes } from "./data/ataques-especiais.js?v=efeitos2";
+import { opcoes } from "./data/ataques-especiais.js?v=combateE";
 
 export const especiais=[
   ["dano","Potência",1,"+1 de dano por nível."],
@@ -56,6 +56,9 @@ export function preparar(root,atualizar){
     </style>
     <div class="cab"><h2>⚔ Combate Livre</h2><strong id="saldoPA"></strong><button id="sair">Fechar</button></div>
     `;
+  const tracker=document.createElement("div");
+  painel.append(tracker);
+  configurarFrenesi(tracker);
   root.prepend(painel);
   const form=root.querySelector("form"), box=form.querySelector(".box");
   const action=document.createElement("div");
