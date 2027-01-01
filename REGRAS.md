@@ -294,7 +294,7 @@ Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espa
 
 **Arma específica.** Se você escolheu espada, trocar uma espada simples por uma boa mantém o desconto. Se perder a espada, pode usar a técnica sem o desconto, desde que a nova arma seja compatível. Para também receber o desconto com machado, aprenda Arma específica novamente. Cada compra ocupa uma vaga. Nunca desconte duas vezes no mesmo golpe.
 
-**Golpe Rápido.** Uma técnica de 3 PA que causaria 6 de dano passa a custar 1 PA. Em um acerto comum, o dano cai para 3. Contra 2 AR, a região perde 1 PV. Para atacar de novo, pague o custo de outra ação. Golpe Rápido é incompatível com Lento, Golpes Múltiplos e Golpe adicional.
+**Golpe Rápido.** Uma técnica de 3 PA que causaria 6 de dano passa a custar 1 PA. Em um acerto comum, o dano cai para 3. Contra 2 AR, a região perde 1 PV. Com 3 PA, você pode executar essa técnica três vezes no mesmo turno se ela não tiver outra restrição. Pague 1 PA e role o ataque a cada execução. Golpe Rápido é incompatível com Lento, Golpes Múltiplos e Golpe adicional.
 
 **Lento.** Use os PA máximos da ficha para o desconto e os PA restantes para verificar se pode atacar. Com 5 PA máximos, desconte 3. Se a técnica custava 7 PA, o mínimo é 4. Você pode se mover por 1 PA antes e gastar os 4 restantes, ou ficar parado e gastar os 5. Com Estacionário, não pode se mover. A penalidade de −1 no acerto é própria de Lento e permite usar Mirado.
 
@@ -303,6 +303,8 @@ Por exemplo, com 1 ponto o personagem aprende Desarmar e Golpe Rápido. Com espa
 **Resolva o dano.** Some os modificadores fixos antes de dividir. Escolha só um entre Golpe Rápido, Golpes Múltiplos e Golpe adicional. Cada golpe deve ter pelo menos 0,5 de dano antes da proteção. Role acerto e região separadamente. Em um crítico, dobre o dano e ignore metade da armadura. Aplique a proteção de cada região e, por último, Execução. Com 5 de dano e 2 AR, Execução causa (5 − 2) × 2 = 6 de dano.
 
 **Reserve as reações.** Aparar sozinho custa 1 PA e não ataca. Se fizer parte de um ataque, reserve esse ponto além do custo do ataque. Já Contra-ataque reserva a técnica inteira uma única vez. Um ataque normal com Contra-ataque e Execução reserva 1 + 1 + 2 = 4 PA. Cada defesa bem-sucedida permite usá-lo uma vez, até três execuções antes do próximo turno. Controle as ativações na mesa.
+
+**Interceptação.** Reservar apenas Interceptação não gera ataque. Um ataque normal com Potência 2 e Interceptação custa 4 PA ao todo. Cada carga transfere um golpe e seus efeitos para quem interceptou. Um golpe defendido também consome a carga. As cargas restantes expiram no início do turno de quem fez a reserva.
 
 #### Aplicação de efeitos em ataques múltiplos
 
@@ -383,7 +385,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 | Defensivo | +1 | Receba +1 na defesa até seu próximo turno. |
 | Contra-ataque | +1 | Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento. |
 | Retaliação | +1 | Reaja após sofrer dano. |
-| Interceptação | +1 | Reaja ao ataque de um inimigo contra um aliado próximo. |
+| Interceptação | 1 de reserva | Reserve 1 PA se usar apenas Interceptação ou pague o custo total da técnica que a inclui. Até o início do seu próximo turno, use até 3 cargas sem pagar de novo. Antes da rolagem de defesa, gaste uma carga para assumir um golpe contra um aliado próximo. Use sua própria defesa e armadura. |
 | Aparar | 1 de reserva | Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula. |
 | Guarda | +1 | Conceda +1 de defesa a um aliado próximo até seu próximo turno. |
 
@@ -444,7 +446,7 @@ Ao criar um efeito, indique se ele se repete por golpe, por técnica ou por equi
 
 | Modificador | PA | Efeito |
 |---|---|---|
-| Golpe Rápido | -2 | O golpe custa 2 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais. |
+| Golpe Rápido | -2 | O golpe custa 2 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um ataque por execução. Você pode repetir a técnica no mesmo turno enquanto puder pagar os PA e cumprir os demais requisitos. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais. |
 | Fraco | -1 | Reduza o dano em 1. |
 | Difícil | -1 | Subtraia 1 do acerto. |
 | Lento | −½ dos PA máximos | Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque. |
@@ -461,6 +463,8 @@ A defesa é definida por:
 > **Defesa = dado de Corpo + ⌊(FOR + AGI + DES) ÷ 3⌋ + escudo (se houver) + modificadores de defesa**
 
 Arredonde apenas a média para baixo. Com FOR 2, AGI 4 e DES 2, a média acrescenta 2. Em Frenesi 3, a penalidade de 1 reduz esse bônus para 1.
+
+**Formação Defensiva.** Calcule o dado de cada protetor separadamente. Com Corpo 2 e Corpo 5, dois guarda-costas concedem juntos +1d4 + 1d6 em cada defesa do aliado. Corpo 1 não acrescenta dado. Cada protetor escolhe um aliado por turno. Se o golpe for interceptado, considere apenas os bônus de quem efetivamente vai se defender.
 
 Ao usar escudos pequenos ou médios, o jogador pode optar por defender (usando o bônus do escudo) **ou** esquivar (gastando ponto de ação), nunca ambos, exceto se o mestre permitir ou em **Campanhas Heroicas**.
 
@@ -1065,6 +1069,7 @@ Escolha uma origem ao criar o personagem. A origem é permanente e independe da 
 | 83 | Base Firme | -2 | Quando um golpe com Derrubar acertar, role Corpo + Agilidade. Se igualar ou superar o acerto final, permaneça de pé. O dano e os outros efeitos continuam valendo. |
 | 84 | Pegada Firme | -1 | Ao sofrer Desarmar, role Corpo + Força. Se igualar ou superar o acerto final, mantenha o equipamento na mão. Faça um teste por equipamento ameaçado. |
 | 85 | Escapista | -1 | Some +2 ao teste de Força para escapar de Imobilizado. A tentativa ainda ocupa um turno e o sucesso concede os dois turnos normais de imunidade. |
+| 86 | Formação Defensiva | -2 | No início do seu turno, escolha outro aliado próximo sem gastar PA. Até o início do seu próximo turno, ele soma a cada defesa o dado correspondente à metade do seu nível de Corpo, arredondada para baixo. A proteção exige proximidade e que você esteja consciente e capaz de defender. Some os dados de todos os protetores válidos. |
 
 ---
 

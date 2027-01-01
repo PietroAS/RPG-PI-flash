@@ -31,7 +31,19 @@ export const penalidadeFrenesi = () => nivelFrenesi() >= 2 ? 1 : 0;
 
 // Inclui o restante do turno de execução.
 export const exaustao = () => Math.min(3, Math.trunc(num(state.arc.exaustao)));
+export function encerrarProtecao() {
+  delete state.arc.cargasInterceptacao;
+  delete state.arc.aliadoProtegido;
+}
+
+export const dadoProtecao = corpo => calcularDados(Math.floor(num(corpo)/2));
+export function defesaRecebida() {
+  // Cada protetor segue seu próprio turno. A ficha do aliado atualiza a lista na mesa.
+  return (state.arc.protetores || []).map(dadoProtecao).filter(d=>d!=="-").join(" + ");
+}
+
 export function renovarPA() {
+  encerrarProtecao();
   if (exaustao()) {
     if (state.arc.turnoExausto) state.arc.frenesi = 0;
     state.arc.exaustao = exaustao() - 1;

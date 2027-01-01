@@ -1,9 +1,9 @@
-import { organizar, combina } from "./attack-layout.js?v=controle1";
-import { possuiArma, preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=controle1";
+import { organizar, combina } from "./attack-layout.js?v=protecao1";
+import { possuiArma, preparar, combate, usados, disponivel, gastar, custoExecucao } from "./free-combat.js?v=protecao1";
 import { atualPA, totalPA, getAtributo, nivelFrenesi, exaustao } from "./calculations.js";
 import { atualizarTudo } from "./ui.js";
 import { itens } from "./data/itens.js?v=controle1";
-import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe as calcularBase, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=controle1";
+import { ataquesEspeciais, opcoes, grupos, raridades, calcularGolpe as calcularBase, niveisMirado, obterMirado } from "./data/ataques-especiais.js?v=protecao1";
 import { slug, trecho, modulo, baixar } from "./trait-export.js?v=tamanho69";
 
 
@@ -186,11 +186,11 @@ function iniciar(host,livre=false){
       const count=group.querySelectorAll("input:checked").length;
       group.querySelector("summary span").textContent=count?"("+count+")":"";
     }
-    el("weapon").textContent=m.rapido&&!r.erros.length?"Golpe Rápido · 1 ataque · "+fmt(r.porGolpe*2)+" ÷ 2 = "+fmt(r.porGolpe)+" de dano antes de crítico e armadura. Desconto de até 2 PA já aplicado (mínimo 1 PA).":"Dano inicial de "+fmt(r.inicial)+" com Força. Frenesi +"+r.frenesi+" antes da divisão. O dano indicado vale para o próximo golpe. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
+    el("weapon").textContent=r.soReserva?"Reserva sem ataque.":m.rapido&&!r.erros.length?"Golpe Rápido · 1 ataque por execução. Repita se tiver PA e cumprir os requisitos. Dano · "+fmt(r.porGolpe*2)+" ÷ 2 = "+fmt(r.porGolpe)+" de dano antes de crítico e armadura. Desconto de até 2 PA já aplicado (mínimo 1 PA).":"Dano inicial de "+fmt(r.inicial)+" com Força. Frenesi +"+r.frenesi+" antes da divisão. O dano indicado vale para o próximo golpe. Aplique armadura a cada golpe e resolva efeitos condicionais e bônus da arma na mesa.";
     el("discount").textContent=r.reducoes?"(−"+r.reducoes+" PA)":"";
     el("math").textContent=(m.lento?"Lento −"+r.descontoLento+" PA ("+totalPA()+" máximos), −1 no acerto · ":"")+r.base+" PA de base + "+r.positivos+" de melhorias − "+r.reducoes+" de descontos"+(r.exaustivo?" − "+r.bonusExaustivo+" PA cobertos por Exaustivo · perde o saldo e mais "+r.exaustivo+" turno(s)":"")+(r.base+r.positivos-r.reducoes-r.bonusExaustivo<1?" · mínimo de 1 PA":"");
     el("cost").textContent=(r.custo+" PA"+(m.lento||r.exaustivo?" · todos os PA restantes":""))+" · "+usados(m).length+" modificadores · 0 mana";
-    el("damage").textContent=r.erros.length?"":(r.golpes>1?r.golpes+" golpes · próximo ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
+    el("damage").textContent=r.erros.length?"":r.soReserva?"Reserva sem ataque":(r.golpes>1?r.golpes+" golpes · próximo ":"Dano de ")+fmt(r.porGolpe)+" · Alvos "+r.alvos+" · Distância "+({curta:"curta",media:"média",longa:"longa",muito_longa:"muito longa"}[r.alcance]);
     el("rules").textContent=[modo==="pesado"?"Desvantagem no acerto.":modo==="penetrante"?"Ignora armadura.":"",...opcoes.filter(([k])=>m[k]).map(x=>x[0]==="mirado"&&r.mirado?("Some "+r.mirado.dado+" ao acerto."):x[3]),m.cansativo?"Perde "+m.cansativo+" PA no próximo turno.":"",m.raridade?"Exige "+m.itemExtra+" ("+raridades[m.raridade]+").":"",m.ambiente||"",m.especializacao||"",m.armaEspecifica?"Arma exigida — "+a.nome+".":"",...(m.extras||[])].filter(Boolean).join(" ");
     el("error").textContent=r.erros.join(" ");
     if(modoLivre?.render(m,r))r.erros.push("Selecione os modificadores necessários.");
@@ -220,7 +220,7 @@ function iniciar(host,livre=false){
     for(const g of root.querySelectorAll(".grupo"))g.open=!!g.querySelector("input:checked");
     const aviso=el("legacy");
     aviso.hidden=!(x?.pa && !x.versao && (m.rapido||m.area||m.suicida));
-    aviso.textContent="Golpe antigo. Golpe Rápido reduz o custo em 2 PA (mínimo 1 PA). Role um só ataque e divida o dano por 2 antes do crítico e da armadura. Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
+    aviso.textContent="Golpe antigo. Golpe Rápido reduz o custo em 2 PA (mínimo 1 PA). Role um ataque por execução e divida o dano por 2 antes do crítico e da armadura. Varredura custa +2 PA e Suicida −4 PA. Revise antes de salvar. Para dois ataques de dano integral, use Golpe adicional.";
     layout?.reset(m);
     el("limits").open=preview().reducoes>0||!!m.curto;
     say("");el("nome").focus({preventScroll:true});
@@ -256,7 +256,7 @@ function iniciar(host,livre=false){
     const m=x.modificadores,r=calcularGolpe(arma,x.modo,m);
     const mods=usados(m).map(([k,n])=>k==="mirado"&&r.mirado?r.mirado.nome+" (+"+r.mirado.dado+" no acerto)":n+(typeof m[k]==="number"?" "+m[k]:""));
     const texto=[arma.nome,x.modo,r.custo+" PA"+(r.exaustivo?" · perde o saldo e mais "+r.exaustivo+" turno(s)":"")+(m.lento?" mín. · −1 no acerto":""),
-      r.soAparar?"Reserva sem ataque":(m.execucao?"Dano antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
+      r.soReserva?"Reserva sem ataque":(m.execucao?"Dano antes de AR e Execução ":"Dano ")+(r.golpes>1?r.golpes+" golpes · próximo ":"")+fmt(r.porGolpe),mods.join(", ")].join(" · ");
     return {r,texto:[texto,x.descricao,...r.erros].filter(Boolean).join("\n")};
   }
   function descrever(x,btn,area){
@@ -268,7 +268,7 @@ function iniciar(host,livre=false){
     if(btn.hidden)return;
     const custo=custoExecucao(r,x.modificadores);
     btn.disabled=!!aviso||atualPA()<custo||!!r.erros.length;
-    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":(x.modificadores.contra||r.soAparar?"Reservar · ":"Usar golpe · ")+custo+" PA";
+    btn.textContent=aviso?"Faltam modificadores":atualPA()<custo?"PA insuficientes · "+custo+" PA":(x.modificadores.contra||x.modificadores.interceptacao||r.soReserva?"Reservar · ":"Usar golpe · ")+custo+" PA";
   }
   function mostrar(){
     const x=model();
@@ -286,7 +286,7 @@ function iniciar(host,livre=false){
     const gasto=gastar(r,x.modificadores,x.arma);
     if(!gasto){mostrar();if(entrada)detalhar();return;}
     preview();
-    retorno.textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA. Resolva acertos e efeitos na mesa.";
+    retorno.textContent=x.nome+" · "+gasto+" PA gastos. Restam "+atualPA()+" PA."+(x.modificadores.interceptacao?" Interceptação reservada.":" Resolva acertos e efeitos na mesa.");
   };
   el("direto").onclick=()=>executar(model(),el("retorno"));
   el("executar").onclick=()=>executar(entrada?.x,el("resultadoSalvo"));

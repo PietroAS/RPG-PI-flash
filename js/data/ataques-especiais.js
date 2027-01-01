@@ -35,7 +35,7 @@ export const ataquesEspeciais = [
   {"id":"guarda-alta","nome":"Guarda alta","arma":"espada","modo":"normal","modificadores":{"defensivo":true},"descricao":"Ganhe +1 na defesa até seu próximo turno."},
   {"id":"resposta-do-duelista","nome":"Resposta do duelista","arma":"espada","modo":"normal","modificadores":{"contra":true},"descricao":"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento."},
   {"id":"revide","nome":"Revide","arma":"machado","modo":"normal","modificadores":{"retaliacao":true},"descricao":"Reaja após sofrer dano."},
-  {"id":"salva-guarda","nome":"Salva-guarda","arma":"espada","modo":"normal","modificadores":{"interceptacao":true},"descricao":"Reaja a um ataque contra um aliado próximo."},
+  {"id":"salva-guarda","nome":"Salva-guarda","arma":"espada","modo":"normal","modificadores":{"interceptacao":true},"descricao":"Reserve 1 PA se usar apenas Interceptação ou pague o custo total da técnica que a inclui. Até o início do seu próximo turno, use até 3 cargas sem pagar de novo. Antes da rolagem de defesa, gaste uma carga para assumir um golpe contra um aliado próximo. Use sua própria defesa e armadura."},
   {"id":"cruzamento-de-laminas","nome":"Cruzamento de lâminas","arma":"espada","modo":"normal","modificadores":{"aparar":true},"descricao":"Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula."},
   {"id":"escudo-do-aliado","nome":"Escudo do aliado","arma":"espada","modo":"normal","modificadores":{"guarda":true},"descricao":"Conceda +1 de defesa a um aliado próximo até seu próximo turno."},
   {"id":"corte-duplo","nome":"Corte duplo","arma":"espada","modo":"normal","modificadores":{"adicional":true},"descricao":"Realize dois ataques com dano integral."},
@@ -88,7 +88,7 @@ export const grupos = {
     ["defensivo","Defensivo",1,"Receba +1 na defesa até seu próximo turno."],
     ["contra","Contra-ataque",1,"Reserve o custo total da técnica. Até o início do seu próximo turno, cada defesa bem-sucedida permite uma execução com +1 no acerto, até 3 sem pagar novamente. Um contra-ataque não gera outro. Incompatível com Lento."],
     ["retaliacao","Retaliação",1,"Reaja após sofrer dano."],
-    ["interceptacao","Interceptação",1,"Reaja ao ataque de um inimigo contra um aliado próximo."],
+    ["interceptacao","Interceptação",1,"Reserve 1 PA se usar apenas Interceptação ou pague o custo total da técnica que a inclui. Até o início do seu próximo turno, use até 3 cargas sem pagar de novo. Antes da rolagem de defesa, gaste uma carga para assumir um golpe contra um aliado próximo. Use sua própria defesa e armadura."],
     ["aparar","Aparar",1,"Reserve 1 PA com uma arma para usar até 3 vezes antes do próximo turno. Some +2 à defesa. Se conseguir defender, o atacante sofre −1 na defesa até o fim do seu próximo turno. A penalidade não se acumula."],
     ["guarda","Guarda",1,"Conceda +1 de defesa a um aliado próximo até seu próximo turno."]
   ],
@@ -130,7 +130,7 @@ export const grupos = {
     ["destrutivo","Destrutivo",-1,"Danifique sua arma ao atacar."]
   ],
   "Velocidade e outras limitações": [
-    ["rapido","Golpe Rápido",-2,"O golpe custa 2 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um único ataque. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais."],
+    ["rapido","Golpe Rápido",-2,"O golpe custa 2 PA a menos (mínimo 1 PA) e causa metade do dano. Faça um ataque por execução. Você pode repetir a técnica no mesmo turno enquanto puder pagar os PA e cumprir os demais requisitos. Divida o dano com bônus por 2 antes do crítico e da armadura. Efeitos de controle mantêm suas condições normais."],
     ["fraco","Fraco",-1,"Reduza o dano em 1."],
     ["dificil","Difícil",-1,"Subtraia 1 do acerto."],
     ["lento","Lento",-1,"Desconte metade dos PA máximos, arredondada para cima. Aplique −1 ao acerto de cada golpe, inclusive com Mirado. Antes da técnica, só cabe um movimento de 1 PA. Com Estacionário, não se mova. Cubra o custo mínimo e gaste todo o saldo. Incompatível com Contra-ataque."]
@@ -151,8 +151,9 @@ export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
   const exaustivo=m.exaustivo===true?1:(m.exaustivo||0);
   const bonusExaustivo=exaustivo===1?Math.ceil(paMaximos/2):exaustivo===2?paMaximos:0;
   const atordoar=m.atordoar===true?1:(m.atordoar??0);
-  const soAparar=!!m.aparar&&!m.dano&&!m.alvos&&!m.extras?.length&&!m.raridade&&!m.cansativo&&!m.curto&&!opcoes.some(([k])=>k!=="aparar"&&m[k]);
-  const base=soAparar?0:modo==="pesado"?2:1;
+  const soReserva=!!(m.aparar||m.interceptacao)&&!m.dano&&!m.alvos&&!m.extras?.length&&!m.raridade&&!m.cansativo&&!m.curto&&!opcoes.some(([k])=>k!=="aparar"&&k!=="interceptacao"&&m[k]);
+  const soAparar=soReserva&&!!m.aparar;
+  const base=soReserva?0:modo==="pesado"?2:1;
   const {extras=[],dano=0,alvos=0,cansativo=0,raridade=0}=m;
   const zona=zonas.indexOf(arma.alcance);
   const erros=[];
@@ -199,5 +200,5 @@ export function calcularGolpe(arma,modo,m,paMaximos=2,forca=0,frenesi=0){
   if((m.rapido||m.multiplos)&&inteiro<1)erros.push("É necessário pelo menos 1 de dano antes de dividir.");
   const porGolpe=m.rapido||m.multiplos?inteiro/2:inteiro;
   const quantidade=ativos.length+extras.length+[dano,alvos,cansativo,raridade,m.curto].filter(Boolean).length;
-  return {exaustivo,bonusExaustivo,inicial,frenesi,soAparar,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soAparar?0:porGolpe,golpes:soAparar?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
+  return {exaustivo,bonusExaustivo,inicial,frenesi,soAparar,soReserva,descontoLento,mirado,base,positivos,reducoes,custo,quantidade,porGolpe:soReserva?0:porGolpe,golpes:soReserva?0:m.multiplos?3:m.adicional?2:1,alcance:zonas[zona+(m.estendido?1:0)-(m.curto?1:0)],alvos:area?"todos":alvos+1,erros};
 }

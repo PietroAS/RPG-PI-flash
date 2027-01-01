@@ -2,7 +2,7 @@ import { initSpellEditor } from './spell-editor.js';
 import { initGrimoire } from './grimoire.js';
 import { spells } from './data/spells.js';
 import { state } from './state.js';
-import { getAtributo as attr, atualMana, totalMana, totalPA, atualPA, renovarPA, exaustao } from './calculations.js';
+import { getAtributo as attr, atualMana, totalMana, totalPA, atualPA, renovarPA, exaustao, encerrarProtecao } from './calculations.js';
 import { atualizarTudo } from './ui.js';
 import { discounts, calcularMagia } from './magic-cost.js';
 
@@ -450,8 +450,9 @@ $('cancel').onclick=stop;
 $('resetTurns').onclick=()=>{
   const a=arc();
   const warning=a.charge?' A conjuração em andamento será interrompida.':'';
-  if(!confirm('Voltar ao turno 1 e limpar exaustão e recargas das magias?'+warning+' Mana e PA permanecem como estão.'))return;
+  if(!confirm('Voltar ao turno 1 e limpar exaustão, proteções concedidas e recargas das magias?'+warning+' Mana e PA permanecem como estão.'))return;
   if(exaustao()){ delete a.exaustao; delete a.turnoExausto; state.gasto.pa=totalPA(); }
+  encerrarProtecao();
   a.turn=1;
   delete a.ready;
   delete a.charge;

@@ -107,3 +107,40 @@ for(const item of [{especial:true},{classe:"avancada"},{classe:"complexa"},{tipo
 import {advantages} from "../js/data/advantages.js";
 for(let i=81;i<=85;i++)assert.equal(advantages.filter(a=>a.numero===i).length,1);
 console.log("Golpe Rápido B, compras por tipo, cinco conjuntos e vantagens validados.");
+
+import { cargas, interceptar } from "../js/free-combat.js";
+import { dadoProtecao, defesaRecebida } from "../js/calculations.js";
+const proteger={interceptacao:true}, combinado={...proteger,dano:2};
+const reserva=calc(proteger);
+assert.deepEqual([reserva.custo,reserva.golpes,reserva.porGolpe],[1,0,0]);
+assert.equal(calc(combinado).custo,4);
+renovarPA();
+state.gasto.pa=2;
+assert.equal(gastar(calc(combinado),combinado),false);
+assert.equal(cargas(),0);
+assert.equal(gastar(reserva,proteger),1);
+assert.equal(saved.arc.cargasInterceptacao,3);
+for(const n of [2,1,0]){
+ assert.ok(interceptar());
+ assert.equal(cargas(),n);
+ assert.equal(atualPA(),2);
+}
+assert.equal(interceptar(),false);
+renovarPA();
+assert.equal(gastar(calc(combinado),combinado),4);
+assert.equal(cargas(),3);
+state.arc.aliadoProtegido="Lia";
+state.arc.protetores=[2,5,2];
+assert.equal(defesaRecebida(),"1d4 + 1d6 + 1d4");
+assert.equal(dadoProtecao(1),"-");
+assert.equal(dadoProtecao(10),"1d12");
+assert.equal(advantages.find(a=>a.numero===86).custo,2);
+renovarPA();
+assert.equal(cargas(),0);
+assert.equal(state.arc.aliadoProtegido,undefined);
+assert.equal(defesaRecebida(),"1d4 + 1d6 + 1d4");
+const rapidoRepetido={rapido:true,atordoar:1};
+for(let i=0;i<5;i++)assert.equal(gastar(calc(rapidoRepetido),rapidoRepetido),1);
+assert.equal(atualPA(),0);
+assert.equal(gastar(calc(rapidoRepetido),rapidoRepetido),false);
+console.log("Interceptação, proteção cumulativa e cinco execuções de Golpe Rápido validadas.");

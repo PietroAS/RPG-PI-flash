@@ -14,7 +14,7 @@ import {
   atualAR,
   atualMana,
   atualPA,
-  calcularDados, nivelFrenesi, bonusDefesa, penalidadeFrenesi, exaustao,
+  calcularDados, nivelFrenesi, bonusDefesa, penalidadeFrenesi, exaustao, defesaRecebida,
 } from "./calculations.js";
 
 import { salvarLocal } from "./storage.js";
@@ -137,7 +137,7 @@ export function configurarFrenesi(box) {
   function render() {
     const dado = calcularDados(getAtributo("corpo")), n = nivelFrenesi(), def = bonusDefesa();
     box.querySelector("p").textContent =
-      `Acerto físico ${dado} + ${getAtributo("destreza")} · Defesa sem escudo ${dado} ${def < 0 ? "−" : "+"} ${Math.abs(def)} · Força +${(getAtributo("forca") / 2).toLocaleString("pt-BR")} no dano base · Frenesi ${n}/3 (+${n} dano, −${penalidadeFrenesi()} defesa já incluída)` + (exaustao() ? ` · Sem ações. Avance ${exaustao()} vez(es) em Turnos → Próximo turno para recuperar os PA.` : "");
+      `Acerto físico ${dado} + ${getAtributo("destreza")} · Defesa sem escudo ${dado} ${def < 0 ? "−" : "+"} ${Math.abs(def)}${defesaRecebida() ? " + "+defesaRecebida()+" (proteção)" : ""} · Força +${(getAtributo("forca") / 2).toLocaleString("pt-BR")} no dano base · Frenesi ${n}/3 (+${n} dano, −${penalidadeFrenesi()} defesa já incluída)` + (exaustao() ? ` · Sem ações. Avance ${exaustao()} vez(es) em Turnos → Próximo turno para recuperar os PA.` : "");
   }
   document.addEventListener("arc-update", render);
   render();
