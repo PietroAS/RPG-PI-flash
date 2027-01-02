@@ -14,6 +14,7 @@
 <style>.topbar-actions{flex-wrap:wrap} [data-arc]{background:#343265;color:white}#abrirCombate{background:#79422b;color:white}
 #combateLivre{padding:0 1rem 1rem;border:1px solid var(--cor-borda);border-radius:12px;background:var(--cor-ficha);color:var(--cor-texto);width:min(1100px,96vw);max-height:92dvh;margin:auto;overflow:auto}
 #combateLivre::backdrop{background:#0009}</style>  <link rel="stylesheet" href="css/anatomia.css">
+  <link rel="stylesheet" href="css/estados.css">
 </head>
 
 <body>
@@ -71,6 +72,11 @@
 
     </section>
 
+
+    <div id="estadosAtivos" aria-label="Estados ativos" hidden></div>
+    <dialog id="painelEstados" aria-label="Estados do personagem">
+        <div id="editorEstados"></div>
+    </dialog>
 
     <!-- Recursos Vitais (base + extras manuais) -->
     <section class="recursos-vitais">
@@ -217,6 +223,7 @@
 
         <div class="abas-barra">
             <button id="toggleBarra" class="aba">📊 Status</button>
+            <button id="toggleEstados" class="aba" type="button" aria-haspopup="dialog" aria-controls="painelEstados">Estados <span id="totalEstados">0</span></button>
             <button id="toggleRegras" class="aba">📖 Regras</button>
             <button type="button" id="toggleConstrutores" class="aba" aria-haspopup="dialog"
                     aria-controls="painelConstrutores">🛠️ Construtores</button>
@@ -303,6 +310,7 @@
     <script type="module" src="js/set-builder.js?v=controle1"></script>
     <script type="module" src="js/attack-builder.js?v=protecao1"></script>
     <script type="module" src="js/character-builder.js?v=tracos1"></script>
+    <script type="module" src="js/estados.js"></script>
 </body>
 
 </html>
