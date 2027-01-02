@@ -419,3 +419,9 @@ function iniciar(host) {
 const host = document.getElementById("editorRacas");
 if (host) iniciar(host);
 
+
+// O construtor de personagens consulta os mesmos catálogos vivos do editor.
+export function catalogoPersonagem() {
+  const locais = JSON.parse(localStorage.getItem("experimental:anatomia:" + key) || "[]");
+  return { racas: [...races,...locais], benefits, disadvantages, skills, custo };
+}

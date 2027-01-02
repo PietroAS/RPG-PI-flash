@@ -1,3 +1,4 @@
+import { aplicarVida } from "./character.js";
 // ==================================================
 // 📦 IMPORTAÇÕES
 // ==================================================
@@ -14,7 +15,7 @@ export const getAtributo = (id) => num(byId(id)?.value);
 
 // Calcula base de vida, armadura, mana e PA
 export const vidaBaseParte = (v) =>
-  v + getAtributo("vitalidade") + Math.floor(getAtributo("corpo") / 3);
+  aplicarVida(v + getAtributo("vitalidade") + Math.floor(getAtributo("corpo") / 3), state.arc.criacao?.efeitosPV);
 
 export const arBaseParte = (v) => v;
 
