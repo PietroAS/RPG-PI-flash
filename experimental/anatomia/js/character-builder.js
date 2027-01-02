@@ -1,6 +1,7 @@
+import { migrar, avaliar, painel } from "./personal-traits.js";
 import { catalogoPersonagem } from "./race-builder.js?v=personagem1";
 import { origensLunares } from "./data/advantages.js?v=tamanho69";
-import { atributos, especializacoes, novo, distribuir, efeitosVida, aplicarVida } from "./character.js";
+import { atributos, especializacoes, novo, distribuir, efeitosVida, aplicarVida } from "./character.js?v=tracos1";
 import { state, humanoide, definirPartes } from "./state.js";
 import { atualizarTudo } from "./ui.js";
 import { calcularDados } from "./calculations.js";
@@ -8,7 +9,7 @@ import { calcularDados } from "./calculations.js";
 const id = k=>document.getElementById(k);
 const root = id("editorPersonagens").attachShadow({mode:"open"});
 root.innerHTML = `
-<link rel="stylesheet" href="css/character.css">
+<link rel="stylesheet" href="css/character.css?v=tracos1">
 <form>
   <header><strong id="saldo"></strong><span>Equipamentos · 2 pt reservados</span><small id="custos"></small></header>
   <div class="row"><select id="salvos" aria-label="Personagens salvos"></select>
@@ -30,12 +31,9 @@ root.innerHTML = `
   <details open><summary>Especializações · 2 pontos por nível</summary>
     <div class="grid niveis" id="especializacoes"></div>
   </details>
-  <details><summary id="limite">Desvantagens pessoais</summary>
-    <small>As desvantagens da raça já entram no custo racial.</small>
-    <div class="row"><select id="opcoes" aria-label="Desvantagem pessoal"></select>
-    <button type="button" id="adicionar">Adicionar</button></div>
-    <div id="pessoais"></div>
-  </details>
+  <details class="tracos" id="compras"></details>
+  <details class="tracos" id="pessoais"></details>
+  <p id="avisos" role="status"></p>
   <section id="resumo"><strong>Prévia da ficha</strong><p id="recursos"></p>
     <div id="regioes"></div><p id="efeitos"></p>
     <small>PV e AR iniciais por região. Efeitos de teste e habilidades ativadas ficam anotados na ficha.</small>
@@ -64,7 +62,8 @@ const achar=(arr,key)=>arr.find(t=>t.id===key);
 const nomes=lista=>lista.map(t=>t.nome).join(", ")||"Nenhuma";
 const txt=(k,v)=>get(k).textContent=v;
 const elemento=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
-let p=novo(), cat, raca, tracos, pessoais, resultado, efeitos, faltas;
+let p=novo(), cat, raca, tracos, pessoais, compras, resultado, efeitos, faltas;
+const paineis=["compras","pessoais"].map(k=>painel(get(k),k,()=>({p,cat}),atualizar));
 for(const [grupo,campos] of Object.entries({atributos,especializacoes})){
   for(const [k,nome] of Object.entries(campos)){
     const label=elemento("label",nome), input=document.createElement("input");
@@ -82,6 +81,7 @@ function carregar(dados){
   get("restaurar").hidden=!localStorage.getItem("experimental:anatomia:" + backup);
   cat=catalogoPersonagem();
   p=structuredClone(dados);
+  migrar(p);
   get("salvos").replaceChildren(new Option("Personagens salvos neste navegador",""));
   try{ler().forEach((s,i)=>get("salvos").add(new Option(s.nome+" · "+s.pontos+" pt · "+(i+1),i)))}catch{txt("aviso","Não foi possível ler as cópias.")}
   get("raca").replaceChildren();
@@ -126,21 +126,8 @@ function montar(){
     const t=achar(livres,p.livre);
     if(t)tracos.push(t);
   }
-  const opcoes=cat.disadvantages.filter(t=>t.categoria!=="Racial"&&!achar(d,t.id));
-  pessoais=p.pessoais.map(k=>achar(opcoes,k)).filter(Boolean);
-  get("opcoes").replaceChildren(new Option("Selecione uma desvantagem",""));
-  get("pessoais").replaceChildren();
-  for(const t of opcoes){
-    if(!p.pessoais.includes(t.id)){
-      get("opcoes").add(new Option(t.nome+" · +"+t.custo+" pt",t.id));continue;
-    }
-    const linha=elemento("div","");linha.className="row";
-    const b=elemento("button","Remover");b.type="button";
-    b.onclick=()=>{p.pessoais=p.pessoais.filter(k=>k!==t.id);montar()};
-    linha.append(elemento("strong",t.nome+" · +"+t.custo+" pt"),b,elemento("small",t.descricao));
-    get("pessoais").append(linha);
-  }
-  for(const t of [...tracos,...pessoais]){
+  for(const el of root.querySelectorAll(".tracos")) el.hidden=false;
+  for(const t of tracos){
     for(const param of t.parametros||[]){
       const conf=achar(t.ref?.parametros||[],param.id);
       const k=t.id+"."+param.id;
@@ -154,12 +141,14 @@ function montar(){
       if(!el.value)delete p.escolhas[k];
     }
   }
+  for(const painel of paineis)painel.montar(avaliar(p,cat,tracos));
   atualizar();
 }
 function bloquear(msg){
   txt("alerta",msg);txt("saldo","Revisar raça");
   for(const k of ["vantagens","defeitos","habilidade","origem","recursos","efeitos","custos"])txt(k,"");
-  for(const k of ["regioes","escolhas","pessoais","opcoes"])get(k).replaceChildren();
+  for(const el of root.querySelectorAll(".tracos"))el.hidden=true;
+  for(const k of ["regioes","escolhas"])get(k).replaceChildren();
   root.querySelector("button[type=submit]").disabled=get("salvar").disabled=true;
   tracos=null;
 }
@@ -170,29 +159,33 @@ function atualizar(){
   if(fase)p.escolhas["ligacao-elemental.elemento"]=fase.elemento;
   txt("origem",fase?"Afinidade · "+fase.nome+". "+fase.efeito:"");
   const bonus=get("bonus").value;
-  resultado=distribuir(p,cat.custo(raca).total,pessoais,bonus);
+  const dados=avaliar(p,cat,tracos);
+  ({pessoais,compras}=dados);
+  for(const painel of paineis)painel.atualizar(dados);
+  resultado=distribuir(p,cat.custo(raca).total,pessoais,bonus,compras);
+  txt("avisos",dados.avisos.join(" "));
   const {gastos,credito,saldo,finais,erros}=resultado;
   txt("saldo",Number.isFinite(saldo)?saldo+" pt disponíveis":"Revise os níveis");
-  txt("custos","Iniciais "+(p.pontos||0)+" · Pessoais +"+credito+" · Custo racial "+gastos.raca+
+  txt("custos","Iniciais "+(p.pontos||0)+" · Vantagens "+gastos.vantagens+" · Desvantagens +"+credito+" · Custo racial "+gastos.raca+
     " · Atributos "+(gastos.atributos||0)+" · Especializações "+(gastos.especializacoes||0));
-  txt("limite","Desvantagens pessoais · "+credito+"/5 pt");
+
   root.querySelector("header").classList.toggle("bad",!!erros.length);
   for(const k of Object.keys(atributos))txt("total-"+k,calcularDados(p.atributos[k]||0));
   for(const k of Object.keys(finais))txt("total-"+k,"Total "+(finais[k]||0)+(bonus===k?" · +1 racial":""));
-  efeitos=efeitosVida([...tracos,...pessoais]);
+  efeitos=efeitosVida(dados.todos);
   txt("efeitos",efeitos.length?"PV ajustados por "+efeitos.map(e=>e.fonte).join(", "):"");
-  txt("recursos","Mana base "+(2*p.atributos.espirito+1)+" · PA "+(2+finais.agilidade)+" · "+(raca.anatomia||humanoide).length+" regiões");
+  txt("recursos","Mana base "+((achar(dados.todos,"mana-expandida")?5:2)*p.atributos.espirito+1)+" · PA "+(2+finais.agilidade)+" · "+(raca.anatomia||humanoide).length+" regiões");
   get("regioes").replaceChildren();
   for(const parte of raca.anatomia||humanoide){
     const pv=aplicarVida(parte.vida+finais.vitalidade+Math.floor(p.atributos.corpo/3),efeitos);
     get("regioes").append(elemento("span",parte.nome+" · "+pv.toLocaleString("pt-BR")+" PV / "+parte.ar+" AR"));
     if(pv<=0&&!erros.includes("Há regiões sem PV. Aumente a Vitalidade."))erros.push("Há regiões sem PV. Aumente a Vitalidade.");
   }
-  faltas=[...erros];
+  faltas=[...erros,...dados.erros];
   if(!p.nome.trim())faltas.push("Informe o nome.");
   if(!bonus)faltas.push("Escolha a especialização racial.");
   if(get("escolhas").querySelector(":invalid"))faltas.push("Complete as escolhas dos traços.");
-  if(pessoais.length!==p.pessoais.length)faltas.push("Desvantagem indisponível. Revise a raça.");
+
   txt("alerta",faltas.join(" "));
   root.querySelector("button[type=submit]").disabled=get("salvar").disabled=!!faltas.length;
 }
@@ -201,14 +194,8 @@ get("pontos").oninput=e=>{p.pontos=e.target.valueAsNumber;atualizar()};
 get("bonus").onchange=e=>{p.bonus=e.target.value;atualizar()};
 get("raca").onchange=e=>{
   p.raca=e.target.value;p.livre="";p.bonus="";
-  const r=achar(cat.racas,p.raca);
-  p.pessoais=p.pessoais.filter(k=>!achar(r.desvantagens,k)&&achar(cat.disadvantages,k));
-  p.escolhas=Object.fromEntries(Object.entries(p.escolhas).filter(([k])=>p.pessoais.includes(k.split(".")[0])));
+  p.escolhas={};
   montar();
-};
-get("adicionar").onclick=()=>{
-  const k=get("opcoes").value;
-  if(k&&!p.pessoais.includes(k)){p.pessoais.push(k);montar()}
 };
 get("novo").onclick=()=>{if(confirm("Iniciar outro rascunho? Alterações não salvas serão descartadas."))carregar(novo())};
 get("abrir").onclick=()=>{
@@ -226,7 +213,7 @@ get("salvar").onclick=()=>{
   }catch{txt("aviso","Não foi possível salvar a cópia.")}
 };
 function descrever(t){
-  const opcoes=(t.parametros||[]).map(a=>p.escolhas[t.id+"."+a.id]).filter(Boolean);
+  const opcoes=(t.parametros||[]).map(a=>t.valores?t.valores[a.id]:p.escolhas[t.id+"."+a.id]).filter(Boolean);
   return t.nome+(opcoes.length?" ("+opcoes.join(", ")+")":"")+" — "+t.descricao;
 }
 form.onsubmit=ev=>{
@@ -246,9 +233,17 @@ form.onsubmit=ev=>{
   id("raca").value=raca.nome;
   for(const [k,v] of Object.entries({...p.atributos,...resultado.finais}))id(k).value=v;
   const desvs=tracos.filter(t=>achar(raca.desvantagens,t.id));
-  id("habilidades").value=tracos.filter(t=>!desvs.includes(t)).map(descrever).join("\n");
+  id("habilidades").value=[...tracos.filter(t=>!desvs.includes(t)).map(t=>"Racial · "+descrever(t)),...compras.map(descrever)].join("\n");
   id("defeitos").value=[...desvs.map(t=>"Racial · "+descrever(t)),...pessoais.map(descrever)].join("\n");
   state.arc={criacao:{base,efeitosPV:efeitos,saldo:resultado.saldo}};
+  for(const t of [...tracos,...compras]){
+    const flag=new Map([["mana-expandida","expand"],["regeneracao-de-energia","regen"],["canalizador","reduce"],["conjuracao-gratuita","zeroCost"]]).get(t.id);
+    if(flag)state.arc[flag]=true;
+    if(t.id==="dominio-elemental"){
+      const indice=["terra","fogo","agua","ar","raio","vida","arcana","luz","sombra","morte"].indexOf(t.valores?.elemento??p.escolhas[t.id+".elemento"]);
+      if(indice>=0)state.arc["dom"+indice]=true;
+    }
+  }
   state.extras.mana=state.extras.pa=state.gasto.mana=state.gasto.pa=0;
   atualizarTudo();
   document.dispatchEvent(new Event("arc-reload"));

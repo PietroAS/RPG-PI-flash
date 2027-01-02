@@ -6,13 +6,13 @@ export const especializacoes = {
 };
 const niveis = (campos, n) => Object.fromEntries(Object.keys(campos).map(k=>[k,n]));
 export function novo() {
-  return { versao:1, nome:"", pontos:10, raca:"humano", bonus:"", livre:"",
+  return { versao:2, nome:"", pontos:10, raca:"humano", bonus:"", livre:"",
     atributos:niveis(atributos,1), especializacoes:niveis(especializacoes,0),
-    pessoais:[], escolhas:{} };
+    compras:[], pessoais:[], escolhas:{} };
 }
 const soma = obj => Object.values(obj).reduce((a,b)=>a+b,0);
-export function distribuir(p, custoRaca, pessoais, bonus) {
-  const gastos = {raca:custoRaca, atributos:soma(p.atributos),
+export function distribuir(p, custoRaca, pessoais, bonus, compras=[]) {
+  const gastos = {vantagens:compras.reduce((n,t)=>n+t.custo,0), raca:custoRaca, atributos:soma(p.atributos),
     especializacoes:2*soma(p.especializacoes)};
   const credito = pessoais.reduce((n,t)=>n+t.custo,0);
   const finais = {...p.especializacoes};
